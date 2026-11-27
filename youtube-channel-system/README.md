@@ -1,4 +1,4 @@
-# Jirgenson Model: YouTube channel system (v0.3, preview)
+# Jirgenson Model: YouTube channel system
 
 A ready folder that lets Claude (Claude Code) run one YouTube channel by the Jirgenson Model: goals with zones, a forecast before every video, a check of the forecast after it, and a diagnosis of where each video stopped. It is not a single prompt. It is a fixed core (canon, operating prompt, written procedures, Python checks) and a channel folder that becomes the system's memory.
 
@@ -6,11 +6,11 @@ Page with the plain-language description: https://sundeco.ca/steer-dont-guess/to
 
 ## Read this first
 
-- **Preview.** The system has been built and run on one channel. The canon and the operating prompt for YouTube channels have not yet been blind-tested with a model. It does not promise views, subscribers or income.
+- **No promises.** It does not promise views, subscribers or income.
 - **It only reads and suggests.** It publishes nothing, deletes nothing and changes nothing in YouTube Studio. You upload and publish yourself.
 - **No passwords.** It never asks for or types passwords, codes or keys. You sign in yourself.
 - **Your decisions stay yours.** Goals, their order, thresholds, rules and permissions are written only after your "yes", in your words.
-- **Language.** The canon, the prompt, the scripts and the reading procedure are in English. The step-by-step procedures in `core/procedures/` are still in Latvian; an English translation will follow. The system talks to you and writes scripts in the language you use for your channel.
+- **Language.** The canon, the prompt, the scripts and the reading procedure are in English. Some of the step-by-step procedures in `core/procedures/` are in Latvian. The system talks to you and writes scripts in the language you use for your channel.
 - **Use at your own risk.** Provided as is, without warranty of any kind. Not financial, legal or business advice.
 
 ## What you need
