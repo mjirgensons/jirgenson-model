@@ -1,4 +1,4 @@
-"""Checksums of the immutable layer (step KI2).
+"""Checksums of the immutable layer (step CF2).
 
   python manifest.py build     write core/MANIFEST.sha256
   python manifest.py verify    compare the files with the manifest; exit 2 on any difference

@@ -1,4 +1,4 @@
-"""Take one reading into the channel folder (steps AT3 to AT5 and AT8; procedure reading/browser.md).
+"""Take one reading into the channel folder (steps FB3 to FB5 and FB8; procedure reading/browser.md).
 
 Input: a JSON file written while reading the channel (browser path) or built from the API or from the
 owner's screenshots. Nothing is interpreted here: the reading is checked, written with its source,
@@ -97,7 +97,7 @@ def take(raw, channel=None):
             out["ok"] = False
             continue
         if vid not in known:
-            out["new_videos"].append(vid)   # AT3: a video the register does not know becomes a publishing entry
+            out["new_videos"].append(vid)   # FB3: a video the register does not know becomes a publishing entry
         r = dict(v, time_read=raw.get("time_read"), period=raw.get("period"), channel_id=raw.get("channel_id"))
         if r.get("impressions") and r.get("ctr") is not None and r.get("views_from_impressions") is None:
             r.pop("views_from_impressions", None)
@@ -136,7 +136,7 @@ def take(raw, channel=None):
     if out["unknown_fields"]:
         sched_p = os.path.join(ch, "schedule.json")
         sched = common.read_json(sched_p, {"queue": []})
-        sched.setdefault("queue", []).append({"event": "E_NEZINAMS_RADITAJS", "fields": out["unknown_fields"], "added": common.now_iso()})
+        sched.setdefault("queue", []).append({"event": "E_UNKNOWN_INDICATOR", "fields": out["unknown_fields"], "added": common.now_iso()})
         common.write_json(sched_p, sched)
     return out
 

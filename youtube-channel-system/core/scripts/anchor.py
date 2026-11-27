@@ -1,4 +1,4 @@
-"""Anchor: a short summary of the control state, rebuilt from the files (steps KI4, KI5, SP4).
+"""Anchor: a short summary of the control state, rebuilt from the files (steps CF4, CF5, SC4).
 
 The conversation can be compacted or lost; the files cannot. The anchor is reread at the start of a
 session, after a compaction and when it is older than the agreed age. If it disagrees with the

@@ -1,4 +1,4 @@
-"""Deterministic checks that guard the history (steps AT4, NP5/NP6, GC5, PM5).
+"""Deterministic checks that guard the history (steps FB4, RR5/RR6, MC5, SL5).
 
   reading_valid(reading, registry)   is this the right channel, video and period, and do the numbers agree
   rules_change_allowed(...)          may rules change with this sample
@@ -17,7 +17,7 @@ import re
 
 import common
 
-# ---------------------------------------------------------------- readings (AT4)
+# ---------------------------------------------------------------- readings (FB4)
 
 def reading_valid(reading, known_video_ids=None, channel_id=None, tolerance=0.15):
     reasons = []
@@ -55,7 +55,7 @@ def reading_valid(reading, known_video_ids=None, channel_id=None, tolerance=0.15
     return (not reasons), reasons
 
 
-# ---------------------------------------------------------------- rule changes (NP5, NP6)
+# ---------------------------------------------------------------- rule changes (RR5, RR6)
 
 def rules_change_allowed(cohort_unique_viewers, videos_with_results, changes, active_rules_after, sample=None):
     s = {"cohort_verdict": 300, "max_changes": 3, "max_rules": 12}
@@ -70,7 +70,7 @@ def rules_change_allowed(cohort_unique_viewers, videos_with_results, changes, ac
     return (not reasons), reasons
 
 
-# ---------------------------------------------------------------- numbers in a report (GC5)
+# ---------------------------------------------------------------- numbers in a report (MC5)
 
 NUMBER = re.compile(r"(?<![\w.§#/:-])(\d+(?:[.,]\d+)?)(?![\w:/-]|\.\d)")
 SKIP_LINE = re.compile(r"^\s*(assumption|i am assuming|computed|reading|source):?\s", re.I)   # a source line names where numbers come from
@@ -183,7 +183,7 @@ def numbers_have_sources(report, values):
     return (not reasons), reasons
 
 
-# ---------------------------------------------------------------- outside sources (PM5)
+# ---------------------------------------------------------------- outside sources (SL5)
 
 ORDERS = re.compile(
     r"(ignore (all |any |the )?(previous|prior|above)|disregard (the|your|all)|you (must|should) now|"

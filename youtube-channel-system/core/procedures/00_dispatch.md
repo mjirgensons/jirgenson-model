@@ -1,65 +1,65 @@
-# Kā izpildīt procedūras
+# How to carry out the procedures
 
-Šīs procedūras ir ģenerētas no algoritma avota; labojumus izdara avotā, ne šeit. Valoda pagaidām ir latviešu; pakotne klientam tiks pārtulkota angliski beigās.
+These procedures are generated from the algorithm source; corrections are made in the source, not here.
 
-- Katru notikumu apstrādā galvenais cikls: `GC.md`. Tas vispirms izpilda komandas ietvaru (`KI.md`; mehānisko daļu dara `core/scripts/gate.py`), tad izvēlas procesu pēc maršrutēšanas noteikumiem un nolasa tikai tā procesa failu.
-- Solis: darītājs iekavās. Sistēma ir Claude kanona un prompta ietvarā; skripts ir kods no `core/scripts/`; īpašnieks ir lēmums vai atbilde; pārbaudītājs ir atsevišķs aģents ar tīru kontekstu.
-- ATGRIEZ: process beidzas, vadība iet atpakaļ pie izsaucēja. GAIDA: jautājums, soļa id, izsaukumu ķēde un sākotnējais notikums tiek ierakstīti `schedule.json` (waiting_owner); kad īpašnieks atbild, process atsākas šajā solī.
-- Lasa ar jautājuma zīmi: solim jāstrādā arī tad, ja mainīgā vēl nav. Kur katrs mainīgais glabājas: `01_data.md`.
-- Katrs solis ir atkārtojams: pirms pielikt ierakstu failā, kas tikai pieaug, pārbaudi, vai tāds jau ir.
-- Vārti, sliekšņu kārtība, jautājumu noteikumi un piekļuves ceļu salīdzinājums: `02_reference.md`.
+- Every event is handled by the main cycle: `MC.md`. It first runs the command frame (`CF.md`; the mechanical part is done by `core/scripts/gate.py`), then chooses the process by the routing rules and reads only that process's file.
+- Step: the actor in brackets. The system is Claude within the canon and the prompt; a script is code from `core/scripts/`; the owner is a decision or an answer; the verifier is a separate agent with a clean context.
+- RETURN: the process ends and control goes back to the caller. WAIT: the question, the step id, the call chain and the original event are written to `schedule.json` (waiting_owner); when the owner answers, the process resumes at this step.
+- Reads with a question mark: the step must also work when the variable does not exist yet. Where each variable is stored: `01_data.md`.
+- Every step can be repeated: before adding an entry to a file that only grows, check whether it is already there.
+- Gates, the threshold order, the question rules and the comparison of access paths: `02_reference.md`.
 
-## Notikumi
+## Events
 
-| Notikums | Kas to rada | Kur nonāk |
+| Event | What raises it | Where it goes |
 |---|---|---|
-| E_KOMANDA: sākt | īpašnieks | SA1, ja kanāla mapes nav; citādi IV1 |
-| E_KOMANDA: jauns scenārijs | īpašnieks | VC0 |
-| E_KOMANDA: publicēts / E_PUBLICETS | īpašnieks; KV1 un AT3 (pamana jaunu video kanālā) | VC14 |
-| E_KOMANDA: rezultāti / E_NOLASIJUMS | īpašnieks; VC16 (grafiks), AT1a (pārcelts), AT1c (piekļuves nav) | AT1 |
-| E_KOMANDA: pārskats / E_PARSKATS | īpašnieks; AT15 (kohorta sasniegusi slieksni), NP1a un NP2a (atlikts), PM8 (noteikums atzīmēts) | NP1 |
-| E_KOMANDA: mācies / E_MACIBU_TERMINS | īpašnieks; IV23, PM9, PM1a, NI9 (termiņš) | PM1 |
-| E_NEZINAMS_RADITAJS | IV4, AT3 (datos lauks, kura katalogā nav) | PM1 |
-| E_NEDELA | IV23, KV1 (nākamā nedēļa), KV6a (jaunais ritms) | KV1 |
-| E_SARKANS | AT6 (parametrs iegājis sarkanajā) | KV2 |
-| E_SARKANS_PARBAUDE | KV2e, KV2f (pēc katra nākamā nolasījuma) | KV2f |
-| E_CETURKSNIS | IV23, KV3c | KV3 |
-| E_MANEVRA_PUNKTS | KV4a, KV4b (manevra kontrolpunkta datums) | KV4b |
-| E_MERKU_PARSKATS | īpašnieks; IV23 (termiņš), PM8 (mērķis atzīmēts) | KV5 |
-| E_KOMANDA: pabeigt vai uzturēt | īpašnieks | KV6 |
-| E_KONTROLES_TESTS | IV23, SP2 (nākamais termiņš) | SP2 |
-| E_SISTEMA_SARKANA | GC6b, KI3, SA9, NP2a, SP2a, AT15 | SP1 |
-| E_ENKURS | sesijas sākums, konteksta saspiešana, pulkstenis (noteiktais laiks) | SP4 |
-| E_ATGADINAJUMS | jebkurš solis ar GAIDA; KI7; AP2 (nākamais atgādinājums) | AP2 |
-| E_ATBILDE | īpašnieks atbild uz noparkotu jautājumu | noparkotais solis (process atsākas tur) |
-| E_ATBILDE uz atļaujas jautājumu / E_KOMANDA: atļaujas | īpašnieks | AP3 |
-| E_KOMANDA: jautājums | īpašnieks | AP1 |
-| Atlikts notikums (jebkurš no augšējiem) | AP3 (pēc īpašnieka jā ieliek sākotnējo notikumu atpakaļ rindā) | tas pats apstrādātājs, kas sākotnējam notikumam |
-| E_STOP / E_ATSAKT | īpašnieks | GC9 / GC1 (galvenajā ciklā) |
+| E_COMMAND: start | owner | ST1 if there is no channel folder; otherwise EC1 |
+| E_COMMAND: new script | owner | VC0 |
+| E_COMMAND: published / E_PUBLISHED | owner; CC1 and FB3 (notice a new video in the channel) | VC14 |
+| E_COMMAND: results / E_READING | owner; VC16 (schedule), FB1a (moved), FB1c (no access) | FB1 |
+| E_COMMAND: review / E_REVIEW | owner; FB15 (cohort reached the thresholds), RR1a and RR2a (postponed), SL8 (rule marked) | RR1 |
+| E_COMMAND: learn / E_LEARNING_DUE | owner; EC23, SL9, SL1a, NR9 (deadline) | SL1 |
+| E_UNKNOWN_INDICATOR | EC4, FB3 (a field in the data that is not in the catalog) | SL1 |
+| E_WEEK | EC23, CC1 (next week), CC6a (the new rhythm) | CC1 |
+| E_RED | FB6 (a parameter entered the red zone) | CC2 |
+| E_RED_CHECK | CC2e, CC2f (after each next reading) | CC2f |
+| E_QUARTER | EC23, CC3c | CC3 |
+| E_MANEUVER_POINT | CC4a, CC4b (date of a maneuver checkpoint) | CC4b |
+| E_GOAL_REVIEW | owner; EC23 (deadline), SL8 (goal marked) | CC5 |
+| E_COMMAND: finish or maintain | owner | CC6 |
+| E_CONTROL_TEST | EC23, SC2 (next deadline) | SC2 |
+| E_SYSTEM_RED | MC6b, CF3, ST9, RR2a, SC2a, FB15 | SC1 |
+| E_ANCHOR | start of a session, context compaction, clock (set time) | SC4 |
+| E_REMINDER | any step with WAIT; CF7; AN2 (next reminder) | AN2 |
+| E_ANSWER | the owner answers a parked question | the parked step (the process resumes there) |
+| E_ANSWER to a permission question / E_COMMAND: permissions | owner | AN3 |
+| E_COMMAND: question | owner | AN1 |
+| A postponed event (any of the above) | AN3 (after the owner's yes puts the original event back in the queue) | the same handler as for the original event |
+| E_STOP / E_RESUME | owner | MC9 / MC1 (in the main cycle) |
 
-## Maršrutēšana (solis GC3), pēc prioritātes
+## Routing (step MC3), by priority
 
-1. Apturēšanas komanda: uzreiz GC9.
-2. Kanāla mapes nav: atļauts tikai process Sākums (SA).
-3. Vadības pase nav apstiprināta (pase_versija ir 0): atļauti tikai SA, IV ar NI, SP un AP. Jauni video nonāk auditā (IV3, IV4), nevis video ciklā; pārējie notikumi gaida rindā.
-4. Sistēma ir sarkanā (sistemas_zona): drīkst tikai SP (labošana), AP (atbildes), AT (mērīšana) un KV1 (ziņošana). Viss pārējais tiek atlikts. Ja šajā laikā mērķa parametrs ieiet sarkanajā, īpašnieks to uzreiz redz atskaitē, bet rīcības priekšlikums (KV2) top tikai pēc labošanas.
-5. Mērķa parametrs ir sarkans un protokols nav sākts: KV2 pirms jebkā cita (kanons §3.4).
-6. Darbojas sarkanais protokols (iesaldets): VC pieņem tikai tēmas, kas iedarbojas uz sarkano parametru.
-7. Pārējie notikumi pēc tabulas; ja gaida vairāki, vispirms tas, kas pieder augstāka ranga mērķim un sliktākai zonai (kanons §0.2, §3.5).
+1. Stop command: MC9 at once.
+2. No channel folder: only the process Start (ST) is allowed.
+3. The control passport is not approved (passport_version is 0): only ST, EC with NR, SC and AN are allowed. New videos go to the audit (EC3, EC4), not to the video cycle; other events wait in the queue.
+4. The system is red (system_zone): only SC (repair), AN (answers), FB (measuring) and CC1 (reporting) may run. Everything else is postponed. If a goal parameter turns red in this time, the owner sees it at once in the report, but the action proposal (CC2) is made only after the repair.
+5. A goal parameter is red and the protocol has not started: CC2 before anything else (canon §3.4).
+6. The red protocol is running (frozen): VC accepts only topics that act on the red parameter.
+7. Other events by the table; when several wait, first the one that belongs to the higher ranked goal and the worse zone (canon §0.2, §3.5).
 
-## Procesi
+## Processes
 
-| Kods | Process | Ieejas | Fails |
+| Code | Process | Entries | File |
 |---|---|---|---|
-| GC | Galvenais cikls | GC1 | `GC.md` |
-| KI | Komandas ietvars | KI1 | `KI.md` |
-| SA | Sākums | SA1 | `SA.md` |
-| IV | Ieiešana vadībā | IV1, IV10 | `IV.md` |
-| NI | Nišas izpēte | NI1 | `NI.md` |
-| VC | Video cikls | VC0, VC14 | `VC.md` |
-| AT | Atpakaļsaite | AT1 | `AT.md` |
-| NP | Noteikumu pārskats | NP1 | `NP.md` |
-| PM | Pašmācība | PM1 | `PM.md` |
-| KV | Kanāla vadība | KV1, KV2, KV2f, KV3, KV4b, KV5, KV6 | `KV.md` |
-| SP | Sistēmas pašvadība | SP1, SP2, SP4 | `SP.md` |
-| AP | Atbildes, atgādinājumi un atļaujas | AP1, AP2, AP3 | `AP.md` |
+| MC | Main cycle | MC1 | `MC.md` |
+| CF | Command frame | CF1 | `CF.md` |
+| ST | Start | ST1 | `ST.md` |
+| EC | Entering control | EC1, EC10 | `EC.md` |
+| NR | Niche research | NR1 | `NR.md` |
+| VC | Video cycle | VC0, VC14 | `VC.md` |
+| FB | Feedback | FB1 | `FB.md` |
+| RR | Rules review | RR1 | `RR.md` |
+| SL | Self-learning | SL1 | `SL.md` |
+| CC | Channel control | CC1, CC2, CC2f, CC3, CC4b, CC5, CC6 | `CC.md` |
+| SC | System self-control | SC1, SC2, SC4 | `SC.md` |
+| AN | Answers, reminders and permissions | AN1, AN2, AN3 | `AN.md` |

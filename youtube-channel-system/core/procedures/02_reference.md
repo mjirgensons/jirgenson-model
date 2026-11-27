@@ -1,159 +1,159 @@
-# Atsauce: vārti, sliekšņi, jautājumi, piekļuve
+# Reference: gates, thresholds, questions, access
 
-## Vārtu noteikumi (kanons §17)
+## Gate rules (canon §17)
 
-1. Katrs video iet cauri sešiem vārtiem vienā secībā. Nākamie vārti saņem tikai tos skatītājus, kas izgājuši iepriekšējos.
-2. Pirms jebkura ieteikuma sistēma pasaka, cik tālu video tika: katriem vārtiem iziets, nav iziets vai nav mērīts. Nav mērīts nekad nav iziets.
-3. Darbs, testi un noteikumu izmaiņas vispirms iet pie pirmajiem neizietajiem vārtiem. Vēlākiem vārtiem tad nepietiek skatītāju, lai tos godīgi izmērītu, un to labošana neatver iepriekšējos.
-4. Ja nav iziets klikšķis, pirms labojuma jāatdala cēlonis: iepakojums vai auditorija. To dara pa satiksmes avotiem; ja atdalīt nevar, tā ir hipotēze ar atgriezenisku testu.
-5. Sīkumi (tagi, tēmturi, publicēšanas laiks, publicēšanas biežums pats par sevi, apraksta formulējumi, faila nosaukums, iestatījumi) vārtus neatver. Sistēma tos nekad nepiedāvā kā risinājumu skatījumu trūkumam; ja īpašnieks par tiem jautā, atbilde ir īsa un atgriežas pie vārtiem, kas video aptur.
-6. 1. līdz 5. vārti izšķir viena video likteni; 6. vārti izšķir, vai no tā aug kanāls.
-7. Nav vajadzīgs, lai visi vārti būtu perfekti. Bet vieni stipri neizieti vārti aptur visu, kas ir pēc tiem.
-8. Signālu grupas (pievilcība, iesaiste, apmierinātība, personalizācija) ir YouTube oficiāli nosauktas. Sešu vārtu secība un sliekšņi ir darba modelis: tos pārbauda uz paša kanāla datiem un precizē noteikumu pārskatā.
+1. Every video passes six gates in one order. Each next gate receives only the viewers who passed the previous ones.
+2. Before any recommendation the system says how far the video got: each gate passed, not passed or not measured. Not measured is never passed.
+3. Work, tests and rule changes go first to the first gate not passed. Later gates then do not get enough viewers to be measured fairly, and fixing them does not open the earlier ones.
+4. If the click is not passed, the cause must be separated before a fix: packaging or audience. This is done by traffic source; if it cannot be separated, it is a hypothesis with a reversible test.
+5. Small things (tags, hashtags, publishing time, publishing frequency by itself, description wording, file name, settings) do not open the gates. The system never offers them as the answer to too few views; if the owner asks about them, the answer is short and returns to the gate that stops the video.
+6. Gates 1 to 5 decide the fate of one video; gate 6 decides whether the channel grows from it.
+7. Not every gate has to be perfect. But one gate that is clearly not passed stops everything after it.
+8. The signal groups (appeal, engagement, satisfaction, personalisation) are named officially by YouTube. The order of the six gates and the thresholds are a working model: they are checked on the channel's own data and refined in the rules review.
 
-## Seši vārti
+## Six gates
 
-### 1. Ideja
-Jautājums: Vai šim jautājumam, problēmai vai stāstam vispār ir skatītājs?
-Ko mēra: Pirms publicēšanas: nišas izcilie video par šo tēmu, ko skatās kanāla auditorija, jautājumi komentāros. Pēc publicēšanas: rādījumi pret kanāla normu, kad 2. līdz 5. vārti ir iziets.
-Kad nav iziets: Pirms publicēšanas: nav neviena pieprasījuma pierādījuma. Pēc publicēšanas: 2. līdz 5. vārti ir iziets, bet rādījumi paliek zem kanāla normas (secina pēc izslēgšanas).
-Sviras: Tēmas izvēle; tēmas ietvars (jautājums ar rezultātu, ko gribas redzēt); savs skatpunkts, pieredze vai pretruna, nevis kopija.
+### 1. Idea
+Question: Does this question, problem or story have a viewer at all?
+What is measured: Before publishing: the niche's outliers on this topic, what the channel's audience watches, questions in comments. After publishing: impressions against the channel's norm while gates 2 to 5 are passed.
+When not passed: Before publishing: not a single proof of demand. After publishing: gates 2 to 5 are passed, but impressions stay below the channel's norm (concluded by exclusion).
+Levers: Choice of topic; framing of the topic (a question with a result people want to see); your own viewpoint, experience or contradiction, not a copy.
 
-### 2. Klikšķis
-Jautājums: Vai īstais skatītājs, ieraudzījis nosaukumu un sīktēlu, izvēlas šo video?
-Ko mēra: Rādījumi; klikšķu rādītājs kopā un pa satiksmes avotiem; kuri video iesaka šo; nosaukums un sīktēls kopā.
-Kad nav iziets: Klikšķu rādītāja 95 % intervāla augšējā robeža ir zem sliekšņa (noklusējums 2 %; precizē pēc paša kanāla mediānas tajā pašā satiksmes avotā). Tad obligāti atdala: iepakojums (zems visos avotos, arī meklēšanā un kanāla lapā) vai auditorija (zems sākumlapā un ieteikumos, kur šo video rāda blakus nesaistītiem video).
-Sviras: Nosaukums un sīktēls (atgriezeniska svira; YouTube iesaka mainīt, kad gan klikšķu rādītājs, gan rādījumi ir zem ierastā); tēmas ietvars; viena skaidra auditorija visam kanālam.
+### 2. Click
+Question: Does the right viewer, seeing the title and thumbnail, choose this video?
+What is measured: Impressions; click-through rate in total and by traffic source; which videos suggest this one; title and thumbnail together.
+When not passed: The upper bound of the click-through rate's 95 % interval is below the threshold (default 2 %; refined by the channel's own median in the same traffic source). Then the cause must be separated: packaging (low in every source, also in search and on the channel page) or audience (low on the home page and in suggestions, where this video is shown beside unrelated videos).
+Levers: Title and thumbnail (a reversible lever; YouTube advises changing them when both the click-through rate and the impressions are below the usual); framing of the topic; one clear audience for the whole channel.
 
-### 3. Solījums
-Jautājums: Vai sākums uzreiz apstiprina to, ko solīja nosaukums un sīktēls?
-Ko mēra: Noturēšana pirmajās 30 sekundēs; zudums uz 10 s sākuma fāzē pret fonu. Traucētājs: skatījumi, kas nav no rādījuma.
-Kad nav iziets: Zudums pirmajās 30 s ir apmēram divreiz virs sākuma fāzes fona vai noturēšana 0:30 ir zem kanāla tipiskās, un paraugs to atļauj secināt.
-Sviras: Pirmais teikums; solījums pirmajās sekundēs; nekādas iepazīšanās vai sveicienu pirms solījuma.
+### 3. Promise
+Question: Does the opening at once confirm what the title and thumbnail promised?
+What is measured: Retention in the first 30 seconds; loss per 10 s in the opening phase against the background. Disturbance: views not from an impression.
+When not passed: Loss in the first 30 s is about twice above the background of the opening phase or retention at 0:30 is below the channel's typical, and the sample allows the conclusion.
+Levers: The first sentence; the promise in the first seconds; no introductions or greetings before the promise.
 
-### 4. Uzmanība
-Jautājums: Vai skatītājs grib skatīties tālāk?
-Ko mēra: Noturēšanas līkne pa rindām; problēmrindas; vidējais skatīšanās ilgums un procents.
-Kad nav iziets: Vidus fāzē ir problēmrindas (zudums apmēram divreiz virs fona) vai vidējais noskatītais procents ir zem kanāla normas.
-Sviras: Rindu tipu secība, temps, piemēri, stāsts, humors, balss, attēla maiņa.
+### 4. Attention
+Question: Does the viewer want to keep watching?
+What is measured: Retention curve by line; problem lines; average view duration and percentage.
+When not passed: The middle phase has problem lines (loss about twice above the background) or the average percentage viewed is below the channel's norm.
+Levers: Order of line types, pace, examples, story, humour, voice, change of picture.
 
-### 5. Rezultāts
-Jautājums: Vai video iedeva to, ko solīja?
-Ko mēra: Cik skatītāju sasniedz atrisinājumu un beigas; patīk daļa; komentāri. Aizsargpāris: klikšķu rādītājs kopā ar noturēšanu 0:30. Aptaujas autoram nav redzamas, tāpēc šie vārti ir mērāmi tikai daļēji.
-Kad nav iziets: Solītā atbilde scenārijā nav dota vai ir pēc vietas, kur lielākā daļa jau aizgājusi; patīk daļa zem kanāla normas; komentāros skatītāji saka, ka atbildi nesaņēma.
-Sviras: Kur scenārijā ir atrisinājums; vai nosaukuma solījums ir izpildīts; beigu forma.
+### 5. Result
+Question: Did the video give what it promised?
+What is measured: How many viewers reach the solution and the end; like share; comments. Guard pair: click-through rate together with retention at 0:30. Surveys are not visible to the author, so this gate is only partly measurable.
+When not passed: The promised answer is not given in the script or comes after the point where most have already left; like share below the channel's norm; in comments viewers say they did not get the answer.
+Levers: Where the solution is in the script; whether the title's promise is kept; the form of the ending.
 
-### 6. Turpinājums
-Jautājums: Vai skatītājs grib vēl: nākamo video, abonēt, atgriezties?
-Ko mēra: Beigu ekrāna klikšķi; nākamā video skatījumi no šī; atgriezušies skatītāji; iegūtie abonenti pret skatījumiem.
-Kad nav iziets: Slieksnis nav noteikts; salīdzina ar paša kanāla iepriekšējiem video.
-Sviras: Beigas ved uz vienu konkrētu nākamo video; sērija un saraksts; viena auditorija visam kanālam.
+### 6. Next
+Question: Does the viewer want more: the next video, subscribing, coming back?
+What is measured: End screen clicks; views of the next video from this one; returning viewers; subscribers gained against views.
+When not passed: No threshold set; compared with the channel's own earlier videos.
+Levers: The ending leads to one specific next video; series and playlist; one audience for the whole channel.
 
-## Sīkumi, kas vārtus neatver
+## Small things that do not open the gates
 
-- Tagi: Nav svarīgi; galvenokārt palīdz ar biežām pareizrakstības kļūdām.
-- Publicēšanas laiks: Nav zināms, ka tas ietekmētu ilgtermiņa sniegumu; var ietekmēt pirmos skatījumus; svarīgs tiešraidēm un pirmizrādēm.
-- Publicēšanas biežums pats par sevi: Skatījumu pieaugums nav saistīts ar laiku starp video; pārtraukumi netiek sodīti; kvalitāte pirms biežuma.
-- Tēmturi, apraksta formulējumi, faila nosaukums, iestatījumi: Lapās, ko izlasīju, nav teikts, ka tie ietekmētu ieteikumus. Apraksts skaitās meklēšanā kā daļa no atbilstības vaicājumam.
+- Tags: Not important; mainly helps with common misspellings.
+- Publishing time: Not known to affect long-term performance; may affect the first views; matters for live streams and premieres.
+- Publishing frequency by itself: Growth in views is not tied to the time between videos; breaks are not punished; quality before frequency.
+- Hashtags, description wording, file name, settings: The pages I read do not say they affect recommendations. The description counts in search as part of relevance to the query.
 
-## Sliekšņu kārtība
+## Threshold order
 
-1. kanons: Kanona noteikums: skaitlis bez avota, video bez prognozes, neizpildīti vārti. Nav apspriežams.
-2. oficiāls: Platformas publicēts orientieris, ja tāds ir. Tas ir sākuma slieksnis, līdz ir paša dati.
-3. paša dati: Paša kanāla dati, tiklīdz paraugs atļauj secināt: kanāla līmenis mīnus pielaide; pielaide nav mazāka par mērījuma nenoteiktību (kanons §2.4, §3.3).
-4. nišas norma: Izmērīta nišas norma, ja paša datu vēl nav.
-5. pieņēmums: Atzīmēts pieņēmums ar iemeslu; pārskata, tiklīdz parādās dati.
+1. canon: Canon rule: a number without a source, a video without a forecast, gates not passed. Not negotiable.
+2. official: A guide published by the platform, if there is one. It is the starting threshold until the channel has its own data.
+3. own data: The channel's own data, as soon as the sample allows a conclusion: the channel's level minus the tolerance; the tolerance is not smaller than the measurement uncertainty (canon §2.4, §3.3).
+4. niche norm: A measured niche norm when there are no own data yet.
+5. assumption: A marked assumption with the reason; reviewed as soon as data appear.
 
-| Kas | Sākuma slieksnis | Avots | Kad pārskata | Kas apstiprina |
+| What | Starting threshold | Source | When reviewed | Who approves |
 |---|---|---|---|---|
-| Mērķu parametru zonas | sarkanā robeža tur, kur kaitējumu kļūst grūti labot; pielaide ne mazāka par mērījuma nenoteiktību; atšķirīgi ieejas un izejas sliekšņi | paša dati | mērķu pārskatā, ne krīzes vidū | īpašnieks (IV15a) |
-| Rādījumu trūkums | rādījumi zem 25 % no kanāla iepriekšējo tā paša formāta video mediānas tajā pašā vecumā: neviens vārts nav vērtējams (kanons §17.11); vajag vismaz 3 iepriekšējos tā paša formāta video (garie video un Shorts ir atsevišķi), citādi nav mērīts (Steer 2026-11-26: garo video bija tikai 1) | pieņēmums | noteikumu pārskatā | īpašnieks (IV15a, NP8) |
-| Vārti 1: ideja | pirms publicēšanas: vismaz viens pieprasījuma pierādījums; pēc publicēšanas: rādījumi zem kanāla pēdējo video mediānas, kad 2. līdz 5. vārti iziets | paša dati | noteikumu pārskatā | īpašnieks (IV15a, NP8) |
-| Vārti 2: klikšķis | klikšķu rādītājs 2 % (viss 95 % intervāls zem tā); pēc 5 video ar pietiekamu paraugu: kanāla mediāna tajā pašā satiksmes avotā | oficiāls | noteikumu pārskatā | īpašnieks (IV15a, NP8) |
-| Vārti 2: cēlonis | iepakojumu no auditorijas atdala tikai, ja nolūka avotos (meklēšana, kanāla lapa) ir vismaz 30 rādījumi; ja tas pats iepakojums sākumlapā klikšķina būtiski vairāk nekā ieteiktajos, tas tiek ziņots kā atbalsts auditorijas hipotēzei, ne kā spriedums | pieņēmums | noteikumu pārskatā | īpašnieks (IV15a, NP8) |
-| Vārti 3: solījums | zudums pirmajās 30 s apmēram divreiz virs sākuma fāzes fona | pieņēmums | noteikumu pārskatā | īpašnieks (IV15a, NP8) |
-| Vārti 4: uzmanība | problēmrindas vidū (zudums apmēram divreiz virs fona) vai noskatītais procents zem kanāla mediānas | paša dati | noteikumu pārskatā | īpašnieks (IV15a, NP8) |
-| Vārti 5: rezultāts | solītā atbilde nav dota vai ir pēc vietas, kur palikusi mazāk nekā puse; patīk daļa zem kanāla mediānas | pieņēmums | noteikumu pārskatā | īpašnieks (IV15a, NP8) |
-| Vārti 6: turpinājums | beigu ekrāna klikšķi un atgriezušies skatītāji zem kanāla pēdējo video mediānas; līdz 5 video: nav mērīts | paša dati | noteikumu pārskatā | īpašnieks (IV15a, NP8) |
-| Sistēma: skaitlis bez avota | sarkans, ja ir kaut viens | kanons | nemainās | nav apspriežams (kanons §15.2) |
-| Sistēma: scenārijs publicēts bez prognozes | sarkans, ja sistēmas rakstīts scenārijs publicēts bez iepriekš pierakstītas prognozes | kanons | nemainās | nav apspriežams (kanons §7.6) |
-| Sistēma: kontroles tests | sarkans, ja kaut viena ar nolūku ielikta kļūda nav noķerta | kanons | nemainās | nav apspriežams (kanons §15.4) |
-| Sistēma: prognozes kļūda | sarkans, ja kļūda kontrolpunktos aug 3 video pēc kārtas | pieņēmums | ceturkšņa pārskatā | komplekta noklusējums; īpašnieks var padarīt stingrāku |
-| Sistēma: prognozes trāpījumi | prognozes diapazons ir 80 %. Pēc vismaz 10 prognozēm: dzeltens, ja trāpa 6 vai mazāk no 10 (ar labu prognozi tā notiek 12 % gadījumu); sarkans, ja 4 vai mazāk (0,6 %) | pieņēmums | ceturkšņa pārskatā | komplekta noklusējums; īpašnieks var padarīt stingrāku |
-| Sistēma: derīgie nolasījumi | dzeltens zem 90 %, sarkans zem 80 % pēdējos 10 nolasījumos | pieņēmums | ceturkšņa pārskatā | komplekta noklusējums; īpašnieks var padarīt stingrāku |
-| Sistēma: laiks līdz atskaitei | dzeltens, ja no datu parādīšanās līdz atskaitei paiet vairāk par 48 stundām | pieņēmums | ceturkšņa pārskatā | komplekta noklusējums; īpašnieks var mainīt |
+| Zones of the goal parameters | the red boundary where harm becomes hard to repair; tolerance not smaller than the measurement uncertainty; different entry and exit thresholds | own data | in the goal review, not in the middle of a crisis | owner (EC15a) |
+| Too few impressions | impressions below 25 % of the median of the channel's earlier videos of the same format at the same age: no gate can be judged (canon §17.11); needs at least 3 earlier videos of the same format (long videos and Shorts are separate), otherwise not measured (Steer 2026-11-26: there was only 1 long video) | assumption | in the rules review | owner (EC15a, RR8) |
+| Gate 1: idea | before publishing: at least one proof of demand; after publishing: impressions below the median of the channel's latest videos while gates 2 to 5 are passed | own data | in the rules review | owner (EC15a, RR8) |
+| Gate 2: click | click-through rate 2 % (the whole 95 % interval below it); after 5 videos with a sufficient sample: the channel's median in the same traffic source | official | in the rules review | owner (EC15a, RR8) |
+| Gate 2: cause | packaging is separated from audience only when intent sources (search, channel page) have at least 30 impressions; if the same packaging clicks much better on the home page than in suggested, it is reported as support for the audience hypothesis, not as a verdict | assumption | in the rules review | owner (EC15a, RR8) |
+| Gate 3: promise | loss in the first 30 s about twice above the background of the opening phase | assumption | in the rules review | owner (EC15a, RR8) |
+| Gate 4: attention | problem lines in the middle (loss about twice above the background) or the percentage viewed below the channel's median | own data | in the rules review | owner (EC15a, RR8) |
+| Gate 5: result | the promised answer is not given or comes after the point where less than half remain; like share below the channel's median | assumption | in the rules review | owner (EC15a, RR8) |
+| Gate 6: next | end screen clicks and returning viewers below the median of the channel's latest videos; up to 5 videos: not measured | own data | in the rules review | owner (EC15a, RR8) |
+| System: number without a source | red if there is even one | canon | does not change | not negotiable (canon §15.2) |
+| System: script published without a forecast | red if a script written by the system is published without a forecast written beforehand | canon | does not change | not negotiable (canon §7.6) |
+| System: control test | red if even one deliberately planted error is not caught | canon | does not change | not negotiable (canon §15.4) |
+| System: forecast error | red if the error at the checkpoints grows for 3 videos in a row | assumption | in the quarterly review | the kit's default; the owner may make it stricter |
+| System: forecast hits | the forecast range is 80 %. After at least 10 forecasts: yellow if 6 or fewer of 10 hit (with a good forecast that happens in 12 % of cases); red if 4 or fewer (0.6 %) | assumption | in the quarterly review | the kit's default; the owner may make it stricter |
+| System: valid readings | yellow below 90 %, red below 80 % in the last 10 readings | assumption | in the quarterly review | the kit's default; the owner may make it stricter |
+| System: time to report | yellow if more than 48 hours pass from the data appearing to the report | assumption | in the quarterly review | the kit's default; the owner may change it |
 
-## Jautājumi īpašniekam (kanons §15.8)
+## Questions to the owner (canon §15.8)
 
-1. Jautājumam jābūt atbildamam: konkrēts, viens vienā reizē, ar piemēru vai izvēlēm. Nevis kāds ir tavs viedoklis, bet kurā brīdī tu pats ar šo saskāries.
-2. Sistēma nejautā to, ko var nolasīt no datiem, un nejautā to, ko īpašnieks nevar zināt.
-3. Ja īpašnieks nezina, sistēma piedāvā variantus no datiem, un viņš izvēlas.
-4. Ja ievades nav, sistēma pasaka skaidri, ko bez tās nevar izdarīt, un dod izvēli: sistēma piedāvā pati, un īpašnieks apstiprina vai labo; vai darbs gaida, līdz viņš var atbildēt.
-5. Piedāvājums nekad netiek uzdots par īpašnieka paša pieredzi vai viedokli, kamēr viņš to nav apstiprinājis. Piemērs, kas nav viņa, ir atzīmēts kā ilustrācija.
-6. Neatbildēts jautājums neaptur pārējo darbu: tas gaida, sistēma atgādina, un pēc trešā atgādinājuma tas paliek nedēļas atskaitē.
+1. A question must be answerable: concrete, one at a time, with an example or choices. Not what is your opinion, but at which moment you yourself met this.
+2. The system does not ask what can be read from the data, and does not ask what the owner cannot know.
+3. If the owner does not know, the system offers options from the data, and the owner chooses.
+4. If there is no input, the system says clearly what cannot be done without it and gives a choice: the system proposes and the owner approves or corrects; or the work waits until the owner can answer.
+5. A proposal is never passed off as the owner's own experience or opinion until they have approved it. An example that is not theirs is marked as an illustration.
+6. An unanswered question does not stop the rest of the work: it waits, the system reminds, and after the third reminder it stays in the weekly report.
 
-## Piekļuves ceļi (rāda īpašniekam solī SA4a)
+## Access paths (shown to the owner at step ST4a)
 
-| | Pārlūks | API | Rokas režīms |
+| | Browser | API | Manual mode |
 |---|---|---|---|
-| Ko vajag uzstādīt | Chrome ar Claude paplašinājumu; īpašnieks pats ir ielogojies YouTube Studio | Google Cloud projekts, ieslēgti YouTube API (Data, Analytics, Reporting), piekrišanas ekrāns un atslēgu fails; īpašnieks vienreiz apstiprina piekļuvi | nekas |
-| Cik grūti iesācējam | viegli: dažas minūtes | grūti: daudz soļu svešā vidē; sistēma ved soli pa solim | viegli, bet katru reizi roku darbs |
-| Ko redz | visu, ko Studio rāda īpašniekam: arī auditorijas cilni, salīdzinājumu ar tipisko, sīktēlu testu, datus dažas stundas pēc publicēšanas | skatījumus, skatīšanās laiku, noturēšanas līkni (arī pret līdzīga garuma video), satiksmes avotus, rādījumus un klikšķu rādītāju pa video un pa satiksmes avotiem (lielapjoma atskaitēs), beigu ekrānus, kartītes | tikai to, ko īpašnieks atsūta |
-| Ko neredz | neko no Studio nepalaiž garām, bet liels video skaits prasa ilgu laiku | auditorijas cilni (ko vēl skatās tavi skatītāji), atgriezušos un jaunos skatītājus, apmierinātības aptaujas, sīktēlu testa rezultātus | visu, ko īpašnieks neatsūta |
-| Cik svaigi dati | kā Studio: dažu stundu laikā pēc publicēšanas | apstrādes aizkave 48 līdz 72 stundas | kā ekrānuzņēmumā |
-| Vai strādā bez īpašnieka klātbūtnes | nē: datoram jābūt ieslēgtam un pārlūkam atvērtam | jā, ja sistēma tiek palaista pēc grafika | nē |
-| Ātrums | lēni: lapa pa lapai | ātri: viens pieprasījums daudziem video; ir dienas kvota | īpašnieka laiks |
-| Riski | Studio izskats mainās un nolasījums var kļūdīties, tāpēc ir krustpārbaudes; sistēma tikai lasa | piekļuves atslēga jāglabā droši; jāprasa tikai lasīšanas tiesības | kļūdas pārrakstot; nepareizs periods vai video |
-| Kam der | iesācējam un vienam kanālam | kad vajag ikdienas nolasījumus bez klātbūtnes, garu vēsturi vai daudz video | kad īpašnieks neko nepieslēdz |
+| What needs to be set up | Chrome with the Claude extension; the owner is signed in to YouTube Studio themselves | a Google Cloud project, YouTube APIs switched on (Data, Analytics, Reporting), a consent screen and a key file; the owner approves the access once | nothing |
+| How hard for a beginner | easy: a few minutes | hard: many steps in an unfamiliar place; the system leads step by step | easy, but manual work every time |
+| What it sees | everything Studio shows the owner: also the audience tab, the comparison with typical, the thumbnail test, data a few hours after publishing | views, watch time, retention curve (also against videos of similar length), traffic sources, impressions and click-through rate by video and by traffic source (in bulk reports), end screens, cards | only what the owner sends |
+| What it does not see | misses nothing in Studio, but many videos take a long time | the audience tab (what else your viewers watch), returning and new viewers, satisfaction surveys, thumbnail test results | everything the owner does not send |
+| How fresh the data are | like Studio: within a few hours after publishing | processing delay 48 to 72 hours | like a screenshot |
+| Does it work without the owner present | no: the computer must be on and the browser open | yes, when the system is run on a schedule | no |
+| Speed | slow: page by page | fast: one request for many videos; there is a daily quota | the owner's time |
+| Risks | Studio's look changes and a reading can go wrong, so there are cross-checks; reading is read only, publishing only after the owner's yes | the access key must be kept safe; ask only for read rights | mistakes when copying; the wrong period or video |
+| Who it suits | for a beginner and one channel | when daily readings without the owner present, a long history or many videos are needed | when the owner connects nothing |
 
-Ieteikums: Sākt ar pārlūku: nav jāuzstāda nekas svešs un redzams ir viss, ko redz īpašnieks. API pielikt, kad vajag nolasījumus bez klātbūtnes vai garu vēsturi. Abus var lietot kopā: API skaitļiem, pārlūks tam, kā API nav. Izvēli jebkurā brīdī var mainīt (AP3).
+Recommendation: Start with the browser: nothing foreign has to be installed and everything the owner sees is visible. Add the API when readings without the owner present or a long history are needed. Both can be used together: the API for numbers, the browser for what the API lacks. The choice can be changed at any time (AN3).
 
-## Konstantes
+## Constants
 
-| Konstante | Vērtība | Nozīme |
+| Constant | Value | Meaning |
 |---|---|---|
-| enkura_vecums | 6 h | pēc cik ilga laika enkurs jāpārbūvē un jāpārlasa |
-| modela_parlasisana | sesijas pirmajā komandā, pēc konteksta saspiešanas, pēc enkura termiņa | kad kanons un prompts tiek nolasīti pilnībā no jauna |
-| izvades_neveiksmes | 2 pēc kārtas | pēc cik neizturētām izvades pārbaudēm tiek reģistrēts incidents |
-| atgadinajumu_skaits | 3 | pēc cik atgādinājumiem jautājums paliek tikai nedēļas atskaitē |
-| nolasijumu_laiki | pārlūka ceļā pirmais nolasījums pēc 24 līdz 48 h, API ceļā pēc 72 h (datu apstrādes aizkave); tad 7., 14., 28. diena | kad pēc publicēšanas nolasa datus |
-| nolasijuma_meginajumi | 3, ik pēc 24 h | cik reižu nolasījumu pārceļ, pirms to pieraksta kā nav mērīts |
-| parauga_klases | zem 50 unikālajiem: nav mērīts; 50 līdz 150: kritumi no 15 % palikušo; 150 līdz 300: no 10 %; virs 300: līmeņu salīdzinājums | ko drīkst secināt no viena video |
-| problemrinda | zudums uz 10 s apmēram divreiz virs savas fāzes fona | kad rinda ir problēma |
-| vartu_intervals | 95 % intervāls pēc Vilsona formulas (maziem paraugiem un daļām pie nulles tas nesarūk līdz punktam) | kā izšķir vārtu stāvokli: nav iziets tikai tad, ja viss intervāls ir zem sliekšņa; iziets, ja viss ir virs; citādi nav mērīts |
-| varti2_slieksnis | klikšķu rādītājs 2 % | zem tā 2. vārti nav iziets |
-| varti3_slieksnis | zudums pirmajās 30 s apmēram divreiz virs sākuma fāzes fona | virs tā 3. vārti nav iziets |
-| prognozes_diapazons | 80 % | prognozes diapazons ir tāds, kurā faktam jātrāpa 8 reizes no 10 |
-| izcila_video_slieksnis | skatījumi vismaz 3 reizes virs sava kanāla tā paša vecuma video mediānas | kad nišas video skaitās izcils |
-| sistemas_zonas | skat. sliekšņu tabulu | sliekšņi sistēmas pašas rādītājiem |
-| bez_ievadem | īpašnieks izvēlas: sistēma piedāvā pati vai darbs gaida | ko darīt, ja īpašnieks nedod savu piemēru, viedokli vai faktu |
-| piekluves_cels | īpašnieks izvēlas: pārlūks, API, abi vai rokas režīms | kā sistēma lasa kanāla datus; sistēma vispirms parāda salīdzinājumu |
-| valodas | īpašnieka valoda sarunā, kanāla valoda scenārijā | sistēma strādā tajā valodā, kurā īpašnieks vada kanālu; komplekta faili ir angliski |
-| kohortas_slieksnis | 3 video ar rezultātiem vai 300 unikālie kopā | kad sākas noteikumu pārskats; spriedums tikai no 300 |
-| maks_izmainas | 3 vienā pārskatā | cik noteikumu izmaiņu drīkst vienā pārskatā |
-| maks_noteikumi | 12 aktīvi | amata noteikumu griesti |
-| maks_testi | 3 vienā scenārijā | cik testu drīkst vienā scenārijā |
-| maks_hipotezes | 4 vienā atskaitē | cik hipotēžu drīkst pielikt pēc viena nolasījuma |
-| scenarija_labojumi | 3 mēģinājumi | cik reižu sistēma pati labo scenāriju pēc skripta pārbaudes |
-| parbauditaja_reizes | 2 | pēc cik nepiekrišanām abi viedokļi iet pie īpašnieka |
-| sarkana_atkartojums | 3 nolasījumi bez izejas | kad sarkanā protokola rīcība jāpārskata |
-| kontroles_testa_ritms | reizi nedēļā un pēc katras komplekta maiņas | cik bieži sistēma pārbauda pati savas pārbaudes |
-| macibu_ritms | noteikumi, funkcijas, statistika: reizi nedēļā; nišas normas un komplekts: reizi mēnesī | pašmācības termiņi pa zonām |
-| parskatu_ritms | kontroles atskaite reizi nedēļā; koncepcija reizi ceturksnī; mērķi reizi 6 līdz 12 mēnešos | kanāla vadības ritms (kanons §9.6) |
-| trajektorijas_periods | 12 līdz 36 mēneši vai viss kanāla mūžs | cik tālu atpakaļ atjauno trajektoriju |
-| sikteli_salidzinajumam | 20 | cik konkurentu sīktēlus un nosaukumus liek blakus |
+| anchor_age | 6 h | after how long the anchor must be rebuilt and reread |
+| model_reread | at the first command of a session, after context compaction, after the anchor's deadline | when the canon and the prompt are read again in full |
+| output_failures | 2 in a row | after how many failed output checks an incident is recorded |
+| reminder_count | 3 | after how many reminders a question stays only in the weekly report |
+| reading_times | on the browser path the first reading after 24 to 48 h, on the API path after 72 h (data processing delay); then days 7, 14, 28 | when data are read after publishing |
+| reading_attempts | 3, every 24 h | how many times a reading is moved before it is written as not measured |
+| sample_classes | under 50 unique viewers: not measured; 50 to 150: drops from 15 % of those remaining; 150 to 300: from 10 %; over 300: comparison of levels | what may be concluded from one video |
+| problem_line | loss per 10 s about twice above the background of its phase | when a line is a problem |
+| gate_interval | 95 % interval by the Wilson formula (for small samples and shares near zero it does not shrink to a point) | how the gate state is decided: not passed only when the whole interval is below the threshold; passed when it is all above; otherwise not measured |
+| gate2_threshold | click-through rate 2 % | below it gate 2 is not passed |
+| gate3_threshold | loss in the first 30 s about twice above the background of the opening phase | above it gate 3 is not passed |
+| forecast_range | 80 % | the forecast range is one the fact must hit 8 times out of 10 |
+| outlier_video_threshold | views at least 3 times above the median of the same channel's videos of the same age | when a niche video counts as an outlier |
+| system_zones | see the threshold table | thresholds for the system's own indicators |
+| without_inputs | the owner chooses: the system proposes or the work waits | what to do when the owner gives no example, opinion or fact of their own |
+| access_path | the owner chooses: browser, API, both or manual mode | how the system reads the channel's data; the system first shows the comparison |
+| languages | the owner's language in conversation, the channel's language in the script | the system works in the language in which the owner runs the channel; the kit files are in English |
+| cohort_threshold | 3 videos with results or 300 unique viewers together | when the rules review starts; a verdict only from 300 |
+| max_changes | 3 in one review | how many rule changes are allowed in one review |
+| max_rules | 12 active | ceiling of rules of the craft |
+| max_tests | 3 in one script | how many tests are allowed in one script |
+| max_hypotheses | 4 in one report | how many hypotheses may be added after one reading |
+| script_repairs | 3 attempts | how many times the system repairs a script itself after the script check |
+| verifier_rounds | 2 | after how many disagreements both views go to the owner |
+| red_repeat | 3 readings without an exit | when the action of the red protocol must be reviewed |
+| control_test_rhythm | once a week and after every change of the kit | how often the system checks its own checks |
+| learning_rhythm | rules, functions, statistics: once a week; niche norms and the kit: once a month | self-learning deadlines by zone |
+| review_rhythm | control report once a week; concept once a quarter; goals once in 6 to 12 months | channel control rhythm (canon §9.6) |
+| trajectory_period | 12 to 36 months or the channel's whole life | how far back the trajectory is rebuilt |
+| thumbnails_to_compare | 20 | how many competitors' thumbnails and titles are placed side by side |
 
-## Aprēķini
+## Calculations
 
-- 95 % intervāls: Vilsona intervāls daļai p no n gadījumiem: centrs (p + z²/2n) / (1 + z²/n), pusplatums z × sqrt(p(1 - p)/n + z²/4n²) / (1 + z²/n), z = 1,96. 0 klikšķu no 46 rādījumiem dod 0 līdz 7,7 %, tātad nav mērīts
-- Kļūda: E = S ⊖ G: katram parametram stāvoklis mīnus mērķis, ar zīmi; zonu nosaka pieļaujamo vērtību kopa, nevis kļūdas lielums
-- Zonas maiņa: ieeja sliktākā zonā pēc ieejas sliekšņa; atgriešanās labākā zonā tikai pēc izejas sliekšņa, kas ir stingrāks; bez pietiekama parauga zona ir nav mērīts
-- Zudums uz 10 s: 1 - (p_beigas / p_sākums)^(10 / sekundes), kur p ir skatītāju daļa rindas sākumā un beigās
-- Fāzes fons: tās pašas fāzes (sākums, vidus, beigas) rindu zuduma mediāna šajā video
-- Kohortas līmenis: visu vienas noteikumu versijas video vidējais, svērts pēc unikālajiem skatītājiem
-- Prognozes kļūda: fakts mīnus prognoze katrā no trim daļām; diapazona trāpījums: jā, ja fakts ir prognozes diapazonā
-- Diapazona platums: no līdzšinējo prognožu kļūdu izkliedes; diapazona trāpījumu daļa = trāpījumi / visas salīdzinātās prognozes
-- Krustpārbaude: skatīšanās laiks ≈ skatījumi × vidējais ilgums; skatījumi no rādījumiem ≈ rādījumi × klikšķu rādītājs; nesakritība virs avota precizitātes padara nolasījumu nederīgu
-- Vārtu diagnoze: secībā: vai video vispār ir rādīts (rādījumi pret kanāla iepriekšējiem video tajā pašā vecumā) → vai datu pietiek → 2. klikšķis (ja nav iziets: iepakojums vai auditorija) → 3. solījums → 4. uzmanība → 5. rezultāts → 6. turpinājums → 1. ideja pēc izslēgšanas. Pirmie neizietie vārti ir mazākais numurs ar stāvokli nav iziets
-- Klikšķa cēloņa atdalīšana: klikšķu rādītājs pa satiksmes avotiem: zems visur, arī meklēšanā un kanāla lapā, nozīmē iepakojumu; zems tikai sākumlapā un ieteikumos blakus nesaistītiem video nozīmē auditoriju; citādi nav atdalīts
-- Kontrolsumma: SHA-256 katram nemaināmā slāņa failam pret komplekta sarakstu
+- 95 % interval: Wilson interval for a share p of n cases: centre (p + z²/2n) / (1 + z²/n), half width z × sqrt(p(1 - p)/n + z²/4n²) / (1 + z²/n), z = 1.96. 0 clicks of 46 impressions gives 0 to 7.7 %, so not measured
+- Error: E = S ⊖ G: for each parameter the state minus the goal, with a sign; the zone is set by the set of allowed values, not by the size of the error
+- Zone change: entry into a worse zone by the entry threshold; return to a better zone only by the exit threshold, which is stricter; without a sufficient sample the zone is not measured
+- Loss per 10 s: 1 - (p_end / p_start)^(10 / seconds), where p is the share of viewers at the start and at the end of the line
+- Phase background: median line loss of the same phase (opening, middle, end) in this video
+- Cohort level: mean of all videos of one rules version, weighted by unique viewers
+- Forecast error: fact minus forecast in each of the three parts; range hit: yes when the fact is within the forecast range
+- Range width: from the spread of the errors of the forecasts so far; share of range hits = hits / all compared forecasts
+- Cross-check: watch time ≈ engaged views × average view duration (since August 2026 a view counts when playback starts, and the average duration is computed from engaged views, so views × duration is not watch time); views from impressions ≈ impressions × click-through rate; rows by traffic source add up to the total; a mismatch above the source's precision makes the reading invalid
+- Gate diagnosis: in order: whether the video was shown at all (impressions against at least 3 earlier videos of the same format at the same age) → whether there are enough data → 2 click (if not passed: packaging or audience) → 3 promise → 4 attention → 5 result → 6 next → 1 idea after exclusion. The first gate not passed is the lowest number with the state not passed
+- Separating the cause of the click: click-through rate by traffic source: low everywhere, also in search and on the channel page, means packaging; low only on the home page and in suggestions beside unrelated videos means audience; otherwise not separated (intent sources need at least 30 impressions)
+- Checksum: SHA-256 for every file of the unchangeable layer against the kit's list

@@ -1,122 +1,122 @@
-# Kur glabājas katrs mainīgais
+# Where each variable is stored
 
-Faili ir kanāla mapē (`channel/`). `sesija`: dzīvo tikai viena notikuma apstrādes laikā.
+The files are in the channel folder (`channel/`). `session`: lives only while one event is handled.
 
-| Mainīgais | Nozīme | Glabājas | Izveidots sākumā |
+| Variable | Meaning | Stored in | Created at the start |
 |---|---|---|---|
-| notikumu_rinda | gaidošie notikumi ar termiņu un veidu | `schedule.json` | jā |
-| notikums | notikums, kas tiek apstrādāts tagad | `sesija` |  |
-| marsruts | process un ieejas solis, ko izvēlējās šķirošana | `sesija` |  |
-| kanons_ok | kanons, pielikums un prompts nolasīti pilnībā | `sesija` |  |
-| kontrolsummas_ok | nemaināmā slāņa kontrolsummas sakrīt | `sesija` |  |
-| ki_ok | komandas ietvars izpildīts; darbu drīkst turpināt | `sesija` |  |
-| enkurs | īss kontroles kopsavilkums: versijas, režīms, sarkanie parametri, atvērtie lēmumi, pēdējais žurnāla ieraksts | `anchor.json` | jā |
-| enkurs_laiks | kad enkurs pēdējoreiz pārbūvēts un pārlasīts | `anchor.json` | jā |
-| atlaujas | ko īpašnieks atļāvis: lasīt, analizēt, pētīt nišu, ieteikt, rakstīt, automātiski nolasījumi, automātiska avotu apskate; sākumā nekas nav atļauts | `permissions.json` | jā |
-| patstavibas_limenis | novērotājs, padomdevējs vai operators; sākumā novērotājs | `permissions.json` | jā |
-| piekluves_cels | kā sistēma lasa kanāla datus: pārlūks, API, abi vai rokas režīms; sākumā nav izvēlēts | `permissions.json` | jā |
-| valoda | īpašnieka valoda (kurā sistēma ar viņu runā) un kanāla valoda (kurā raksta scenārijus); sākumā valoda, kurā īpašnieks uzrakstīja pirmo ziņu | `channel.json` | jā |
-| slieksni | visi vārtu un sistēmas zonu sliekšņi ar avotu, datumu un statusu; sākumā komplekta noklusējumi | `thresholds.json` | jā |
-| piekluve_ok | lasīšanas piekļuve kanālam darbojas; nē nozīmē rokas režīmu | `permissions.json` | jā |
-| aktivais_process | process, kas ir sākts un vēl nav pabeigts: notikums, maršruts, sākuma laiks; tukšs, ja nekas nav iesākts | `schedule.json` | jā |
-| gaida_ipasnieku | noparkotie jautājumi īpašniekam: jautājums, solis, izsaukumu ķēde, sākotnējais notikums, atgādinājumu skaits | `schedule.json` | jā |
-| izvade | atbildes vai atskaites melnraksts pirms pārbaudes | `sesija` |  |
-| izvade_ok | izvade izturējusi pārbaudi | `sesija` |  |
-| neveiksmju_skaits | cik reižu pēc kārtas izvade nav izturējusi pārbaudi | `sesija` |  |
-| zurnals | vadības žurnāls: katrs notikums ar laiku un atsauci; tikai pieaug | `journal.jsonl` | jā |
-| lemumi | īpašnieka lēmumi ar datumu un viņa vārdiem; tikai pieaug | `decisions.md` | jā |
-| izmaksas | tokeni un laiks uz komandu | `system.json` | jā |
-| sistemas_raditaji | sistēmas pašas rādītāji: skaitlis bez avota, video bez prognozes, prognozes kļūdas tendence, diapazona trāpījumi, derīgo nolasījumu daļa | `system.json` | jā |
-| sistemas_zona | sistēmas stāvoklis: darba kārtībā vai sarkans | `system.json` | jā |
-| kontroles_tests | pēdējā kontroles testa rezultāts un datums | `system.json` | jā |
-| macisanas_aptureta | jā, kamēr sistēma ir sarkanā: noteikumi un prasmes netiek mainīti | `system.json` | jā |
-| labojumi | diagnozes un labojuma apraksts incidentam | `system.json` |  |
-| iesaldets | jā, kamēr darbojas sarkanais protokols: otršķirīgais darbs apturēts | `state.json` | jā |
-| statistikas_katalogs | pilns saraksts ar rādītājiem, ko sistēma lasa: definīcija, avots, griezumi, aizkave, precizitāte, kam kalpo | `statistics.json` | jā |
-| avoti | datu avotu reģistrs šim kanālam: kuram rādītājam kāds avots, precizitāte, aizkave | `statistics.json` |  |
-| apgalvojumi | īpašnieka teiktais, sadalīts faktos un pārbaudāmos pieņēmumos | `passport.md` |  |
-| video_saraksts | kanāla video inventārs | `videos/` |  |
-| video_dati | katram video: metadati, iepakojums, transkripts, rindas ar tipiem, nodaļas, statistika, līkne, zudumi | `videos/<id>/` |  |
-| kanala_limenis | kanāla līmeņa fakti: formāti, ritms, tonis, auditorija, satiksmes avoti; vai auditorija ir nosaukta un skaidra | `passport.md` |  |
-| trajektorijas | galveno rādītāju laika rindas ar ātrumu un paātrinājumu | `reports/` |  |
-| sadalijums | kas uzlabojas un kas pasliktinās pa formātiem, tēmām, periodiem, avotiem | `reports/` |  |
-| hipotezes | hipotēzes ar testu, kas tās apstiprinātu, un statusu; tikai pieaug | `hypotheses.md` | jā |
-| testi | testu reģistrs: ko salīdzina, vajadzīgais paraugs, apturēšanas noteikums, statuss | `tests.md` | jā |
-| nolasijumi | laika rinda: katrs nolasītais skaitlis ar avotu, periodu un nolasīšanas laiku; tikai pieaug | `readings.csv` | jā |
-| nolasijums | pašreizējais neapstrādātais nolasījums | `sesija` |  |
-| nolasijums_derigs | nolasījums izturējis derīguma pārbaudi | `sesija` |  |
-| parauga_klase | ko drīkst secināt pēc unikālo skatītāju skaita | `sesija` |  |
-| likne_pa_rindam | noturēšanas līkne pa rindām un nodaļām: zudums uz 10 s, fons, problēmrindas | `videos/<id>/` |  |
-| trauceti | traucētāji: skatījumi ne no rādījumiem, avoti, tests, TV daļa | `videos/<id>/` |  |
-| varti | šī video vārtu stāvoklis: katriem no sešiem vārtiem iziets, nav iziets vai nav mērīts; pirmie neizietie vārti; 2. vārtiem: iepakojums, auditorija vai nav atdalīts | `videos/<id>/` |  |
-| kanala_varti | vārtu stāvoklis katram video un kanālam kopā: pie kuriem vārtiem video apstājas visbiežāk; kanāla pirmie neizietie vārti | `state.json` |  |
-| S | stāvokļa vektors: mērķu parametru izmērītās vērtības tagad | `state.json` |  |
-| E | kļūdas vektors: stāvoklis pret mērķi katram parametram | `state.json` |  |
-| zonu_stavoklis | katra parametra zona tagad: zaļa, dzeltena, sarkana, nav mērīts | `state.json` |  |
-| merku_kandidati | mērķu kandidāti no sešu jomu skenējuma | `passport-draft.md` |  |
-| G | mērķu vektors: parametri ar sešiem laukiem, četri slāņi, secība; līdz apstiprinājumam melnrakstā | `passport.md` |  |
-| seciba_apstiprinata | īpašnieks apstiprinājis atteikšanās secību | `passport.md` |  |
-| zonas | katra parametra zonu robežas ar iemeslu, ieejas un izejas sliekšņi | `passport.md` |  |
-| sviras | sviru saraksts ar testu: var kustināt šodien, aizkave, atgriezeniskums | `passport.md` |  |
-| apstakli | apstākļi, ko nevar mainīt; uz tiem neplāno | `passport.md` |  |
-| faktori | vides faktori: virziens, stiprums, atpazīts vai aizdomas, instruments | `passport.md` |  |
-| raditaju_kede | ķēde no rezultāta līdz svirām pa sešiem vārtiem, ar vadošajiem un aizsargrādītājiem | `passport.md` |  |
-| prognozes_kanals | divas prognozes kanālam: ja nekas nemainās; ja plāns nostrādā | `forecasts.jsonl` |  |
-| bistamakais_notikums | notikums ar datumu, kas draud ar tuvāko neatgriezenisko zaudējumu | `passport.md` |  |
-| plani | viens plāns katram mērķim (pieci jautājumi) un atpakaļgaitas tabula | `passport.md` |  |
-| rezerve | stabilitātes rezerve: gatavi scenāriji, īpašnieka laiks | `passport.md` |  |
-| rezims | līdzsvara režīms vai manevrs | `channel.json` |  |
-| manevrs | manevra palaišanas nosacījumi, koridors, kontrolpunkti; sākumā tukšs | `passport.md` | jā |
-| kalendars | pārskatu ritms: nedēļa, ceturksnis, mērķu pārskats | `schedule.json` |  |
-| pase_versija | vadības pases versija; 0 nozīmē, ka pase nav apstiprināta | `channel.json` | jā |
-| sarkana_plans | rīcības priekšlikums sarkanajam parametram | `reports/` |  |
-| konkurenti | nišas konkurentu kopa | `niche/` |  |
-| nisas_video | atlasītie izcilie video | `niche/` |  |
-| nisas_merijumi | izcilo video uzbūves un iepakojuma mērījumi | `niche/` |  |
-| nisas_virziens | niša aug, sarūk vai nav mērīts | `niche/` |  |
-| nisas_paka | nišas normu paka ar versiju; sākumā komplekta sākuma paka | `niche/` | jā |
-| temu_kandidati | tēmu kandidāti ar pamatojumu | `niche/` |  |
-| tema | izvēlētā tēma ar mērķi, ko tā kustina | `videos/<id>/` |  |
-| autora_ievades | īpašnieka paša piemērs, viedoklis un fakts ar avotu | `videos/<id>/` |  |
-| scenarijs | scenārijs: rindas ar tipiem, nodaļas, ko rādīt, versiju rinda | `videos/<id>/` |  |
-| testa_plans | šī video tests: ko salīdzina, paraugs, apturēšanas noteikums; vai nav testa | `videos/<id>/` |  |
-| parbaudes_rezultats | scenārija skripta pārbaudes rezultāts | `sesija` |  |
-| iepakojums | nosaukums un sīktēla iecere | `videos/<id>/` |  |
-| prognoze_video | prognoze trīs daļās ar diapazoniem un nosacījumiem | `videos/<id>/` |  |
-| atbilstiba | atbilstības saraksts noteikumiem un ierobežojumiem | `videos/<id>/` |  |
-| video_registrs | video reģistrs ar statusu; tikai pieaug | `videos/registry.csv` | jā |
-| publicesanas_ieraksts | kas tiešām publicēts un kad | `videos/<id>/` |  |
-| rindu_laiki | katras rindas sākuma laiks publicētajā video | `videos/<id>/` |  |
-| nolasijumu_grafiks | nolasījumu termiņi šim video un mēģinājumu skaits | `schedule.json` |  |
-| prognozes_zurnals | prognoze, fakts, kļūda, diapazona trāpījums; tikai pieaug | `forecasts.jsonl` | jā |
-| prognozes_kluda | fakts mīnus prognoze trīs daļās; rindu trāpījums | `videos/<id>/` |  |
-| jaunas_problemas | jaunās problēmas pēc šķirošanas | `sesija` |  |
-| atskaite | gatavā atskaite | `reports/` |  |
-| ipasnieka_komentars | īpašnieka komentārs par atskaiti | `reports/` |  |
-| noteikumi | spēkā esošā noteikumu versija (scenārijs, iepakojums, tēmas) ar pakāpēm | `rules.md` | jā |
-| noteikumu_zurnals | kas mainīts, kāpēc ar skaitļiem, spriedums vēlāk; tikai pieaug | `rules-log.md` | jā |
-| kohortas | kohortu tabula pa noteikumu versijām; zudums pa rindu tipiem | `reports/` |  |
-| pieradijumi | pierādījumi katram noteikumam un spriedums par iepriekšējo versiju | `reports/` |  |
-| izmainu_piedavajums | noteikumu izmaiņu priekšlikums | `reports/` |  |
-| parbauditaja_sledziens | neatkarīgā pārbaudītāja slēdziens | `reports/` |  |
-| kalibracija | prognožu bāzes vērtības, diapazona platums, diapazona trāpījumu daļa | `calibration.json` | jā |
-| prasmes | prasmju saturs pa zonām ar versiju, datumu un avotu; iepriekšējās versijas paliek | `skills/` | jā |
-| prasmju_registrs | katrai zonai: versija, pēdējā mācīšanās, pēdējā pārbaude, nākamā pārbaude | `skills.json` | jā |
-| macibu_zurnals | katrs apskatītais avota ieraksts ar iznākumu; tikai pieaug | `learning-log.jsonl` | jā |
-| avotu_saraksts | definētie mācību avoti pa zonām | `skills.json` | jā |
-| jaunie_ieraksti | avotu ieraksti, kas jaunāki par pēdējo redzēto, ar šķirojumu | `learning-pending.json` |  |
-| macibu_kopsavilkums | īss kopsavilkums īpašniekam | `reports/` |  |
-| macibu_lemumi | īpašnieka lēmums par katru punktu | `sesija` |  |
+| event_queue | waiting events with a deadline and a kind | `schedule.json` | yes |
+| event | the event being handled now | `session` |  |
+| route | process and entry step chosen by the routing | `session` |  |
+| canon_ok | canon, annex and prompt read in full | `session` |  |
+| checksums_ok | checksums of the unchangeable layer match | `session` |  |
+| cf_ok | command frame done; work may go on | `session` |  |
+| anchor | short control summary: versions, mode, red parameters, open decisions, last journal entry | `anchor.json` | yes |
+| anchor_time | when the anchor was last rebuilt and reread | `anchor.json` | yes |
+| permissions | what the owner has permitted: read, analyse, research the niche, advise, write, automatic readings, automatic source checks; at the start nothing is permitted | `permissions.json` | yes |
+| autonomy_level | observer, adviser or operator; observer at the start | `permissions.json` | yes |
+| access_path | how the system reads the channel's data: browser, API, both or manual mode; not chosen at the start | `permissions.json` | yes |
+| language | the owner's language (in which the system speaks with them) and the channel's language (in which scripts are written); at the start the language of the owner's first message | `channel.json` | yes |
+| thresholds | all gate and system zone thresholds with source, date and status; at the start the kit's defaults | `thresholds.json` | yes |
+| access_ok | read access to the channel works; no means manual mode | `permissions.json` | yes |
+| active_process | a process that was started and is not finished yet: event, route, start time; empty when nothing is started | `schedule.json` | yes |
+| waiting_owner | questions parked for the owner: question, step, call chain, original event, number of reminders | `schedule.json` | yes |
+| output | draft of an answer or a report before the check | `session` |  |
+| output_ok | the output passed the check | `session` |  |
+| failure_count | how many times in a row the output has failed the check | `session` |  |
+| journal | control journal: every event with time and reference; only grows | `journal.jsonl` | yes |
+| decisions | the owner's decisions with date and their words; only grows | `decisions.md` | yes |
+| costs | tokens and time per command | `system.json` | yes |
+| system_indicators | the system's own indicators: number without a source, video without a forecast, trend of the forecast error, range hits, share of valid readings | `system.json` | yes |
+| system_zone | state of the system: in working order or red | `system.json` | yes |
+| control_test | result and date of the last control test | `system.json` | yes |
+| learning_paused | yes while the system is red: rules and skills are not changed | `system.json` | yes |
+| repairs | diagnosis and description of the repair for an incident | `system.json` |  |
+| frozen | yes while the red protocol runs: secondary work stopped | `state.json` | yes |
+| statistics_catalog | full list of the indicators the system reads: definition, source, breakdowns, delay, precision, what it serves | `statistics.json` | yes |
+| data_sources | register of data sources for this channel: which source for which indicator, precision, delay | `statistics.json` |  |
+| claims | what the owner said, split into facts and assumptions to test | `passport.md` |  |
+| video_list | inventory of the channel's videos | `videos/` |  |
+| video_data | for each video: metadata, packaging, transcript, lines with types, chapters, statistics, curve, losses | `videos/<id>/` |  |
+| channel_level | channel level facts: formats, rhythm, tone, audience, traffic sources; whether the audience is named and clear | `passport.md` |  |
+| trajectories | time series of the main indicators with speed and acceleration | `reports/` |  |
+| breakdown | what improves and what gets worse by format, topic, period, source | `reports/` |  |
+| hypotheses | hypotheses with the test that would confirm them and a status; only grows | `hypotheses.md` | yes |
+| tests | register of tests: what is compared, needed sample, stopping rule, status | `tests.md` | yes |
+| readings | time series: every number read, with source, period and time of reading; only grows | `readings.csv` | yes |
+| reading | the current raw reading | `session` |  |
+| reading_valid | the reading passed the validity check | `session` |  |
+| sample_class | what may be concluded from the number of unique viewers | `session` |  |
+| curve_by_line | retention curve by line and chapter: loss per 10 s, background, problem lines | `videos/<id>/` |  |
+| disturbances | disturbances: views not from impressions, sources, test, TV share | `videos/<id>/` |  |
+| gates | gate state of this video: each of the six gates passed, not passed or not measured; the first gate not passed; for gate 2: packaging, audience or not separated | `videos/<id>/` |  |
+| channel_gates | gate state for each video and the channel as a whole: at which gate videos stop most often; the channel's first gate not passed | `state.json` |  |
+| S | state vector: measured values of the goal parameters now | `state.json` |  |
+| E | error vector: state against the goal for each parameter | `state.json` |  |
+| zone_state | zone of each parameter now: green, yellow, red, not measured | `state.json` |  |
+| goal_candidates | goal candidates from the six-area scan | `passport-draft.md` |  |
+| G | goal vector: parameters with six fields, four layers, order; a draft until approved | `passport.md` |  |
+| order_approved | the owner approved the order of giving up | `passport.md` |  |
+| zones | zone boundaries of each parameter with the reason, entry and exit thresholds | `passport.md` |  |
+| levers | list of levers with the test: can be moved today, delay, reversibility | `passport.md` |  |
+| conditions | conditions that cannot be changed; nothing is planned on them | `passport.md` |  |
+| factors | environment factors: direction, strength, recognised or suspected, instrument | `passport.md` |  |
+| indicator_chain | chain from the result to the levers through the six gates, with leading and guard indicators | `passport.md` |  |
+| channel_forecasts | two forecasts for the channel: if nothing changes; if the plan works | `forecasts.jsonl` |  |
+| most_dangerous_event | an event with a date that threatens the nearest irreversible loss | `passport.md` |  |
+| plans | one plan for each goal (five questions) and a backward table | `passport.md` |  |
+| reserve | stability reserve: ready scripts, the owner's time | `passport.md` |  |
+| mode | equilibrium mode or maneuver | `channel.json` |  |
+| maneuver | maneuver launch conditions, corridor, checkpoints; empty at the start | `passport.md` | yes |
+| calendar | rhythm of reviews: week, quarter, goal review | `schedule.json` |  |
+| passport_version | version of the control passport; 0 means the passport is not approved | `channel.json` | yes |
+| red_plan | proposal for action on a red parameter | `reports/` |  |
+| competitors | the niche's competitor set | `niche/` |  |
+| niche_videos | selected outlier videos | `niche/` |  |
+| niche_measurements | measurements of the outliers' structure and packaging | `niche/` |  |
+| niche_direction | the niche grows, shrinks or is not measured | `niche/` |  |
+| niche_pack | niche norm pack with a version; at the start the kit's starter pack | `niche/` | yes |
+| topic_candidates | topic candidates with the reasoning | `niche/` |  |
+| topic | the chosen topic with the goal it moves | `videos/<id>/` |  |
+| author_inputs | the owner's own example, opinion and a fact with a source | `videos/<id>/` |  |
+| script | script: lines with types, chapters, what to show, version line | `videos/<id>/` |  |
+| test_plan | the test of this video: what is compared, sample, stopping rule; or no test | `videos/<id>/` |  |
+| check_result | result of the script check | `session` |  |
+| packaging | title and thumbnail concept | `videos/<id>/` |  |
+| video_forecast | forecast in three parts with ranges and conditions | `videos/<id>/` |  |
+| compliance | compliance list against the rules and constraints | `videos/<id>/` |  |
+| video_register | video register with status; only grows | `videos/registry.csv` | yes |
+| publishing_record | what was really published and when | `videos/<id>/` |  |
+| line_timings | start time of each line in the published video | `videos/<id>/` |  |
+| reading_schedule | reading deadlines for this video and the number of attempts | `schedule.json` |  |
+| forecast_log | forecast, fact, error, range hit; only grows | `forecasts.jsonl` | yes |
+| forecast_error | fact minus forecast in three parts; line hits | `videos/<id>/` |  |
+| new_problems | new problems after sorting | `session` |  |
+| report | the finished report | `reports/` |  |
+| owner_comment | the owner's comment on the report | `reports/` |  |
+| rules | the rules version in force (script, packaging, topics) with grades | `rules.md` | yes |
+| rules_log | what changed, why with numbers, the verdict later; only grows | `rules-log.md` | yes |
+| cohorts | cohort table by rules version; loss by line type | `reports/` |  |
+| evidence | evidence for each rule and the verdict on the previous version | `reports/` |  |
+| change_proposal | proposal for rule changes | `reports/` |  |
+| verifier_verdict | the independent verifier's verdict | `reports/` |  |
+| calibration | base values of the forecasts, range width, share of range hits | `calibration.json` | yes |
+| skills | skill content by zone with version, date and source; earlier versions stay | `skills/` | yes |
+| skills_register | for each zone: version, last learning, last check, next check | `skills.json` | yes |
+| learning_log | every source entry looked at, with the outcome; only grows | `learning-log.jsonl` | yes |
+| source_list | defined learning sources by zone | `skills.json` | yes |
+| new_entries | source entries newer than the last seen, with sorting | `learning-pending.json` |  |
+| learning_summary | short summary for the owner | `reports/` |  |
+| learning_decisions | the owner's decision on each point | `session` |  |
 
-## Ārējās ievades
+## External inputs
 
-| Ievade | Kas tā ir |
+| Input | What it is |
 |---|---|
-| ipasnieka_komanda | tas, ko īpašnieks uzraksta sistēmai |
-| ipasnieka_atbilde | īpašnieka atbilde uz sistēmas jautājumu (jā, nē, labojumi, izvēle) |
-| pulkstenis | sistēmas laiks (avots: dators); lieto termiņiem un ierakstu laikam |
-| kanala_dati | dati no īpašnieka YouTube kanāla, lasīti ar viņa atļauju (API vai pārlūks); tikai lasīšana |
-| publiskie_dati | publiski redzami dati par citiem kanāliem un video |
-| avotu_saturs | definēto oficiālo avotu saturs (15. sadaļa dokumentā 10) |
-| komplekta_faili | nemaināmais slānis: kanons YouTube kanāliem (JMC-1-YT, §0 līdz §17), prompts, vārti, skripti, ar kontrolsummām |
-| izdevja_versija | komplekta izdevēja jaunākā versija |
+| owner_command | what the owner writes to the system |
+| owner_answer | the owner's answer to a question of the system (yes, no, corrections, a choice) |
+| clock | system time (source: the computer); used for deadlines and the time of entries |
+| channel_data | data from the owner's YouTube channel, read with their permission (API or browser); reading only, except publishing after the owner's yes |
+| public_data | publicly visible data about other channels and videos |
+| source_content | content of the defined official sources (section 15 of document 10) |
+| kit_files | the unchangeable layer: the canon for YouTube channels (JMC-1-YT, §0 to §17), prompt, gate, scripts, with checksums |
+| publisher_version | the kit publisher's latest version |

@@ -1,4 +1,4 @@
-"""Command gate, the mechanical part (steps KI1 to KI5 and KI8).
+"""Command gate, the mechanical part (steps CF1 to CF5 and CF8).
 
 Run before every command. It answers: is the canon complete, is the immutable layer unchanged, does the
 channel folder exist, is the journal intact, is the anchor fresh, is the system itself red.

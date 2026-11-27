@@ -12,6 +12,6 @@ Run this before anything else, in every session and before every command. Paths 
 7. Before a report goes to the owner or into the history, every number in it must have a source: a stored value, arithmetic shown in a line `Computed: x = a * b`, or a line that starts with `Assumption:`. `core/scripts/checks.py` holds the check.
 8. Before any advice about a video, run the gate diagnosis (`python core/scripts/gates.py reading.json`) and start from the first gate not passed (canon §17.4, §17.5).
 
-9. Reading the channel (step AT3): through the browser follow `core/reading/browser.md`, then take the reading with `python core/scripts/reading.py take <file>`. The statistics catalog in `channel/statistics.json` says what each number means and where it is read.
+9. Reading the channel (step FB3): through the browser follow `core/reading/browser.md`, then take the reading with `python core/scripts/reading.py take <file>`. The statistics catalog in `channel/statistics.json` says what each number means and where it is read.
 
 Status: the gate, the channel folder, the journal, the anchor, the checks, the control test, the gate diagnosis, the operating prompt, the written procedures and reading through the browser are in place. The API path is not built yet.

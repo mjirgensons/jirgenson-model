@@ -1,8 +1,8 @@
-"""Statistics catalog (variable statistikas_katalogs, file statistics.json; steps AT3, IV4, PM1).
+"""Statistics catalog (variable statistikas_katalogs, file statistics.json; steps FB3, EC4, SL1).
 
 Every indicator the system reads: what it means, where it is read in each access path, the period,
 the precision, which gate it serves. A field read from the channel that is not in the catalog is kept
-raw and queued for learning (event E_NEZINAMS_RADITAJS); it is never interpreted from memory.
+raw and queued for learning (event E_UNKNOWN_INDICATOR); it is never interpreted from memory.
 
 Platform facts here were checked on YouTube Help on the date in "checked". They change: the learning
 process re-checks them on its schedule.

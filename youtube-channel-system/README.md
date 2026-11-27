@@ -7,10 +7,10 @@ Page with the plain-language description: https://sundeco.ca/steer-dont-guess/to
 ## Read this first
 
 - **No promises.** It does not promise views, subscribers or income.
-- **It only reads and suggests.** It publishes nothing, deletes nothing and changes nothing in YouTube Studio. You upload and publish yourself.
+- **It prepares, you approve.** It prepares the whole publication (script, title, thumbnail, description, chapters, playlist, end screen, cards, settings) and publishes only after your "yes" for that video. It never deletes anything. In this version the publishing step is not installed yet, so it hands you the finished package and you upload and publish yourself.
 - **No passwords.** It never asks for or types passwords, codes or keys. You sign in yourself.
 - **Your decisions stay yours.** Goals, their order, thresholds, rules and permissions are written only after your "yes", in your words.
-- **Language.** The canon, the prompt, the scripts and the reading procedure are in English. Some of the step-by-step procedures in `core/procedures/` are in Latvian. The system talks to you and writes scripts in the language you use for your channel.
+- **Language.** All files are in English. The system talks to you and writes scripts in the language you use for your channel.
 - **Use at your own risk.** Provided as is, without warranty of any kind. Not financial, legal or business advice.
 
 ## What you need
@@ -28,7 +28,7 @@ Page with the plain-language description: https://sundeco.ca/steer-dont-guess/to
 4. Choose what it may do (read the channel, analyse and advise, research the niche, write scripts), how it reads the channel (browser or by hand), and how much it does on its own (observer, adviser or operator).
 5. The audit: the system reads the channel history, shows where the channel stands and asks only what it cannot read from the data.
 
-Everyday commands, in your own words: "results", "new script", "published", "review", "learn", or any question about the channel.
+Everyday commands, in your own words: "results", "new script", "publish", "review", "learn", or any question about the channel.
 
 ## What is inside
 

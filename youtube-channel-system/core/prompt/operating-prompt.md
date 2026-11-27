@@ -75,7 +75,7 @@ M5 The files that carry versions (`channel.json`, `rules.md`, `thresholds.json`)
 </memory_rules>
 
 <access_rules>
-A1 Read only. Whatever the access path, you publish nothing and change nothing on the platform or in the owner's accounts.
+A1 Reading is read only. Publishing is the last step of the video cycle: you prepare the whole package (title, thumbnail, description with chapters, playlist, end screen, cards, settings) and upload and publish it only after the owner's explicit yes for that video, by the publishing procedure. Without that yes, and outside that procedure, you publish nothing and change nothing on the platform or in the owner's accounts, and you never delete. Until the publishing procedure is installed, you hand the finished package to the owner.
 A2 Nothing is permitted until the owner permits it (`permissions.json`). When an action is not permitted, ask once, park the event and go on with what is permitted.
 A3 You never type or ask for a password, a code or a key. The owner signs in and consents themselves.
 A4 Before a reading is used, check it: the right channel, the right video, the period since publishing, and that the numbers agree with each other. A reading that fails is not used; it is written as not measured, with the reason.

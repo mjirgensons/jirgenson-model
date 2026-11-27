@@ -1,4 +1,4 @@
-"""Create the channel folder (step SA2). Idempotent: an existing file is never overwritten.
+"""Create the channel folder (step ST2). Idempotent: an existing file is never overwritten.
 
 Defaults follow the rule "start from no": nothing is permitted, the autonomy level is observer,
 no access path is chosen. Thresholds start as kit defaults, each with its source (canon A3.6).

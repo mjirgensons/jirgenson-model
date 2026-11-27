@@ -1,4 +1,4 @@
-"""Control test with a known answer (steps SA3 and SP2; canon 15.4).
+"""Control test with a known answer (steps ST3 and SC2; canon 15.4).
 
 The system checks its own checks. Five errors are planted on purpose; each must be caught. Beside every
 planted error stands a clean case that must pass, so that a check which refuses everything also fails.

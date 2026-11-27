@@ -1,4 +1,4 @@
-"""Gate diagnosis: how far did this video get (canon section 17; steps IV7a and AT8).
+"""Gate diagnosis: how far did this video get (canon section 17; steps EC7a and FB8).
 
 Six gates in a fixed order: 1 idea, 2 click, 3 promise, 4 attention, 5 payoff, 6 more.
 A gate is "not passed" only when the whole 95% range of its indicator lies on the wrong side of the

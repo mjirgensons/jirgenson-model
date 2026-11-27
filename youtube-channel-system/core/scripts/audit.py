@@ -1,4 +1,4 @@
-"""Channel audit, the mechanical part (process IV, steps IV2 to IV7a; module M3).
+"""Channel audit, the mechanical part (process EC, steps EC2 to EC7a; module M3).
 
 Input: one channel-level reading (lifetime), written while reading the channel (reading/browser.md,
 section "Channel audit"). Output: checks, the channel level, the trajectory, the split by format and by
