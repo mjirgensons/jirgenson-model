@@ -14,6 +14,7 @@ Companion files to the book by Martin Jirgenson, *Steer, Don't Guess. Setting Pr
 - `jirgenson_canon_v1.0_en.txt`: the canon of the model (Appendix H of the book). A compact rulebook, sections §0 to §16, canon-id JMC-1.
 - `jirgenson_prompt_v1.5-c_en.txt`: the operating prompt, current version. Use this one. It tells the assistant how to work with the canon. It is written in English; the assistant replies in the language you write in. This is the exact file that produced the results in the Experiment section below (byte for byte the same as `experiments/E5-blind-test-2026-10/prompt/operating_prompt_v1.5-c.md`, SHA-256 `36ab059b…a269477`).
 - `jirgenson_prompt_v1.1_en.txt`: the earlier version printed in the book (Appendix I, edition 1.1). Kept so that the book's reference stays valid; it corresponds to the tested version v1.3-c (three small differences, listed in `STUDY.md`). If you already use it, switching to v1.5-c needs nothing else: same canon, same steps.
+- `youtube-channel-system/`: **new, preview v0.3.** A ready folder that lets Claude (Claude Code) run a YouTube channel by the Jirgenson Model: an audit, goals with zones, a forecast before every video and a six-gate diagnosis of where it stopped. It reads only and never publishes. Download [the .zip](youtube-channel-system/jirgenson-youtube-system-v0.3.zip); plain-language description on [the tools page](https://sundeco.ca/steer-dont-guess/tools/youtube-channel-system/).
 
 ## How to use
 
