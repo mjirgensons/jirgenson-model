@@ -330,6 +330,8 @@ def update_state(channel=None, now=None, write=True):
 
 
 def summary(res):
+    if not res["state"]:
+        return "no goals yet: the control passport is not approved, so there is nothing to measure against."
     parts = []
     for s, e, p in zip(res["state"], res["error"], res["path"]):
         gid = s["goal"]
