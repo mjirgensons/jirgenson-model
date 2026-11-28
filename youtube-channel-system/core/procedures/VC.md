@@ -71,16 +71,16 @@ Next: approves or corrects → VC4d; rejects all → VC4; no answer → WAIT.
 Canon: §15.3, §15.2
 
 ## VC4d (system) Who writes
-Reads who writes the scripts (roles). The system writes: its skill is checked first. The owner, their agent or a writer session writes: the system gives the brief and waits for the script. Nobody writes: the brief and the advice are the output.
+Reads who writes the scripts (roles). Whoever writes, the skill is checked first: the brief for another writer carries the rules too, and without them it says only where and which lever, not how.
 Reads: roles. Writes: nothing.
-Next: the system writes → VC4e; another writes, or nobody → VC5a; not chosen yet → VC4f.
+Next: chosen → VC4e; not chosen yet → VC4f.
 Canon: §6, §5.2
 
 ## VC4e (system) Skill check
-Calls the skill check for gates 3 to 6 of the script (LN); the level goes into the output and into the forecast range.
+Calls the skill check for the gates the script must open (LN); the level goes into the output, into the brief and into the forecast range. Then the system writes, or the brief goes to the writer.
 Calls: LN.
-Reads: nothing. Writes: nothing.
-Next: returned with the level → VC5; the writing goes to a separate writer session → VC5a.
+Reads: roles. Writes: nothing.
+Next: returned, the system writes → VC5; returned, another writes or nobody, or a separate writer session was chosen → VC5a.
 Canon: §4.4, §7.6
 
 ## VC4f (owner) Chooses who writes
