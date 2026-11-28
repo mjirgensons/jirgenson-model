@@ -32,7 +32,7 @@ Canon: §11
 
 ## MC4 (system) Runs the process
 Runs the chosen process from its entry step or resumes the parked step. The process returns when it is finished or when it parks a question for the owner.
-Calls: ST, EC, VC, VP, FB, RR, SL, CC, SC, AN.
+Calls: ST, EC, VC, VP, FB, RR, SL, LN, CC, SC, AN, AN:AN4.
 Reads: route. Writes: output.
 Next: the process returned or waits for the owner → MC5 [guarantees: INIT].
 Canon: §0.1

@@ -32,7 +32,7 @@ Page with the plain-language description: https://sundeco.ca/steer-dont-guess/to
 5. The audit: the system reads the channel history, shows where the channel stands and asks only what it cannot read from the data. The readiness line shows the percent as you go.
 6. It asks who writes your scripts and who makes the videos: you, your own agent or tool, the system, a separate writer session, or nobody (only the brief and advice).
 
-Everyday commands, in your own words: "results", "new script", "produce", "publish", "review", "learn", "learn a skill", or any question about the channel.
+Everyday commands, in your own words: "panel" (goals, state, zones and what waits for you, on one screen), "help" (everything you can write, and what is not in this version), "results", "new script", "produce", "review", "learn a skill", or any question about the channel.
 
 ## What is inside
 
@@ -40,9 +40,9 @@ Everyday commands, in your own words: "results", "new script", "produce", "publi
 - `core/GATE.md`: the session gate, run before every command.
 - `core/canon/`: the canon for YouTube channels, JMC-1-YT v1.0 (sections §0 to §17, with the six gates in §17).
 - `core/prompt/operating-prompt.md`: the operating prompt.
-- `core/procedures/`: all 214 steps of the algorithm in 14 processes, video production and learning a missing skill included.
+- `core/procedures/`: all 215 steps of the algorithm in 14 processes, video production and learning a missing skill included.
 - `core/reading/browser.md`: how the channel is read through the owner's browser.
-- `core/scripts/`: 16 Python scripts for everything that must be exact: the gates before every command and every production step, the control function (state, error, zones, the path to the deadline, forecast against fact), the readiness of the control function and the skill level, intervals, the production checks, the journal.
+- `core/scripts/`: 17 Python scripts for everything that must be exact: the gates before every command and every production step, the control function (state, error, zones, the path to the deadline, forecast against fact), the readiness of the control function and the skill level, the control panel and help, intervals, the production checks, the journal.
 - `core/MANIFEST.sha256`: checksums of the core. The gate stops if a core file was changed.
 
 The channel folder `channel/` is created by the first start. Keep it: an update replaces only `core/`. Your channel's own style (thumbnails, voice, music, pictures) goes into `channel/skills/` after your yes; the production steps read it every time.

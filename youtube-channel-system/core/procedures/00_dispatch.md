@@ -36,6 +36,7 @@ These procedures are generated from the algorithm source; corrections are made i
 | E_ANSWER | the owner answers a parked question | the parked step (the process resumes there) |
 | E_ANSWER to a permission question / E_COMMAND: permissions | owner | AN3 |
 | E_COMMAND: question | owner | AN1 |
+| E_COMMAND: panel / help / questions | owner ("panel", "status", "help", "what can you do", "what do you wait for") | AN4 |
 | A postponed event (any of the above) | AN3 (after the owner's yes puts the original event back in the queue) | the same handler as for the original event |
 | E_STOP / E_RESUME | owner | MC9 / MC1 (in the main cycle) |
 
@@ -66,4 +67,4 @@ These procedures are generated from the algorithm source; corrections are made i
 | SL | Self-learning | SL1 | `SL.md` |
 | CC | Channel control | CC1, CC2, CC2f, CC3, CC4b, CC5, CC6 | `CC.md` |
 | SC | System self-control | SC1, SC2, SC4 | `SC.md` |
-| AN | Answers, reminders and permissions | AN1, AN2, AN3 | `AN.md` |
+| AN | Answers, reminders and permissions | AN1, AN2, AN3, AN4 | `AN.md` |
