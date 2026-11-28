@@ -8,10 +8,13 @@ The package of one video lives in videos/<id>/publish.json:
 File paths are relative to videos/<id>/.
 
   python publish.py check --video ID      every rule of the package; exit 0 only when all hold
-  python publish.py record --video ID --url URL     after the owner published: register, journal, readings
+  python publish.py record --video ID --url URL [--by-owner]   after the publication: register, journal, readings
 
-The system never clicks Publish (or Schedule) before `check` passes, and `check` passes only when the
-journal holds the owner's DECISION for this video in their own words (prompt A1, GATE 5).
+Publishing is optional (Martin 2026-11-28 16:14): the system always prepares and checks the package, but
+uploads only when the production profile gives "publishing" to the system and the journal holds the owner's
+DECISION for this video in their own words (prompt A1, GATE 5); the upload is private unless that decision names
+another visibility. Otherwise the checked package is handed to the owner, who uploads it, and `record --by-owner`
+writes the record afterwards.
 """
 import json
 import os
@@ -120,26 +123,32 @@ def check(video, channel=None):
     for f in checks.content_check(title + "\n" + desc, areas):
         if f["kind"] == "forbidden":
             P.append("content (%s): '%s' in the title or description" % (f["area"], f["text"]))
+    package_ok = not P
     yes = owner_yes(ch, video)
+    if "publishing" not in (prof.get("does") or []):
+        P.append("the profile gives publishing to the owner: the system hands the checked package over and does not upload")
     if yes is None:
         P.append("no DECISION of the owner in their own words to publish %s in the journal" % video)
-    return {"ok": not P, "problems": P, "owner_yes": yes and {"n": yes["n"], "quote": yes.get("quote")}}
+    return {"ok": not P, "package_ok": package_ok, "problems": P, "owner_yes": yes and {"n": yes["n"], "quote": yes.get("quote")}}
 
 
-def record(video, url, channel=None):
+def record(video, url, channel=None, by_owner=False):
+    """After the publication: by the system (needs everything of check) or by the owner by hand (needs the package)."""
     ch = common.channel_dir(channel)
     c = check(video, ch)
-    if not c["ok"]:
+    if not (c["package_ok"] if by_owner else c["ok"]):
         raise ValueError("the package does not pass its check: " + "; ".join(c["problems"]))
     vdir = os.path.join(ch, "videos", video)
     rec = {"video": video, "url": url, "recorded": common.now_iso(), "package": common.read_json(os.path.join(vdir, "publish.json")),
-           "owner_yes": c["owner_yes"]}
+           "owner_yes": c["owner_yes"], "uploaded_by": "owner" if by_owner else "system"}
     common.write_json(os.path.join(vdir, "publishing-record.json"), rec)
     sch_p = os.path.join(ch, "schedule.json")
     sch = common.read_json(sch_p, {"queue": []})
     sch.setdefault("queue", []).append({"event": "E_PUBLISHED", "video": video, "added": common.now_iso(), "why": "publishing record written (PB4); VC14 plans the readings"})
     common.write_json(sch_p, sch)
-    journal.append("ACTION", "Published %s (%s) after the owner's decision n%s; publishing record written; readings queued." % (video, url, c["owner_yes"]["n"]), channel=ch)
+    journal.append("ACTION", ("The owner published %s (%s) by hand from the checked package" % (video, url)) if by_owner else
+                   ("Published %s (%s) after the owner's decision n%s" % (video, url, c["owner_yes"]["n"])) +
+                   "; publishing record written; readings queued.", channel=ch)
     return rec
 
 
@@ -147,7 +156,7 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     vid = a[a.index("--video") + 1]
     if a[0] == "record":
-        print(json.dumps(record(vid, a[a.index("--url") + 1]), ensure_ascii=False, indent=2))
+        print(json.dumps(record(vid, a[a.index("--url") + 1], by_owner="--by-owner" in a), ensure_ascii=False, indent=2))
     else:
         r = check(vid)
         print(json.dumps(r, ensure_ascii=False, indent=2))

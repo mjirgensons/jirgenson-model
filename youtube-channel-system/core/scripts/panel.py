@@ -29,7 +29,7 @@ COMMANDS = [
     ("learn a skill", "learn a missing skill from your niche's best videos; shown to you before it is used"),
     ("learn", "check the skills against their sources"),
     ("profile", "what the system does for you, formats, tools, hours a week, content rules"),
-    ("publish", "the package of a finished video, its check, your yes, the upload, the record"),
+    ("publish", "the checked package of a finished video; the system uploads only if your profile gives it publishing, after your yes, as private first"),
     ("self-test", "check the whole system again on a throw-away folder"),
     ("permissions", "what the system may do, and change it"),
     ("finish or maintain", "end the work on a goal, or keep the result with less work"),
@@ -47,7 +47,7 @@ BY_ITSELF = [
 
 NOT_YET_TRIED = [
     "reading through the YouTube API: tested with a sample answer of the API, not yet on a real channel",
-    "publishing: the package and its check are tested; the upload through the browser is not yet tried on a real channel",
+    "publishing (optional, off unless your profile switches it on): the package and its check are tested; the upload through the browser is not yet tried on a real channel",
     "runs on a schedule while your computer is off: the check of what it needs is tested; a real scheduled run is not yet tried",
     "YouTube Studio in another language: numbers in that language are tested; card names are learned on your first reading",
     "the Studio table export in another language: you name the columns once",
