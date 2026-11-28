@@ -96,7 +96,8 @@ Levers: The ending leads to one specific next video; series and playlist; one au
 6. An unanswered question does not stop the rest of the work: it waits, the system reminds, and after the third reminder it stays in the weekly report.
 7. Until the passport is approved, every question to the owner starts with the readiness line from core/scripts/readiness.py: the percent, how many parts are filled, and what is needed next from the owner. The owner always sees where in the setting up they are.
 8. Only the owner can set goals, their order, zones, constraints and who writes; the system reads the state from the data and never asks for what it can read.
-9. Before the system does a piece of work it has no measured skill for, it says so and offers to learn (LN); it never presents work without a skill as proven.
+9. Where the client offers question cards with choices, the owner's questions are asked there, up to four at a time, each standing alone: what it is about, the value now, why it is needed, and the choices. An answer of no preference is not a decision: nothing is written and the question stays open in the readiness list.
+10. Before the system does a piece of work it has no measured skill for, it says so and offers to learn (LN); it never presents work without a skill as proven.
 
 ## Access paths (shown to the owner at step ST4a)
 
