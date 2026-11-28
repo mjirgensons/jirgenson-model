@@ -15,6 +15,7 @@ The files are in the channel folder (`channel/`). `session`: lives only while on
 | permissions | what the owner has permitted: read, analyse, research the niche, advise, write, automatic readings, automatic source checks; at the start nothing is permitted | `permissions.json` | yes |
 | autonomy_level | observer, adviser or operator; observer at the start | `permissions.json` | yes |
 | access_path | how the system reads the channel's data: browser, API, both or manual mode; not chosen at the start | `permissions.json` | yes |
+| terms | the version of DISCLAIMER.md and when the owner agreed to it, in their own words; nothing is asked or done before it | `channel.json` | yes |
 | roles | who writes the scripts (the owner, the owner's agent or tool, the system, a separate writer session, or nobody: the system gives only the brief and advice) and who makes the videos; not chosen at the start | `channel.json` | yes |
 | profile | the production profile: what the system does (analysis, brief, script, packaging, voice, pictures, montage, publishing), the formats (long, Shorts, recorded, animation), free or paid tools, face, hours a week, content areas (finance, health, children) and made for kids, the language of the owner's YouTube Studio; empty at the start | `channel.json` | yes |
 | publish_package | the publishing package of one video: files, title, description, tags, playlist, audience, altered or synthetic content, visibility, end screen, cards | `videos/<id>/` |  |

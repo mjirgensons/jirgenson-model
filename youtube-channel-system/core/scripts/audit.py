@@ -102,7 +102,20 @@ def analyse(raw, channel=None):
     for vid, d in diag.items():
         k = d.get("first_not_passed") or "none"
         stops[str(k)] = stops.get(str(k), 0) + 1
-    res["gates"] = {"videos_diagnosed": len(diag), "first_not_passed_counts": stops,
+    from_table = 0
+    if not diag:
+        # no video read in detail yet: the table itself has impressions and click-through rate, so gate 2 of every
+        # long video can be judged now (95% range); the later gates stay not measured until a detailed reading
+        import gates
+        for v in vids:
+            if v.get("impressions") and v.get("ctr") is not None and (v.get("duration_s") or 0) > LONG_FROM_S:
+                d = gates.diagnose({"video_id": v.get("video_id") or v.get("title"), "impressions": v["impressions"], "ctr": v["ctr"]}, ch)
+                st = d["gates"]["2"]["status"]
+                key = "2" if st == "not passed" else ("none" if st == "passed" else "not measured")
+                stops[key] = stops.get(key, 0) + 1
+                from_table += 1
+    res["gates"] = {"videos_diagnosed": len(diag), "first_not_passed_counts": {k: v for k, v in stops.items() if k != "not measured"},
+                    "from_table_gate2": from_table, "gate2_not_measured": stops.get("not measured", 0),
                     "by_video": {k: d.get("say") for k, d in diag.items()}}
     return res, vids
 
@@ -162,7 +175,11 @@ def report(res, raw, ok, reasons):
                                          "" if m.get("acceleration") is None else ", acceleration %s" % m["acceleration"]))
     L += ["", "## 4. Gates"]
     gs = res["gates"]
-    if not gs["videos_diagnosed"]:
+    if not gs["videos_diagnosed"] and gs.get("from_table_gate2"):
+        c = gs["first_not_passed_counts"]
+        L.append("From the table, gate 2 (click) only, %d long videos: %d stop at gate 2, %d pass it, %d not measured (range too wide). Gates 3 to 6 need a detailed reading of single videos." % (
+            gs["from_table_gate2"], c.get("2", 0), c.get("none", 0), gs.get("gate2_not_measured", 0)))
+    elif not gs["videos_diagnosed"]:
         L.append("No video has been read in detail yet: not measured.")
     for vid, say in gs["by_video"].items():
         L.append("- %s: %s" % (vid, say))

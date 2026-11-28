@@ -30,7 +30,7 @@ These procedures are generated from the algorithm source; corrections are made i
 | E_MANEUVER_POINT | CC4a, CC4b (date of a maneuver checkpoint) | CC4b |
 | E_GOAL_REVIEW | owner; EC23 (deadline), SL8 (goal marked) | CC5 |
 | E_COMMAND: finish or maintain | owner | CC6 |
-| E_CONTROL_TEST | EC23, SC2 (next deadline) | SC2 |
+| E_CONTROL_TEST | EC23, SC2 (next deadline); owner ("self-test") | SC2 |
 | E_SYSTEM_RED | MC6b, CF3, ST9, RR2a, SC2a, FB15 | SC1 |
 | E_ANCHOR | start of a session, context compaction, clock (set time) | SC4 |
 | E_REMINDER | any step with WAIT; CF7; AN2 (next reminder) | AN2 |

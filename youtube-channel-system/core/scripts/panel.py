@@ -30,6 +30,7 @@ COMMANDS = [
     ("learn", "check the skills against their sources"),
     ("profile", "what the system does for you, formats, tools, hours a week, content rules"),
     ("publish", "the package of a finished video, its check, your yes, the upload, the record"),
+    ("self-test", "check the whole system again on a throw-away folder"),
     ("permissions", "what the system may do, and change it"),
     ("finish or maintain", "end the work on a goal, or keep the result with less work"),
     ("stop / resume", "stop everything at once / go on"),

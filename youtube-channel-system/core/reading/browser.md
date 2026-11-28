@@ -1,5 +1,7 @@
 # Reading the channel through the owner's browser (module M2, steps FB1 to FB4)
 
+> YouTube's Terms of Service forbid accessing the service by automated means (such as robots or scrapers) without YouTube's prior written permission. On this path an AI drives the owner's own YouTube Studio in their browser. Tell the owner this before they choose it (step ST4a): the choice and its risk are theirs. The API path (reading/api.md) and the manual path (reading/manual.md) do not drive the site.
+
 Tried on a real channel on 2026-11-26. Read only: open reports and menus, never press Save, Publish, Edit, Delete or any button that changes something. Close menus with Escape. Never type a password or a code; if Studio asks the owner to sign in, stop and ask the owner to do it.
 
 Before you start: `permissions.json` must say `read_channel: true` and `access_path` is `browser` or `both`. Otherwise stop and ask (step ST4).

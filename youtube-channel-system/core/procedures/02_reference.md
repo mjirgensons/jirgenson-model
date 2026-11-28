@@ -152,7 +152,7 @@ Recommendation: Start with the browser: nothing foreign has to be installed and 
 | production_repairs | 3 attempts | how many times the system repairs a production step itself after its check |
 | step_gate | before every step of the production process | when the step gate prints the step, the video decisions and the skills and writes the journal entry |
 | thumbnails_to_compare | 20 | how many competitors' thumbnails and titles are placed side by side |
-| readiness_parts | the canon's nine categories with the start (permissions, access) and the approved passport; 23 parts; a part partly filled counts half; a part that cannot apply yet is not counted | how the readiness percent is computed; it counts parts, not their quality |
+| readiness_parts | the canon's nine categories with the start (terms, permissions, access) and the approved passport; 24 parts; a part partly filled counts half; a part that cannot apply yet is not counted | how the readiness percent is computed; it counts parts, not their quality |
 | skill_levels | none, C test, C norm, B, A (canon A4.4) | the level of a skill is the best grade of the rules and norms written for its area; below C norm the system offers to learn before it writes; the forecast range follows the level |
 | content_rules | finance, health, children (core/rules/content.md) | phrases that must not be in a script and lines that must be; children means made for kids, and gates 5 and 6 are read without comments and end screens |
 | free_tools | core/rules/tools.md | free tools by job, with the date of the last check |

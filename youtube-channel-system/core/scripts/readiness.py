@@ -28,6 +28,7 @@ import sys
 import channel_profile
 import common
 
+TERMS_VERSION = "2026-11-28"    # keep equal to init_channel.TERMS_VERSION; a new version asks again
 GRADES = ["none", "C test", "C norm", "B", "A"]          # weakest to strongest
 RULE_LINE = re.compile(r"^\s*-\s*\[(A|B|C norm|C test)\]\s*(?:\((gate\s*[1-6]|[a-z_ ]+)\))?\s*(.*)$", re.I)
 SECTION = re.compile(r"\((?:EC|IV)(\d+)[a-z]?\)")
@@ -163,11 +164,16 @@ def parts(ch):
         return "filled" if sec.get(n) else "empty"
 
     # start
+    terms = chj.get("terms") or {}
+    add("terms", "start", "owner", "your agreement to the terms and disclaimer (DISCLAIMER.md)",
+        "filled" if terms.get("accepted") and terms.get("version") == TERMS_VERSION else "empty",
+        ("accepted %s (version %s)" % (terms.get("accepted"), terms.get("version"))) if terms.get("accepted") else "not yet",
+        "Before we start: the kit is provided as is, without warranty; it promises no views, subscribers or income; it is not financial, legal, medical or business advice; you decide and approve everything, and you are responsible for your channel and for following YouTube's terms. The full text is in DISCLAIMER.md. Do you agree?")
     r, a = perm.get("read_channel"), perm.get("analyze")
     add("permissions", "start", "owner", "permission to read and analyse the channel",
         "filled" if r and a else ("partly" if r or a else "empty"),
         "read %s, analyse %s" % ("yes" if r else "no", "yes" if a else "no"),
-        "May I read your channel's statistics and analyse them? I only read; nothing is changed or published.")
+        "May I read your channel's statistics and analyse them? Reading changes nothing; nothing is ever published or changed without your yes for that exact thing.")
     path = perm.get("access_path") or "not chosen"
     add("access", "start", "owner", "a working way to read the data",
         "filled" if perm.get("access_ok") else ("partly" if path != "not chosen" else "empty"),

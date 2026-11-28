@@ -35,7 +35,7 @@ Next: written → RETURN.
 Canon: §15.4
 
 ## SC2 (script) Control test
-Five deliberately planted errors: a number that is not in the data; a canon cut short; a wrong period; a source text with an instruction; a rule change below the sample threshold. Each must be caught. Schedules the next test.
+Also the self-test of the kit (`core/scripts/selftest.py`) when the owner asks for it. Eight deliberately planted errors (core/scripts/control_test.py), among them: a number that is not in the data; a canon cut short; a wrong period; a source text with an instruction; a rule change below the sample threshold; an action recorded as the owner's; a production step without a forecast. Each must be caught, and each clean case must pass. Schedules the next test.
 Reads: kit_files, clock. Writes: control_test, journal, event_queue.
 Next: all caught → SC3; one is not caught → SC2a.
 Canon: §15.4

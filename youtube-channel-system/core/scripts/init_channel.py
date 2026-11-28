@@ -42,6 +42,8 @@ THRESHOLDS = [
     {"id": "sys_time_to_report", "what": "System: time to report", "value": "yellow when more than 48 hours pass from data to report", "source": "assumption"},
 ]
 
+TERMS_VERSION = "2026-11-28"   # the version of DISCLAIMER.md the owner agrees to
+
 SAMPLE = {"not_measured_below": 50, "drop15_from": 50, "drop10_from": 150, "compare_levels_from": 300,
           "cohort_verdict": 300, "review_after_videos": 3, "max_changes": 3, "max_rules": 12,
           "max_tests_per_script": 3, "anchor_max_age_hours": 6, "reading_attempts": 3}
@@ -56,6 +58,7 @@ def files(language, created):
         "channel.json": {"created": created, "passport_version": 0, "mode": "steady",
                          "language_owner": language, "language_channel": "not set",
                          "canon": "JMC-1-YT v1.0", "channel_id": "not set", "channel_name": "not set",
+                         "terms": {"version": TERMS_VERSION, "accepted": None},
                          "roles": {"script": "not chosen", "production": "not chosen"},
                          "profile": {"does": [], "formats": [], "budget": "not set", "tools": [], "face": None,
                                      "hours_per_week": None, "content": [], "made_for_kids": False, "studio_language": "not set"}},
@@ -125,7 +128,23 @@ def init(channel=None, language="not set"):
     return made
 
 
+def accept_terms(quote, channel=None):
+    """The owner's agreement to DISCLAIMER.md, in their own words, before anything else is asked (step ST3a)."""
+    import journal
+    ch = common.channel_dir(channel)
+    p = os.path.join(ch, "channel.json")
+    cj = common.read_json(p)
+    e = journal.append("DECISION", "The owner agrees to the terms and disclaimer (DISCLAIMER.md, version %s)." % TERMS_VERSION,
+                       source="owner", quote=quote, channel=ch)
+    cj["terms"] = {"version": TERMS_VERSION, "accepted": common.now_iso(), "journal_entry": e["n"]}
+    common.write_json(p, cj)
+    return cj["terms"]
+
+
 if __name__ == "__main__":
+    if "--accept-terms" in sys.argv:
+        print(accept_terms(sys.argv[sys.argv.index("--accept-terms") + 1]))
+        sys.exit(0)
     lang = "not set"
     if "--language" in sys.argv:
         lang = sys.argv[sys.argv.index("--language") + 1]

@@ -1,6 +1,6 @@
 # Jirgenson Model: YouTube channel system
 
-A ready folder that lets Claude (Claude Code) run one YouTube channel by the Jirgenson Model: goals with zones, a forecast before every video, a check of the forecast after it, and a diagnosis of where each video stopped. It is not a single prompt. It is a fixed core (canon, operating prompt, written procedures, Python checks) and a channel folder that becomes the system's memory.
+A ready folder that lets Claude (Claude Code, also in the Claude desktop app) run one YouTube channel by the Jirgenson Model: goals with zones, a forecast before every video, a check of the forecast after it, and a diagnosis of where each video stopped. It is not a single prompt. It is a fixed core (canon, operating prompt, written procedures, Python checks) and a channel folder that becomes the system's memory.
 
 Page with the plain-language description: https://sundeco.ca/steer-dont-guess/tools/youtube-channel-system/
 
@@ -16,25 +16,20 @@ Page with the plain-language description: https://sundeco.ca/steer-dont-guess/to
 - **No passwords.** It never asks for or types passwords, codes or keys. You sign in yourself.
 - **Your decisions stay yours.** Goals, their order, thresholds, rules and permissions are written only after your "yes", in your words.
 - **Language.** All files are in English. The system talks to you and writes scripts in the language you use for your channel.
-- **Use at your own risk.** Provided as is, without warranty of any kind. Not financial, legal or business advice.
+- **Use at your own risk.** Provided as is, without warranty of any kind. Not financial, legal, medical or business advice. Read DISCLAIMER.md; the first session asks you to agree to it.
 
-## What you need
+## What you need and how to install
 
-- A computer (Windows or Mac) with Python 3. The scripts use only the standard library; nothing else to install. Optional: ffmpeg, so that the system can measure audio length and compare animated clips with their pictures.
-- A Claude account with Claude Code (install it from the official instructions at https://docs.claude.com).
-- Google Chrome with the Claude in Chrome extension, if the system will read your channel through the browser.
-- A YouTube channel, with you signed in to YouTube Studio yourself.
+Follow **START-HERE.md**: it is written for someone who has never used a terminal. In short:
 
-## Install
+- A Claude plan that includes Claude Code (Pro, Max, Team or Enterprise) and the Claude desktop app (its **Code** tab), or Claude Code in a terminal.
+- Python 3 on your computer (the system checks this itself and tells you what to do). Optional: ffmpeg, only when the system makes your videos.
+- Your YouTube channel. You choose how the system reads it: files you export from YouTube Studio, the YouTube API, or your browser with the Claude in Chrome extension (YouTube's Terms of Service forbid automated access without YouTube's permission, so that choice and its risk are yours; see DISCLAIMER.md).
+- No GitHub account is needed; a private repository helps only for several computers, scheduled runs or backup.
 
-1. Unzip this folder somewhere on your computer, for example `Documents\youtube-system`.
-2. Open the folder in Claude Code. `CLAUDE.md` tells Claude to run the session gate (`core/GATE.md`) before anything else.
-3. Write "start" in your own language. The system checks itself, creates the channel folder and runs its control test. Only then does it ask you anything.
-4. Choose what it may do (read the channel, analyse and advise, research the niche, write scripts), how it reads the channel (browser or by hand), and how much it does on its own (observer, adviser or operator).
-5. The audit: the system reads the channel history, shows where the channel stands and asks only what it cannot read from the data. The readiness line shows the percent as you go.
-6. It asks who writes your scripts and who makes the videos: you, your own agent or tool, the system, a separate writer session, or nobody (only the brief and advice).
+The first session: the system tests itself ("Self-test: N of N passed"), asks you to agree to DISCLAIMER.md, then asks only what only you can decide, with the readiness shown before every question.
 
-Everyday commands, in your own words: "panel" (goals, state, zones and what waits for you, on one screen), "help" (everything you can write, and what is not in this version), "results", "new script", "produce", "review", "learn a skill", or any question about the channel.
+Everyday commands, in your own words: "panel", "help", "results", "new script", "produce", "publish", "review", "learn a skill", "self-test", or any question about the channel.
 
 ## What is inside
 
@@ -42,9 +37,11 @@ Everyday commands, in your own words: "panel" (goals, state, zones and what wait
 - `core/GATE.md`: the session gate, run before every command.
 - `core/canon/`: the canon for YouTube channels, JMC-1-YT v1.0 (sections §0 to §17, with the six gates in §17).
 - `core/prompt/operating-prompt.md`: the operating prompt.
-- `core/procedures/`: all 220 steps of the algorithm in 15 processes: video production, publishing and learning a missing skill included.
-- `core/reading/browser.md`: how the channel is read through the owner's browser.
-- `core/scripts/`: 23 Python scripts for everything that must be exact: the gates before every command and every production step, the control function (state, error, zones, the path to the deadline, forecast against fact), the readiness of the control function and the skill level, the control panel and help, the production profile and time budget, content rules, Shorts and made-for-kids gates, the Studio table export, chapters and clips, the brief for another writer, publishing, the API reader, the set-up check, intervals, the production checks, the journal.
+- `START-HERE.md`, `DISCLAIMER.md`: how to start, and the terms you agree to.
+- `core/procedures/`: all 221 steps of the algorithm in 15 processes: video production, publishing and learning a missing skill included.
+- `core/reading/`: how the channel is read: by hand (`manual.md`), through the API (`api.md`, `cloud.md`) or through the owner's browser (`browser.md`).
+- `core/rules/`: content rules (money, health, children), starter tests, free tools. `core/publishing/`: the upload procedure. `core/setup.md`: setting up step by step.
+- `core/scripts/`: 24 Python scripts for everything that must be exact: the gates before every command and every production step, the control function (state, error, zones, the path to the deadline, forecast against fact), the readiness of the control function and the skill level, the control panel and help, the production profile and time budget, content rules, Shorts and made-for-kids gates, the Studio table export, chapters and clips, the brief for another writer, publishing, the API reader, the set-up check, intervals, the production checks, the journal.
 - `core/MANIFEST.sha256`: checksums of the core. The gate stops if a core file was changed.
 
 The channel folder `channel/` is created by the first start. Keep it: an update replaces only `core/`. Your channel's own style (thumbnails, voice, music, pictures) goes into `channel/skills/` after your yes; the production steps read it every time.
