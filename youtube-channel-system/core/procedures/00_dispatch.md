@@ -20,6 +20,7 @@ These procedures are generated from the algorithm source; corrections are made i
 | E_COMMAND: results / E_READING | owner; VC16 (schedule), FB1a (moved), FB1c (no access) | FB1 |
 | E_COMMAND: review / E_REVIEW | owner; FB15 (cohort reached the thresholds), RR1a and RR2a (postponed), SL8 (rule marked) | RR1 |
 | E_COMMAND: learn / E_LEARNING_DUE | owner; EC23, SL9, SL1a, NR9 (deadline) | SL1 |
+| E_COMMAND: learn a skill | owner (a missing skill for an area of work) | LN1 |
 | E_UNKNOWN_INDICATOR | EC4, FB3 (a field in the data that is not in the catalog) | SL1 |
 | E_WEEK | EC23, CC1 (next week), CC6a (the new rhythm) | CC1 |
 | E_RED | FB6 (a parameter entered the red zone) | CC2 |
@@ -57,6 +58,7 @@ These procedures are generated from the algorithm source; corrections are made i
 | ST | Start | ST1 | `ST.md` |
 | EC | Entering control | EC1, EC10 | `EC.md` |
 | NR | Niche research | NR1 | `NR.md` |
+| LN | Learning a missing skill | LN1 | `LN.md` |
 | VC | Video cycle | VC0, VC14 | `VC.md` |
 | VP | Video production | VP1 | `VP.md` |
 | FB | Feedback | FB1 | `FB.md` |

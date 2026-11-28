@@ -15,6 +15,8 @@ The files are in the channel folder (`channel/`). `session`: lives only while on
 | permissions | what the owner has permitted: read, analyse, research the niche, advise, write, automatic readings, automatic source checks; at the start nothing is permitted | `permissions.json` | yes |
 | autonomy_level | observer, adviser or operator; observer at the start | `permissions.json` | yes |
 | access_path | how the system reads the channel's data: browser, API, both or manual mode; not chosen at the start | `permissions.json` | yes |
+| roles | who writes the scripts (the owner, the owner's agent or tool, the system, a separate writer session, or nobody: the system gives only the brief and advice) and who makes the videos; not chosen at the start | `channel.json` | yes |
+| readiness | how complete the control function is: each part of the canon's nine categories with the start and the passport filled, partly filled or empty, whose it is, the percent, the next question to the owner; from core/scripts/readiness.py | `system.json` |  |
 | language | the owner's language (in which the system speaks with them) and the channel's language (in which scripts are written); at the start the language of the owner's first message | `channel.json` | yes |
 | thresholds | all gate and system zone thresholds with source, date and status; at the start the kit's defaults | `thresholds.json` | yes |
 | access_ok | read access to the channel works; no means manual mode | `permissions.json` | yes |
@@ -75,7 +77,7 @@ The files are in the channel folder (`channel/`). `session`: lives only while on
 | niche_videos | selected outlier videos | `niche/` |  |
 | niche_measurements | measurements of the outliers' structure and packaging | `niche/` |  |
 | niche_direction | the niche grows, shrinks or is not measured | `niche/` |  |
-| niche_pack | niche norm pack with a version; at the start the kit's starter pack | `niche/` | yes |
+| niche_pack | niche norm pack with a version; empty at the start (the kit brings no norms of its own) | `niche/` | yes |
 | topic_candidates | topic candidates with the reasoning | `niche/` |  |
 | topic | the chosen topic with the goal it moves | `videos/<id>/` |  |
 | author_inputs | the owner's own example, opinion and a fact with a source | `videos/<id>/` |  |
@@ -116,6 +118,7 @@ The files are in the channel folder (`channel/`). `session`: lives only while on
 | skills_register | for each zone: version, last learning, last check, next check | `skills.json` | yes |
 | learning_log | every source entry looked at, with the outcome; only grows | `learning-log.jsonl` | yes |
 | source_list | defined learning sources by zone | `skills.json` | yes |
+| skill_level | for one area of work (a gate 1 to 6 or a production zone): the best evidence grade of the rules and niche norms written for it: none, C test, C norm, B or A; from core/scripts/readiness.py skills | `skills.json` |  |
 | new_entries | source entries newer than the last seen, with sorting | `learning-pending.json` |  |
 | learning_summary | short summary for the owner | `reports/` |  |
 | learning_decisions | the owner's decision on each point | `session` |  |

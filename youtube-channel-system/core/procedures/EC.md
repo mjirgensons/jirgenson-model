@@ -91,7 +91,7 @@ Next: niche research finished or parked → EC10.
 Canon: §11 (step 5)
 
 ## EC9b (system) Niche not measured
-Marks the niche as not measured; uses the kit's starter norm pack.
+Marks the niche as not measured; the norm pack stays empty, so every craft rule is a test or the owner's own until a niche research or learning (LN) is done.
 Reads: niche_pack. Writes: niche_direction, topic_candidates, journal.
 Next: marked → EC10.
 Canon: §3.2
@@ -171,18 +171,24 @@ Canon: §3.1, §7.1, §7.7, §11 (step 6)
 ## EC20 (system) Concept
 A plan for each goal (five questions); check of the plan pairs; backward table; reserve; mode; calendar of reviews.
 Reads: G, levers, conditions, factors, indicator_chain, channel_forecasts. Writes: plans, reserve, mode, calendar.
-Next: drawn up → EC21.
+Next: drawn up → EC20a.
 Canon: §5.1, §5.2, §12.5, §3.6, §9.1, §9.6
 
-## EC21 (system) Completeness test
-Nine categories: goals, state, error, levers, concept, structures, forecast with factors, scheme, mode.
-Reads: G, S, E, levers, plans, permissions, channel_forecasts, factors, mode. Writes: journal.
-Next: all filled → EC21b; one is empty → EC21a.
+## EC20a (owner) Who does the work
+Asks who writes the scripts and who makes the videos, with the choices: the owner; the owner's own agent or tool; the system; a separate writer session on the same channel folder; nobody, only the brief and advice. Says plainly what the system does in every case: gives the brief (the gate, the place, the lever, the rules with their grades), checks the script against it before the forecast and measures the fact. If the system is to write, says that it first checks its skill for the work and tells the level (LN). The choice can be changed at any time.
+Reads: owner_answer, roles, channel_gates. Writes: roles, decisions, waiting_owner, output, event_queue.
+Next: chosen → EC21; no answer → WAIT.
+Canon: §6, §5.2
+
+## EC21 (script) Completeness test
+Script `core/scripts/readiness.py`: the nine categories (goals, state, error, levers, concept, structures, forecast with factors, scheme, mode) with the start and the passport; each part filled, partly filled or empty, whose it is, and the percent. A rough line in each category is enough to start; an empty category is not.
+Reads: G, S, E, levers, plans, permissions, channel_forecasts, factors, mode, roles, rules. Writes: readiness, journal.
+Next: no category empty → EC21b; one is empty → EC21a.
 Canon: §13
 
 ## EC21a (owner) Asks for what is missing
-Asks the owner for the missing input.
-Reads: owner_answer. Writes: claims, waiting_owner, output, event_queue.
+Shows the readiness line and asks the owner for the first missing part that is theirs, with the reason it is needed; a missing part that is the system's is filled by the system from the data.
+Reads: readiness, owner_answer. Writes: claims, waiting_owner, output, event_queue.
 Next: received → EC10; no answer → WAIT.
 Canon: §13
 

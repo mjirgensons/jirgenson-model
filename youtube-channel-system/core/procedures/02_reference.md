@@ -94,6 +94,9 @@ Levers: The ending leads to one specific next video; series and playlist; one au
 4. If there is no input, the system says clearly what cannot be done without it and gives a choice: the system proposes and the owner approves or corrects; or the work waits until the owner can answer.
 5. A proposal is never passed off as the owner's own experience or opinion until they have approved it. An example that is not theirs is marked as an illustration.
 6. An unanswered question does not stop the rest of the work: it waits, the system reminds, and after the third reminder it stays in the weekly report.
+7. Until the passport is approved, every question to the owner starts with the readiness line from core/scripts/readiness.py: the percent, how many parts are filled, and what is needed next from the owner. The owner always sees where in the setting up they are.
+8. Only the owner can set goals, their order, zones, constraints and who writes; the system reads the state from the data and never asks for what it can read.
+9. Before the system does a piece of work it has no measured skill for, it says so and offers to learn (LN); it never presents work without a skill as proven.
 
 ## Access paths (shown to the owner at step ST4a)
 
@@ -148,6 +151,10 @@ Recommendation: Start with the browser: nothing foreign has to be installed and 
 | production_repairs | 3 attempts | how many times the system repairs a production step itself after its check |
 | step_gate | before every step of the production process | when the step gate prints the step, the video decisions and the skills and writes the journal entry |
 | thumbnails_to_compare | 20 | how many competitors' thumbnails and titles are placed side by side |
+| readiness_parts | the canon's nine categories with the start (permissions, access) and the approved passport; 22 parts; a part partly filled counts half; a part that cannot apply yet is not counted | how the readiness percent is computed; it counts parts, not their quality |
+| skill_levels | none, C test, C norm, B, A (canon A4.4) | the level of a skill is the best grade of the rules and norms written for its area; below C norm the system offers to learn before it writes; the forecast range follows the level |
+| learning_time | about 20 to 40 minutes for 10 outlier videos with transcripts; longer without transcripts | what the system tells the owner before it learns |
+| writer_choices | the owner; the owner's agent or tool; the system; a separate writer session on the same channel folder; nobody (only the brief and advice) | who writes the scripts; in every case the system gives the brief, checks the script against it before the forecast and measures the fact |
 
 ## Calculations
 

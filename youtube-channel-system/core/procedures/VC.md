@@ -49,13 +49,13 @@ Canon: §17.2, §15.2, §15.3
 ## VC4 (owner) Author inputs
 Asks for three things for this video: their own example or experience, their own opinion, one fact with a source. Asks concretely, one at a time and with an example, so that the owner can answer.
 Reads: owner_answer, topic. Writes: author_inputs, waiting_owner, output, event_queue.
-Next: all three given → VC5; one of the three not given → VC4a; no answer → WAIT.
+Next: all three given → VC4d; one of the three not given → VC4a; no answer → WAIT.
 Canon: §15.2, §15.3, §15.8
 
 ## VC4a (owner) Without inputs
 Says clearly: without your inputs I cannot write a video that is yours, and I cannot give a quality analysis. Gives a choice: I propose options and you approve or correct them; or we wait until you can answer.
 Reads: owner_answer. Writes: author_inputs, decisions, waiting_owner, output, event_queue.
-Next: let the system propose → VC4b; the owner gives the missing inputs → VC5; we wait or no answer → WAIT.
+Next: let the system propose → VC4b; the owner gives the missing inputs → VC4d; we wait or no answer → WAIT.
 Canon: §15.8, §15.3
 
 ## VC4b (system) Proposes inputs
@@ -67,14 +67,39 @@ Canon: §15.8, §15.2
 ## VC4c (owner) Approves the inputs
 The owner approves, corrects or rejects each proposal. What is approved becomes their input; a fact without approval stays to be checked.
 Reads: author_inputs, owner_answer. Writes: author_inputs, decisions, waiting_owner, output, event_queue.
-Next: approves or corrects → VC5; rejects all → VC4; no answer → WAIT.
+Next: approves or corrects → VC4d; rejects all → VC4; no answer → WAIT.
 Canon: §15.3, §15.2
+
+## VC4d (system) Who writes
+Reads who writes the scripts (roles). The system writes: its skill is checked first. The owner, their agent or a writer session writes: the system gives the brief and waits for the script. Nobody writes: the brief and the advice are the output.
+Reads: roles. Writes: nothing.
+Next: the system writes → VC4e; another writes, or nobody → VC5a; not chosen yet → VC4f.
+Canon: §6, §5.2
+
+## VC4e (system) Skill check
+Calls the skill check for gates 3 to 6 of the script (LN); the level goes into the output and into the forecast range.
+Calls: LN.
+Reads: nothing. Writes: nothing.
+Next: returned with the level → VC5; the writing goes to a separate writer session → VC5a.
+Canon: §4.4, §7.6
+
+## VC4f (owner) Chooses who writes
+Asks the same choice as EC20a for this channel; the choice is kept for the next videos.
+Reads: owner_answer. Writes: roles, decisions, waiting_owner, output, event_queue.
+Next: chosen → VC4d; no answer → WAIT.
+Canon: §6
 
 ## VC5 (system) Script
 Writes in the channel's language by the rules version in force: lines with types, chapters, what to show; versions on the first line. By gate: the first seconds confirm the title's promise (3); every line holds (4); the promised answer is really given (5); the ending leads to one next video (6).
-Reads: topic, author_inputs, rules, niche_pack, G, language. Writes: script.
+Reads: topic, author_inputs, rules, niche_pack, G, language, skill_level?. Writes: script.
 Next: written → VC6.
 Canon: §4.1, §5.2, §15.7, §17.2
+
+## VC5a (owner) Script from the writer
+Gives the brief and waits for the script: the first gate not passed and the place where viewers leave; the lever; the rules in force with their grades; the constraints; what must be true in the script so that it can be checked. The owner hands over the script written by them, by their agent or by the writer session; if nobody writes, the brief and the advice are the output and the cycle waits. (The brief file and the inbox for an agent are built in module M6; until then the brief is given in the conversation.)
+Reads: topic, author_inputs, rules, channel_gates, roles, owner_answer. Writes: script, output, waiting_owner, event_queue.
+Next: script handed over → VC6; no answer → WAIT.
+Canon: §5.2, §17.5
 
 ## VC6 (system) Test
 If this video has a test: up to 3 opening variants and a test plan (what is compared, the needed sample, the stopping rule). In the red zone a rules package is allowed, outside it one lever.
@@ -86,7 +111,7 @@ Canon: §4.7
 Script check: words, length, sentences, types, what to show, the version line.
 Bound: no more than 3 repair attempts; after that the owner sees the errors at step VC11.
 Reads: script. Writes: check_result.
-Next: in order → VC8; something to fix, attempts left → VC5; something to fix after the last attempt: the errors stay in the compliance list → VC8.
+Next: in order → VC8; something to fix, attempts left → VC5; something to fix and another wrote it: the list goes back to the writer → VC5a; something to fix after the last attempt: the errors stay in the compliance list → VC8.
 Canon: §2.3
 
 ## VC8 (system) Packaging
@@ -96,8 +121,8 @@ Next: prepared → VC9.
 Canon: §4.1, §16.4
 
 ## VC9 (system) Forecast
-Three parts with a range and conditions, by gate: click-through rate (2); retention at the checkpoints and the three lines with the largest expected loss (3 and 4); impressions on day 14 (1). For a new channel: a marked assumption from borrowed norms.
-Reads: script, packaging, calibration, readings, niche_pack, test_plan. Writes: video_forecast.
+Three parts with a range and conditions, by gate: click-through rate (2); retention at the checkpoints and the three lines with the largest expected loss (3 and 4); impressions on day 14 (1). The forecast is of the script that was checked, whoever wrote it, not of the advice. The range of each part follows the skill level of its gate: none or C test, a marked assumption with a wide range; C norm, wide and marked as borrowed; B narrower; A the narrowest; the calibration narrows it further.
+Reads: script, packaging, calibration, readings, niche_pack, test_plan, skill_level?. Writes: video_forecast.
 Next: written down → VC10.
 Canon: §7.6
 
@@ -110,7 +135,7 @@ Canon: §1.10
 ## VC11 (owner) Approval
 Owner: yes, corrections or rejects.
 Reads: script, video_forecast, compliance, owner_answer. Writes: decisions, waiting_owner, output, event_queue.
-Next: yes → VC12; repairs → VC5; rejects the topic → VC1; no answer → WAIT.
+Next: yes → VC12; repairs → VC5; repairs, another wrote it → VC5a; rejects the topic → VC1; no answer → WAIT.
 Canon: §15.3
 
 ## VC12 (system) Record before production

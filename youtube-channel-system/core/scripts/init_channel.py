@@ -54,7 +54,8 @@ def files(language, created):
     return {
         "channel.json": {"created": created, "passport_version": 0, "mode": "steady",
                          "language_owner": language, "language_channel": "not set",
-                         "canon": "JMC-1-YT v1.0", "channel_id": "not set", "channel_name": "not set"},
+                         "canon": "JMC-1-YT v1.0", "channel_id": "not set", "channel_name": "not set",
+                         "roles": {"script": "not chosen", "production": "not chosen"}},
         "permissions.json": {"read_channel": False, "analyze": False, "research_niche": False,
                              "advise": False, "write_script": False, "auto_readings": False,
                              "auto_sources": False, "autonomy": "observer",
@@ -74,7 +75,11 @@ def files(language, created):
 TEXT_FILES = {
     "passport.md": "# Control passport\n\nVersion 0: not approved yet. Goals, order, zones, plans and mode enter here only after the owner approves them.\n",
     "passport-draft.md": "# Control passport, draft\n",
-    "rules.md": "Rules R0 | not approved yet\n\nThe starter rules of the kit are copied here at set up; every later change is made in a rules review and logged in rules-log.md.\n",
+    "rules.md": ("Rules R0 | not approved yet\n\n"
+                 "Empty at the start: the kit brings no craft rules of its own. Rules enter when the owner approves them: "
+                 "learned from measured outlier videos of the niche (LN, grade C norm), the owner's own rules, "
+                 "or advice from others as tests (C test). Every later change is made in a rules review and logged in rules-log.md.\n"
+                 "Line format, one rule per line (readiness.py reads them): - [A, B, C norm or C test] (gate 1 to 6) text\n"),
     "rules-log.md": "# Rules log (append only)\n",
     "hypotheses.md": "# Hypotheses (append only)\n",
     "tests.md": "# Tests\n",
@@ -85,7 +90,10 @@ TEXT_FILES = {
     "learning-log.jsonl": "",
     os.path.join("videos", "registry.csv"): "video_id,title,status,rules_version,published,forecast_written\n",
     os.path.join("reports", ".keep"): "",
-    os.path.join("niche", "norms.md"): "# Niche norms\n\nVersion 0: the starter pack of the kit. Each norm carries its basis (how many of how many videos) and enters the rules only in a rules review.\n",
+    os.path.join("niche", "norms.md"): ("# Niche norms\n\nVersion 0: empty until the niche research (NR) measures outlier videos. "
+                                        "Each norm carries its basis (how many of how many videos). "
+                                        "Line format: - [C norm] (gate 1 to 6) text (basis: k of n videos)\n"
+                                        "A norm enters the rules only with the owner's yes (LN6) or in a rules review.\n"),
     os.path.join("skills", ".keep"): "",
 }
 

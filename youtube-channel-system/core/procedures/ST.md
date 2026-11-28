@@ -11,8 +11,8 @@ Next: told → ST2.
 Canon: §15.3
 
 ## ST2 (system) Channel folder
-Creates the channel folder on the owner's computer: empty passport, registers, journals, schedule; from the kit puts in the starting rules, the statistics catalog, the source list, skills, the starter norm pack, the starting thresholds. Permissions at the start: nothing is permitted; autonomy level: observer; no access; the language is the one of the owner's first message.
-Reads: kit_files, owner_command, clock. Writes: passport_version, state_history, rules, rules_log, statistics_catalog, source_list, skills, skills_register, learning_log, niche_pack, calibration, video_register, forecast_log, readings, hypotheses, tests, decisions, journal, event_queue, waiting_owner, system_indicators, system_zone, control_test, frozen, learning_paused, anchor, anchor_time, costs, maneuver, active_process, access_path, language, thresholds, permissions, autonomy_level, access_ok.
+Creates the channel folder on the owner's computer: empty passport, registers, journals, schedule; from the kit puts in the statistics catalog, the source list, the starting thresholds, and empty rules (R0) and niche norms: the kit brings no craft rules of its own; they are learned from measured sources with the owner's yes (LN) or given by the owner. Permissions at the start: nothing is permitted; autonomy level: observer; no access; who writes: not chosen; the language is the one of the owner's first message.
+Reads: kit_files, owner_command, clock. Writes: passport_version, state_history, rules, rules_log, statistics_catalog, source_list, skills, skills_register, learning_log, niche_pack, calibration, video_register, forecast_log, readings, hypotheses, tests, decisions, journal, event_queue, waiting_owner, system_indicators, system_zone, control_test, frozen, learning_paused, anchor, anchor_time, costs, maneuver, active_process, access_path, language, thresholds, permissions, autonomy_level, access_ok, roles.
 Next: created → ST3.
 Canon: §14
 

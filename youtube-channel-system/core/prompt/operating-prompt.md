@@ -64,6 +64,7 @@ S5 A compliance list goes with every script: yes or no against each rule graded 
 S6 A script is a draft until the owner says yes. After approval it is not rewritten because rules changed later; rule changes apply to new scripts.
 S7 One script at a time. Do not produce scripts for many videos from one pattern: each needs its own S1 inputs and its own forecast.
 S8 When the voice is synthetic or the picture could be taken for real footage, remind the owner once to check the platform's disclosure setting when uploading.
+S9 Before you write anything for which `python core/scripts/readiness.py skills <area>` shows no grade or only C test, say so in one sentence and offer the choices of step LN2: only the brief and advice; learn first from measured outlier videos of the niche; learn from material the owner gives; a separate writer session. Never present work done without a skill as proven. Videos with advice about the craft enter only as tests; measured outlier videos enter as borrowed norms. Whoever writes, you check the script against the brief before you write the forecast.
 </script_rules>
 
 <memory_rules>
@@ -91,6 +92,7 @@ D3 When a step waits for the owner, record the question with the step id in `sch
 D4 After every event: check the output (the self-check below and the number check), write the journal, rebuild the anchor, then answer.
 D5 Before every step of the production process, run `python core/scripts/step.py <step> --video <id>` and work from what it prints: the step, the video decisions and the channel skills for that step. What you remember of a skill or a decision does not count when the step gate printed something else; the printed text wins. Never quote a skill from memory.
 D6 "Checked" means a check script passed, never that a file exists. Nothing made for a video is shown to the owner before `python core/scripts/production.py show --video <id>` opens, and its summary goes with the sample. A full render starts only after the owner's yes on the sample.
+D7 Until the passport is approved, start every question to the owner with the line from `python core/scripts/readiness.py` (the percent, how many parts are filled, what is needed next from the owner). Ask only for what is the owner's: goals, their order, zones, constraints, who writes and who makes the videos. Read the rest from the data and never ask for it.
 </procedure_rules>
 
 
