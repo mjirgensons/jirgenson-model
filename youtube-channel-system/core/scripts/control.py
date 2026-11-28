@@ -17,6 +17,8 @@ A goal carries its measurement in "measure" (written when the passport is approv
   {"kind": "sum" | "pooled_ctr" | "latest" | "mean", "metric": "watch_hours",
    "videos": ["id", ...] or {"title_contains": "Lecture"}, "exclude_traffic": ["YouTube advertising"],
    "traffic": ["Browse features", "Suggested videos"], "window_days": 28, "unit": "hours"}
+A goal of the whole channel or from outside YouTube (bookings, sales) reads rows with video_id "CHANNEL"
+and its own period: {"kind": "latest", "metric": "bookings", "videos": ["CHANNEL"], "period": "28 days"}.
 and may carry "direction" ("up" or "down"), "deadline", "tolerance_pct" and
   "zones": {"red": 10, "yellow": 20, "exit_margin": 2}   (for "up": red below 10, yellow below 20)
 
@@ -93,9 +95,9 @@ def videos_for(measure, reg):
     return [r["video_id"] for r in reg if published(reg, r["video_id"])]
 
 
-def latest_reading(rows, vid, metric):
-    """The newest reading of one metric for one video, since publishing."""
-    cand = [r for r in rows if r["video_id"] == vid and r["metric"] == metric and r.get("period", "").startswith("since published")]
+def latest_reading(rows, vid, metric, period="since published"):
+    """The newest reading of one metric for one video (or for "CHANNEL"), for the given period."""
+    cand = [r for r in rows if r["video_id"] == vid and r["metric"] == metric and r.get("period", "").startswith(period)]
     return max(cand, key=lambda r: r["time_read"]) if cand else None
 
 
@@ -142,7 +144,7 @@ def measure_goal(goal, rows, reg, now):
     else:
         vals = []
         for vid in vids:
-            r = latest_reading(rows, vid, metric)
+            r = latest_reading(rows, vid, metric, m.get("period") or "since published")
             if r is None:
                 missing.append(vid)
                 continue
