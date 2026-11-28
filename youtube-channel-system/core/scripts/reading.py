@@ -25,14 +25,15 @@ import statistics
 import sys
 
 import catalog
+import channel_profile
 import checks
 import common
 import gates
 import journal
 
 SCALAR = ["impressions", "ctr", "views", "engaged_views", "unique_viewers", "avg_view_duration_s", "avg_percent_viewed",
-          "watch_hours", "likes", "comments", "shares", "subscribers", "end_screen_clicks"]
-UNITS = {"ctr": "percent", "avg_percent_viewed": "percent", "avg_view_duration_s": "seconds", "watch_hours": "hours"}
+          "watch_hours", "likes", "comments", "shares", "subscribers", "end_screen_clicks", "shown_in_feed", "viewed_share"]
+UNITS = {"ctr": "percent", "avg_percent_viewed": "percent", "avg_view_duration_s": "seconds", "watch_hours": "hours", "viewed_share": "percent"}
 VIDEO_ID = re.compile(r"^[A-Za-z0-9_-]{11}$")
 
 
@@ -62,9 +63,33 @@ def _append_rows(ch, rows):
     return len(new)
 
 
-def gate_input(v, same_format):
+def shorts_median(ch, exclude):
+    """The channel's median viewed share of its Shorts (latest reading of each), when at least 5 Shorts have it."""
+    p = os.path.join(ch, "readings.csv")
+    if not os.path.exists(p):
+        return None
+    latest = {}
+    with open(p, encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            if r.get("metric") != "viewed_share" or r.get("video_id") == exclude:
+                continue
+            try:
+                val = float(r["value"])
+            except ValueError:
+                continue
+            if r["video_id"] not in latest or r["time_read"] >= latest[r["video_id"]][0]:
+                latest[r["video_id"]] = (r["time_read"], val)
+    vals = [v for _, v in latest.values()]
+    return statistics.median(vals) if len(vals) >= 5 else None
+
+
+def gate_input(v, same_format, made_for_kids=False, shorts_med=None):
     """What the gate diagnosis needs, from one checked video."""
-    g = {k: v[k] for k in ("video_id", "unique_viewers", "impressions", "ctr", "traffic") if k in v}
+    g = {k: v[k] for k in ("video_id", "unique_viewers", "impressions", "ctr", "traffic", "format", "viewed_share", "shown_in_feed") if k in v}
+    if made_for_kids:
+        g["made_for_kids"] = True
+    if v.get("format") == "short" and shorts_med is not None:
+        g["viewed_share_channel_median"] = shorts_med
     ret = dict(v.get("retention") or [])
     near30 = min(ret, key=lambda s: abs(s - 30)) if ret else None
     if near30 is not None and abs(near30 - 30) <= 5:
@@ -126,7 +151,9 @@ def take(raw, channel=None):
         same = (raw.get("same_format_24h") or {}).get(v.get("format", "long")) or {}
         if isinstance(same, list):
             raise ValueError("same_format_24h must map video ids to impressions, so that a video is never compared with itself")
-        diag = gates.diagnose(gate_input(v, [x for k, x in same.items() if k != vid]), ch)
+        kids = bool(v.get("made_for_kids") or channel_profile.get(ch).get("made_for_kids"))
+        diag = gates.diagnose(gate_input(v, [x for k, x in same.items() if k != vid], kids,
+                                         shorts_median(ch, vid) if v.get("format") == "short" else None), ch)
         common.write_json(os.path.join(vdir, "gates-%s.json" % stamp), diag)
         out["videos"].append({"video_id": vid, "valid": True, "say": diag.get("say"), "first_not_passed": diag["first_not_passed"]})
     out["rows_written"] = _append_rows(ch, rows)

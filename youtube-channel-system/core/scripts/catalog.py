@@ -14,6 +14,8 @@ SOURCES = {
     "engagement": "https://support.google.com/youtube/answer/9313698",
     "unique": "https://support.google.com/youtube/answer/7577916",
     "impressions": "https://support.google.com/youtube/answer/7628154",
+    "reach": "https://support.google.com/youtube/answer/9314355",
+    "kids": "https://support.google.com/youtube/answer/9632097",
 }
 
 # id, definition, browser (YouTube Studio), api (YouTube Analytics or Reporting API), unit, precision, gates, source key
@@ -37,6 +39,9 @@ INDICATORS = [
     ("end_screen_clicks", "End-screen element clicks", "Advanced mode > metric 'End screen element clicks'", "Reporting API channel_end_screens_a2", "count", "exact", [6], "views"),
     ("returning_viewers", "Returning viewers", "Insights > Audience > Watch behaviour", "not available in the API", "share", "'Not enough data' below the platform's minimum", [6], "unique"),
     ("first_24h", "Each video's views, impressions and click-through rate in its first 24 hours, 7 or 28 days", "Advanced mode > Report 'Video performance in first 24 hours'", "Analytics API with a day filter per video", "table", "compare only videos of the same format (long videos with long videos, Shorts with Shorts)", [1], "impressions"),
+    ("shown_in_feed", "Shorts: times the Short was shown in the Shorts feed", "Insights > Reach (Shorts): Shown in feed", "not checked yet", "count", "exact", [2], "reach"),
+    ("viewed_share", "Shorts: viewed (vs. swiped away), the percentage of times viewers viewed the Short instead of swiping away", "Insights > Reach (Shorts): How many chose to view / Viewed (vs. swiped away)", "not checked yet", "percent", "one decimal", [2], "reach"),
+    ("made_for_kids", "Set as made for kids: comments, notifications, cards and end screens, save to playlist and autoplay on home are not available", "Video details > Audience", "Data API status.madeForKids", "label", "exact", [5, 6], "kids"),
     ("format", "Long video or Short", "Content > tab 'Videos' or 'Shorts'", "Data API contentDetails.duration (Shorts are vertical and at most 3 minutes)", "label", "exact", [1, 2], "views"),
 ]
 

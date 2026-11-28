@@ -16,6 +16,8 @@ The files are in the channel folder (`channel/`). `session`: lives only while on
 | autonomy_level | observer, adviser or operator; observer at the start | `permissions.json` | yes |
 | access_path | how the system reads the channel's data: browser, API, both or manual mode; not chosen at the start | `permissions.json` | yes |
 | roles | who writes the scripts (the owner, the owner's agent or tool, the system, a separate writer session, or nobody: the system gives only the brief and advice) and who makes the videos; not chosen at the start | `channel.json` | yes |
+| profile | the production profile: what the system does (analysis, brief, script, packaging, voice, pictures, montage, publishing), the formats (long, Shorts, recorded, animation), free or paid tools, face, hours a week, content areas (finance, health, children) and made for kids, the language of the owner's YouTube Studio; empty at the start | `channel.json` | yes |
+| publish_package | the publishing package of one video: files, title, description, tags, playlist, audience, altered or synthetic content, visibility, end screen, cards | `videos/<id>/` |  |
 | readiness | how complete the control function is: each part of the canon's nine categories with the start and the passport filled, partly filled or empty, whose it is, the percent, the next question to the owner; from core/scripts/readiness.py | `system.json` |  |
 | language | the owner's language (in which the system speaks with them) and the channel's language (in which scripts are written); at the start the language of the owner's first message | `channel.json` | yes |
 | thresholds | all gate and system zone thresholds with source, date and status; at the start the kit's defaults | `thresholds.json` | yes |

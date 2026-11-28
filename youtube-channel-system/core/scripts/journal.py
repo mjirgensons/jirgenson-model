@@ -25,7 +25,7 @@ OWNER_ONLY = ("DECISION", "RULE_CHANGE", "GOAL_CHANGE", "PERMISSION")
 # the owner speaks only in owner entries and in facts the owner reports; the system's own work is never "owner"
 OWNER_MAY = OWNER_ONLY + ("OBSERVATION",)
 SOURCES = ("system", "owner", "relay")
-OPTIONAL = ("quote", "session", "imported")  # in the hash only when present, so older entries still verify
+OPTIONAL = ("quote", "session", "imported", "by")  # in the hash only when present, so older entries still verify
 FILE = "journal.jsonl"
 
 
@@ -90,12 +90,24 @@ def _write(entry, channel=None):
     return entry
 
 
-def append(type_, text, refs=None, source="system", channel=None, quote=None, session=None):
-    """Write gate: a typed, non-empty entry; owner entries carry the owner's words."""
+def approver(channel=None):
+    """The person whose words are the owner's decisions for this channel (an agency's client), when set."""
+    roles = (common.read_json(os.path.join(common.channel_dir(channel), "channel.json"), {}) or {}).get("roles") or {}
+    return roles.get("approver")
+
+
+def append(type_, text, refs=None, source="system", channel=None, quote=None, session=None, by=None):
+    """Write gate: a typed, non-empty entry; owner entries carry the owner's words. When the channel names an
+    approver (an agency works, the client decides), an owner entry needs `by` = that approver."""
     why = check_entry(type_, text, refs, source, quote)
     if why:
         raise ValueError(why)
+    ap = approver(channel)
+    if source == "owner" and ap and (by or "").strip().lower() != ap.strip().lower():
+        raise ValueError("decisions for this channel are made by %s; words of %s are information (record them as an OBSERVATION with --source relay)" % (ap, by or "someone else"))
     entry = {"time": common.now_iso(), "type": type_, "text": text.strip(), "refs": list(refs or []), "source": source}
+    if by:
+        entry["by"] = by.strip()
     if quote:
         entry["quote"] = quote.strip()
     session = session or os.environ.get("JOURNAL_SESSION")
@@ -203,13 +215,13 @@ if __name__ == "__main__":
     while i < len(args):
         if args[i] in ("--ref",):
             opts["--ref"].append(args[i + 1]); i += 2
-        elif args[i] in ("--source", "--quote", "--session", "--label", "--git"):
+        elif args[i] in ("--source", "--quote", "--session", "--label", "--git", "--by"):
             opts[args[i]] = args[i + 1]; i += 2
         else:
             rest.append(args[i]); i += 1
     if cmd == "append":
         try:
-            e = append(rest[0], rest[1], opts["--ref"], opts.get("--source", "system"), quote=opts.get("--quote"), session=opts.get("--session"))
+            e = append(rest[0], rest[1], opts["--ref"], opts.get("--source", "system"), quote=opts.get("--quote"), session=opts.get("--session"), by=opts.get("--by"))
         except ValueError as err:
             print("refused: %s" % err)
             sys.exit(2)

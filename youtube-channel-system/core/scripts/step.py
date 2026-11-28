@@ -24,6 +24,7 @@ import os
 import re
 import sys
 
+import channel_profile
 import common
 import gate
 import journal
@@ -113,6 +114,9 @@ def preconditions(step_id, ch, video):
     n = int(re.sub(r"\D", "", step_id[2:]) or 0)
     if n > 2 and not os.path.exists(os.path.join(video_dir(ch, video), "decisions.md")):
         problems.append("the video decisions file videos/%s/decisions.md does not exist (step VP2 writes it)" % video)
+    allowed, why = channel_profile.step_allowed(channel_profile.get(ch), step_id)
+    if not allowed:
+        problems.append(why)
     return problems
 
 

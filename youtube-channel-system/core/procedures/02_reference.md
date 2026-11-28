@@ -152,8 +152,12 @@ Recommendation: Start with the browser: nothing foreign has to be installed and 
 | production_repairs | 3 attempts | how many times the system repairs a production step itself after its check |
 | step_gate | before every step of the production process | when the step gate prints the step, the video decisions and the skills and writes the journal entry |
 | thumbnails_to_compare | 20 | how many competitors' thumbnails and titles are placed side by side |
-| readiness_parts | the canon's nine categories with the start (permissions, access) and the approved passport; 22 parts; a part partly filled counts half; a part that cannot apply yet is not counted | how the readiness percent is computed; it counts parts, not their quality |
+| readiness_parts | the canon's nine categories with the start (permissions, access) and the approved passport; 23 parts; a part partly filled counts half; a part that cannot apply yet is not counted | how the readiness percent is computed; it counts parts, not their quality |
 | skill_levels | none, C test, C norm, B, A (canon A4.4) | the level of a skill is the best grade of the rules and norms written for its area; below C norm the system offers to learn before it writes; the forecast range follows the level |
+| content_rules | finance, health, children (core/rules/content.md) | phrases that must not be in a script and lines that must be; children means made for kids, and gates 5 and 6 are read without comments and end screens |
+| free_tools | core/rules/tools.md | free tools by job, with the date of the last check |
+| publish_limits | title up to 100 characters; description up to 5000 without < or >; tags up to 500 together; thumbnail 1280x720 under 2 MB | what the package check holds (core/scripts/publish.py) |
+| starter_tests | core/rules/starter.md, 8 tests, grade C test | what a channel may start with while it learns its own rules |
 | learning_time | about 20 to 40 minutes for 10 outlier videos with transcripts; longer without transcripts | what the system tells the owner before it learns |
 | writer_choices | the owner; the owner's agent or tool; the system; a separate writer session on the same channel folder; nobody (only the brief and advice) | who writes the scripts; in every case the system gives the brief, checks the script against it before the forecast and measures the fact |
 

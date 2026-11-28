@@ -123,9 +123,21 @@ def diagnose(r, channel=None):
     enough = uniq is not None and uniq >= th["min_sample"]
     small = "sample too small: %s unique viewers (below %d)" % (uniq, th["min_sample"]) if uniq is not None else "unique viewers not read"
     g = {}
+    short = r.get("format") == "short"
+    kids = bool(r.get("made_for_kids"))
 
-    # 2 click
-    if r.get("impressions") and r.get("ctr") is not None:
+    # 2 click (for a Short: viewed vs. swiped away in the Shorts feed; no benchmark is published, so the
+    # threshold is the channel's own median of its Shorts)
+    if short:
+        vs, shown, med = r.get("viewed_share"), r.get("shown_in_feed"), r.get("viewed_share_channel_median")
+        if vs is None or not shown:
+            g[2] = {"status": "not measured", "why": "Short: viewed (vs. swiped away) or shown in feed not read"}
+        elif med is None:
+            g[2] = {"status": "not measured", "why": "Short: viewed %s%% of %s shown in feed; no benchmark is published, and the channel's own median needs 5 Shorts with data" % (vs, shown)}
+        else:
+            rng = _pct_range(vs, shown)
+            g[2] = {"status": common.range_status(rng, med), "why": "Short: viewed (vs. swiped away) %s, the channel's Shorts median %s%%" % (_fmt(rng), med)}
+    elif r.get("impressions") and r.get("ctr") is not None:
         rng = _pct_range(r["ctr"], r["impressions"])
         st = common.range_status(rng, th["click"])
         g[2] = {"status": st, "why": "click-through rate %s%% on %s impressions, 95%% range %s, threshold %s%%" % (r["ctr"], r["impressions"], _fmt(rng), th["click"])}
@@ -140,7 +152,9 @@ def diagnose(r, channel=None):
 
     # 3 promise
     o = r.get("opening") or {}
-    if not enough:
+    if short:
+        g[3] = {"status": "not measured", "why": "Short: the opening is measured in gate 2 (viewed vs. swiped away)"}
+    elif not enough:
         g[3] = {"status": "not measured", "why": small}
     elif o.get("share_at_30s") is not None and o.get("channel_typical_share_at_30s") is not None:
         rng = _pct_range(o["share_at_30s"], uniq)
@@ -164,9 +178,14 @@ def diagnose(r, channel=None):
         if (m.get("problem_lines") or 0) > 0:
             bad.append("%d problem lines in the middle" % m["problem_lines"])
         if m.get("avg_percent_viewed") is not None and m.get("channel_median_percent_viewed") is not None:
-            rng = _pct_range(m["avg_percent_viewed"], uniq)
-            if common.range_status(rng, m["channel_median_percent_viewed"]) == "not passed":
-                bad.append("average percent viewed %s below the channel median %s%%" % (_fmt(rng), m["channel_median_percent_viewed"]))
+            if m["avg_percent_viewed"] > 100 or m["channel_median_percent_viewed"] > 100:
+                # a Short that loops: the share is above 100%, so no range; a plain comparison, said as such
+                if m["avg_percent_viewed"] < m["channel_median_percent_viewed"]:
+                    bad.append("average percent viewed %s%% below the channel median %s%% (looping Short: point comparison, no range)" % (m["avg_percent_viewed"], m["channel_median_percent_viewed"]))
+            else:
+                rng = _pct_range(m["avg_percent_viewed"], uniq)
+                if common.range_status(rng, m["channel_median_percent_viewed"]) == "not passed":
+                    bad.append("average percent viewed %s below the channel median %s%%" % (_fmt(rng), m["channel_median_percent_viewed"]))
         g[4] = {"status": "not passed" if bad else "passed", "why": "; ".join(bad) or "no problem lines; percent viewed not below the channel median"}
 
     # 5 payoff (partly measurable: the platform's satisfaction surveys are not shown to the owner)
@@ -183,11 +202,19 @@ def diagnose(r, channel=None):
         g[5] = {"status": st, "why": "like rate %s, channel median %s%%; share reaching the payoff %s%%" % (_fmt(rng), p["channel_median_like_rate"], p.get("share_reaching_payoff"))}
     else:
         g[5] = {"status": "not measured", "why": "likes or the channel median not read"}
-    g[5]["note"] = "partly measurable: satisfaction surveys are not visible to the owner"
+    g[5]["note"] = "partly measurable: satisfaction surveys are not visible to the owner" + (
+        "; made for kids: comments are not available" if kids else "")
 
     # 6 more
     mo = r.get("more") or {}
-    if (mo.get("videos_with_data") or 0) < 5:
+    if kids:
+        if mo.get("playlist_views_share") is not None and mo.get("channel_median_playlist_views_share") is not None and mo.get("views"):
+            rng = _pct_range(mo["playlist_views_share"], mo["views"])
+            g[6] = {"status": common.range_status(rng, mo["channel_median_playlist_views_share"]),
+                    "why": "made for kids: share of views from playlists %s, channel median %s%%" % (_fmt(rng), mo["channel_median_playlist_views_share"])}
+        else:
+            g[6] = {"status": "not measured", "why": "made for kids: end screens, cards and notifications are not available (YouTube Help 9632097); gate 6 is read from views from playlists and returning viewers"}
+    elif (mo.get("videos_with_data") or 0) < 5:
         g[6] = {"status": "not measured", "why": "fewer than 5 earlier videos with data to compare with"}
     elif mo.get("end_screen_shown") and mo.get("end_screen_clicks") is not None and mo.get("channel_median_end_screen_rate") is not None:
         rng = _pct_range(100.0 * mo["end_screen_clicks"] / mo["end_screen_shown"], mo["end_screen_shown"])
@@ -231,7 +258,7 @@ def diagnose(r, channel=None):
         return out
     if first:
         out["say"] = "This video stops at gate %d (%s): %s." % (first, NAMES[first], g[first]["why"])
-        if first == 2:
+        if first == 2 and not short:
             out["say"] += " Cause: %s%s." % (g[2].get("cause", "not separated"), (" (" + g[2]["cause_detail"] + ")") if g[2].get("cause_detail") else "")
         later = [i for i in range(first + 1, 7) if g[i]["status"] == "not measured"]
         if later:

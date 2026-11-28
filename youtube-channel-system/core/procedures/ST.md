@@ -12,7 +12,7 @@ Canon: §15.3
 
 ## ST2 (system) Channel folder
 Creates the channel folder on the owner's computer: empty passport, registers, journals, schedule; from the kit puts in the statistics catalog, the source list, the starting thresholds, and empty rules (R0) and niche norms: the kit brings no craft rules of its own; they are learned from measured sources with the owner's yes (LN) or given by the owner. Permissions at the start: nothing is permitted; autonomy level: observer; no access; who writes: not chosen; the language is the one of the owner's first message.
-Reads: kit_files, owner_command, clock. Writes: passport_version, state_history, rules, rules_log, statistics_catalog, source_list, skills, skills_register, learning_log, niche_pack, calibration, video_register, forecast_log, readings, hypotheses, tests, decisions, journal, event_queue, waiting_owner, system_indicators, system_zone, control_test, frozen, learning_paused, anchor, anchor_time, costs, maneuver, active_process, access_path, language, thresholds, permissions, autonomy_level, access_ok, roles.
+Reads: kit_files, owner_command, clock. Writes: passport_version, state_history, rules, rules_log, statistics_catalog, source_list, skills, skills_register, learning_log, niche_pack, calibration, video_register, forecast_log, readings, hypotheses, tests, decisions, journal, event_queue, waiting_owner, system_indicators, system_zone, control_test, frozen, learning_paused, anchor, anchor_time, costs, maneuver, active_process, access_path, language, thresholds, permissions, autonomy_level, access_ok, roles, profile.
 Next: created → ST3.
 Canon: §14
 
@@ -29,7 +29,7 @@ Next: reading permitted → ST4a; reading not permitted → ST6; no answer → W
 Canon: §15.6
 
 ## ST4a (system) Comparison of access paths
-Shows three paths (browser, API, manual mode): what each can and cannot do, what needs to be set up, how fresh the data are; recommends a path for the owner's situation and asks which suits them.
+Shows three paths (browser: reading/browser.md; API: reading/api.md, the only one that can run on a schedule without the owner's computer, reading/cloud.md; manual mode: reading/manual.md): what each can and cannot do, what needs to be set up, how fresh the data are; recommends a path for the owner's situation and asks which suits them. `core/scripts/setup_check.py` checks the computer first.
 Reads: permissions. Writes: output.
 Next: shown → ST4b.
 Canon: §15.6, §15.8
@@ -53,7 +53,7 @@ Next: succeeds → ST7; fails: the owner chooses another path → ST4b.
 Canon: §15.6
 
 ## ST6 (system) Manual mode
-Manual mode: data only from the owner (exports, screenshots); says what this limits.
+Manual mode by core/reading/manual.md: the Studio table export for the whole channel (`audit.py export`, numbers read in the Studio's language) and four screenshots per video after publishing; says what this limits.
 Reads: nothing. Writes: access_ok, access_path, journal, output.
 Next: recorded → ST7.
 Canon: §15.3

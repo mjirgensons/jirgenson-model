@@ -17,8 +17,8 @@ Next: reminded → RETURN.
 Canon: §15.3
 
 ## AN3 (system) Change of permissions
-Handles the owner's answer to a permission question or their command to change permissions, the autonomy level, the access path or the language: records the decision; after a yes puts the original event back in the queue; after a no the event is dropped.
-Reads: owner_answer, owner_command, waiting_owner. Writes: permissions, autonomy_level, access_path, language, waiting_owner, decisions, journal, event_queue, output.
+Handles the owner's answer to a permission question or their command to change permissions, the autonomy level, the access path, the language or the production profile (core/scripts/channel_profile.py): records the decision; after a yes puts the original event back in the queue; after a no the event is dropped.
+Reads: owner_answer, owner_command, waiting_owner. Writes: permissions, autonomy_level, access_path, language, profile, waiting_owner, decisions, journal, event_queue, output.
 Next: written → RETURN.
 Canon: §15.3, §15.6
 

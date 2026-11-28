@@ -175,8 +175,8 @@ Next: drawn up → EC20a.
 Canon: §5.1, §5.2, §12.5, §3.6, §9.1, §9.6
 
 ## EC20a (owner) Who does the work
-Asks who writes the scripts and who makes the videos, with the choices: the owner; the owner's own agent or tool; the system; a separate writer session on the same channel folder; nobody, only the brief and advice. Says plainly what the system does in every case: gives the brief (the gate, the place, the lever, the rules with their grades), checks the script against it before the forecast and measures the fact. If the system is to write, says that it first checks its skill for the work and tells the level (LN). The choice can be changed at any time.
-Reads: owner_answer, roles, channel_gates. Writes: roles, decisions, waiting_owner, output, event_queue.
+Builds the production profile with the owner (core/scripts/channel_profile.py): what the system does (analysis, brief, script, thumbnail and title, voice, pictures, montage, publishing) and what the owner or their own agent does; the formats (long, Shorts, recorded material, animation); free tools only or paid (with free tools the system recommends from core/rules/tools.md and makes what it can itself); face or not; hours a week (the budget shows how many videos a week fit; a rhythm that does not fit is a goal defect); whether the content is about money, health or for children (then core/rules/content.md applies, and content for children is set as made for kids); the language of the owner's YouTube Studio. Who writes the scripts follows from it: the owner; the owner's own agent or tool; the system; a separate writer session on the same channel folder; nobody, only the brief and advice. In every case the system gives the brief, checks the script against it before the forecast and measures the fact; if the system is to write, it first checks its skill and tells the level (LN). The profile can be changed at any time.
+Reads: owner_answer, roles, profile, channel_gates. Writes: roles, profile, decisions, waiting_owner, output, event_queue.
 Next: chosen → EC21; no answer → WAIT.
 Canon: §6, §5.2
 

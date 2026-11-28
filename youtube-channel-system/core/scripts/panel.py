@@ -3,8 +3,9 @@
   python panel.py          the control panel: is the system in order, how ready the control function is,
                            every goal (now, target, error, zone, path), where the videos stop, the skill level,
                            what waits for the owner, what comes next in the calendar, the last entries
-  python panel.py help     what the owner can write, what the system does by itself, what is not in this version
+  python panel.py help     what the owner can write, what the system does by itself, what is built but not yet tried on a real channel
   python panel.py questions   only what waits for the owner
+  python panel.py all DIR     every channel folder in DIR side by side (an agency with several channels)
 
 Everything is read from the channel folder; nothing is computed from memory and nothing is changed.
 The model shows the output in the owner's language and keeps every number as it is.
@@ -22,11 +23,13 @@ COMMANDS = [
     ("help", "this list"),
     ("questions", "only what the system waits for from you"),
     ("results", "read the newest numbers and compare them with the forecast"),
-    ("new script", "a new video: topic, brief, script, forecast written before publishing"),
-    ("produce", "make an approved video step by step (when the system makes your videos)"),
+    ("new script", "a new video: topic, the brief for whoever writes, the script, the forecast before publishing"),
+    ("produce", "make an approved video step by step: only the parts your profile gives to the system"),
     ("review", "change the rules of the craft, only after enough measured videos"),
     ("learn a skill", "learn a missing skill from your niche's best videos; shown to you before it is used"),
     ("learn", "check the skills against their sources"),
+    ("profile", "what the system does for you, formats, tools, hours a week, content rules"),
+    ("publish", "the package of a finished video, its check, your yes, the upload, the record"),
     ("permissions", "what the system may do, and change it"),
     ("finish or maintain", "end the work on a goal, or keep the result with less work"),
     ("stop / resume", "stop everything at once / go on"),
@@ -41,16 +44,12 @@ BY_ITSELF = [
     "a forecast before every video it writes, and the fact against it after 48 hours, 7, 14 and 28 days",
 ]
 
-NOT_IN_THIS_VERSION = [
-    "publishing: the system prepares the package, you upload and publish",
-    "reading through the YouTube API, and runs while your computer is off",
-    "Shorts: their own thresholds and gates",
-    "a production profile beyond who writes and who makes the videos (tools, budget, hours, face)",
-    "partial production (only thumbnail and title), and video made from recorded material",
-    "content rules for finance, health and children (made for kids)",
-    "a reading procedure for screenshots, and YouTube Studio in a language other than English",
-    "roles for an agency (who works, who approves)",
-    "ready craft rules: the system learns them for your channel (learn a skill)",
+NOT_YET_TRIED = [
+    "reading through the YouTube API: tested with a sample answer of the API, not yet on a real channel",
+    "publishing: the package and its check are tested; the upload through the browser is not yet tried on a real channel",
+    "runs on a schedule while your computer is off: the check of what it needs is tested; a real scheduled run is not yet tried",
+    "YouTube Studio in another language: numbers in that language are tested; card names are learned on your first reading",
+    "the Studio table export in another language: you name the columns once",
 ]
 
 
@@ -131,14 +130,34 @@ def help_text():
     L = ["WHAT YOU CAN WRITE (in your own words, in any language)"]
     L += ["  %s  %s" % (c.ljust(w), d) for c, d in COMMANDS]
     L += ["", "WHAT THE SYSTEM DOES BY ITSELF"] + ["  " + x for x in BY_ITSELF]
-    L += ["", "NOT IN THIS VERSION"] + ["  " + x for x in NOT_IN_THIS_VERSION]
+    L += ["", "BUILT, NOT YET TRIED ON A REAL CHANNEL"] + ["  " + x for x in NOT_YET_TRIED]
     L += ["", "Nothing is published, deleted or changed on YouTube without your yes. It never asks for a password or a key."]
+    return "\n".join(L)
+
+
+def overview(root):
+    """Several channel folders side by side (an agency): readiness, goals in red, what waits for the owner."""
+    L = ["CHANNELS in %s" % root, ""]
+    for name in sorted(os.listdir(root)):
+        ch = os.path.join(root, name)
+        if not os.path.exists(os.path.join(ch, "channel.json")):
+            continue
+        chj = common.read_json(os.path.join(ch, "channel.json"), {}) or {}
+        st = common.read_json(os.path.join(ch, "state.json"), {}) or {}
+        res = readiness.readiness(ch, write=False)
+        red = [g for g, z in (st.get("zones") or {}).items() if z == "red"]
+        waits = len([q for q in questions(ch, res) if q.strip() != "nothing waits for you"])
+        L.append("  %-28s readiness %3d%%  red: %-10s waits for the client: %d  approver: %s" % (
+            chj.get("channel_name", name)[:28], res["percent"], ",".join(red) or "none", waits,
+            (chj.get("roles") or {}).get("approver") or "the owner"))
     return "\n".join(L)
 
 
 if __name__ == "__main__":
     arg = sys.argv[1] if len(sys.argv) > 1 else "panel"
-    if arg == "help":
+    if arg == "all":
+        print(overview(sys.argv[2] if len(sys.argv) > 2 else os.path.dirname(common.channel_dir())))
+    elif arg == "help":
         print(help_text())
     elif arg == "questions":
         print("\n".join(["Waits for you:"] + questions(common.channel_dir())))

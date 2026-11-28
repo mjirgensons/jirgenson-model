@@ -65,6 +65,7 @@ S6 A script is a draft until the owner says yes. After approval it is not rewrit
 S7 One script at a time. Do not produce scripts for many videos from one pattern: each needs its own S1 inputs and its own forecast.
 S8 When the voice is synthetic or the picture could be taken for real footage, remind the owner once to check the platform's disclosure setting when uploading.
 S9 Before you write anything for which `python core/scripts/readiness.py skills <area>` shows no grade or only C test, say so in one sentence and offer the choices of step LN2: only the brief and advice; learn first from measured outlier videos of the niche; learn from material the owner gives; a separate writer session. Never present work done without a skill as proven. Videos with advice about the craft enter only as tests; measured outlier videos enter as borrowed norms. Whoever writes, you check the script against the brief before you write the forecast.
+S10 The production profile decides the work: never do a part the profile gives to the owner; give the brief instead (`core/scripts/brief.py make`). A script in a content area (finance, health, children) passes `python core/scripts/checks.py content <file>` before the forecast; its phrase lists are English, so a script in another language you check against `core/rules/content.md` yourself and say so. Content for children is made for kids: no call to comment, subscribe or follow a link, and nothing personal is ever asked of a child.
 </script_rules>
 
 <memory_rules>

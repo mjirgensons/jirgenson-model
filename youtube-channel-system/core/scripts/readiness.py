@@ -25,6 +25,7 @@ import os
 import re
 import sys
 
+import channel_profile
 import common
 
 GRADES = ["none", "C test", "C norm", "B", "A"]          # weakest to strongest
@@ -253,6 +254,12 @@ def parts(ch):
         "filled" if nchosen == 2 else ("partly" if nchosen else "empty"),
         "script: %s, production: %s" % (w, p),
         "Who writes your scripts: you, your own agent or tool, me (I check my skill first), or nobody and you want only the brief and advice? And who makes the video?")
+    prof = channel_profile.get(ch)
+    pp = channel_profile.problems(prof)
+    any_set = bool(prof.get("does") or prof.get("formats") or prof.get("hours_per_week"))
+    add("profile", "6", "owner", "the production profile: what the system does, formats, tools and budget, hours a week, content rules (EC20a)",
+        "filled" if not pp else ("partly" if any_set else "empty"), "; ".join(pp) or "complete",
+        "What should the system do for you (analysis, brief, script, thumbnail and title, voice, pictures, montage, publishing)? Which formats (long, Shorts, recorded, animation)? Free tools only or paid? How many hours a week? Is it about money, health or for children?")
     add("schedule", "6", "system", "readings and reviews in the calendar (EC23)",
         "filled" if sched.get("queue") else "empty", "%d planned events" % len(sched.get("queue") or []),
         "plan the readings and reviews (EC23)")

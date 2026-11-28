@@ -96,7 +96,7 @@ Next: written → VC6.
 Canon: §4.1, §5.2, §15.7, §17.2
 
 ## VC5a (owner) Script from the writer
-Gives the brief and waits for the script: the first gate not passed and the place where viewers leave; the lever; the rules in force with their grades; the constraints; what must be true in the script so that it can be checked. The owner hands over the script written by them, by their agent or by the writer session; if nobody writes, the brief and the advice are the output and the cycle waits. (The brief file and the inbox for an agent are built in module M6; until then the brief is given in the conversation.)
+Gives the brief and waits for the script: the first gate not passed and the place where viewers leave; the lever; the rules in force with their grades; the constraints; what must be true in the script so that it can be checked. The owner hands over the script written by them, by their agent or by the writer session; if nobody writes, the brief and the advice are the output and the cycle waits. For recorded material (profile format: recorded) the owner hands over the transcript with times instead: the system proposes chapters and clips, and `core/scripts/chapters.py check` holds them to the transcript. The brief is written by `core/scripts/brief.py make` to videos/<id>/brief.md, and the writer puts the script into videos/<id>/inbox/ (`brief.py inbox`).
 Reads: topic, author_inputs, rules, channel_gates, roles, owner_answer. Writes: script, output, waiting_owner, event_queue.
 Next: script handed over → VC6; no answer → WAIT.
 Canon: §5.2, §17.5
@@ -108,9 +108,9 @@ Next: set → VC7.
 Canon: §4.7
 
 ## VC7 (script) Script check
-Script check: words, length, sentences, types, what to show, the version line.
+Script check: words, length, sentences, types, what to show, the version line; the content rules of the profile's areas (`core/scripts/checks.py content`).
 Bound: no more than 3 repair attempts; after that the owner sees the errors at step VC11.
-Reads: script. Writes: check_result.
+Reads: script, profile. Writes: check_result.
 Next: in order → VC8; something to fix, attempts left → VC5; something to fix and another wrote it: the list goes back to the writer → VC5a; something to fix after the last attempt: the errors stay in the compliance list → VC8.
 Canon: §2.3
 

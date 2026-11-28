@@ -52,12 +52,13 @@ def check(raw):
         s = sum(v[k] or 0 for v in vids)
         if abs(s - tot[k]) > max(2, 0.02 * tot[k]):
             reasons.append("%s of the videos add up to %s, the total says %s" % (k, s, tot[k]))
-    s = sum(m["views"] or 0 for m in _rows(raw, "months"))
-    if abs(s - tot["views"]) > max(2, 0.02 * tot["views"]):
-        reasons.append("views by month add up to %s, the total says %s" % (s, tot["views"]))
-    s = sum(t["views"] or 0 for t in _rows(raw, "traffic"))
-    if abs(s - tot["views"]) > max(2, 0.02 * tot["views"]):
-        reasons.append("views by traffic source add up to %s, the total says %s" % (s, tot["views"]))
+    for key, label in (("months", "views by month"), ("traffic", "views by traffic source")):
+        rows = _rows(raw, key)
+        if not rows:
+            continue      # not read (a table export has only the videos): checked when it is read
+        s = sum(m["views"] or 0 for m in rows)
+        if abs(s - tot["views"]) > max(2, 0.02 * tot["views"]):
+            reasons.append("%s add up to %s, the total says %s" % (label, s, tot["views"]))
     return (not reasons), reasons
 
 
@@ -194,9 +195,80 @@ def run(path, channel=None):
     return {"reading_ok": ok, "reasons": reasons, "rows_written": written, "numbers_ok": ok_n, "numbers_problems": why, "report": text}
 
 
+# ---------------------------------------------------------------- the Studio table export (manual mode, a long history)
+EXPORT_HEADERS = {   # English YouTube Studio, Advanced mode, "Export current view" > .csv ("Table data.csv")
+    "Content": "video_id", "Video title": "title", "Video publish time": "published", "Duration": "duration_s",
+    "Views": "views", "Watch time (hours)": "watch_hours", "Subscribers": "subscribers", "Impressions": "impressions",
+    "Impressions click-through rate (%)": "ctr", "Average view duration": "avg_view_duration_s",
+    "Average percentage viewed (%)": "avg_percent_viewed",
+}
+
+
+def parse_number(text, lang="en"):
+    """A number as shown in Studio in the owner's language: '3,428' (en), '3.428' or '3 428' (es, lv, de) are 3428;
+    '54,7' (es, lv, de) is 54.7. Returns None for empty or '-'."""
+    t = (text or "").strip().replace("\u00a0", " ").replace("%", "").strip()
+    if t in ("", "-", "\u2013"):
+        return None
+    t = t.replace(" ", "")
+    if lang.split("-")[0] in ("en",):
+        t = t.replace(",", "")
+    else:
+        if "," in t and "." in t:
+            t = t.replace(".", "").replace(",", ".")
+        elif "," in t:
+            t = t.replace(",", ".")
+        elif t.count(".") == 1 and len(t.split(".")[1]) == 3:
+            t = t.replace(".", "")      # 3.428 is a thousands separator in es, lv, de
+    try:
+        return float(t)
+    except ValueError:
+        return None
+
+
+def from_export(path, time_read, period="lifetime", lang="en", headers=None):
+    """Turn the Studio table export (one row per video, a Total row) into the audit reading. A Studio in another
+    language gives its own header names: pass them as `headers` {header: field}; numbers are read for `lang`."""
+    hmap = dict(EXPORT_HEADERS)
+    hmap.update(headers or {})
+    with open(path, encoding="utf-8-sig") as f:
+        rows = list(csv.reader(f))
+    head = [hmap.get(h.strip()) for h in rows[0]]
+    if "video_id" not in head or "views" not in head:
+        raise ValueError("the export has no Content or Views column for this language: give the header names")
+    total, vids = None, []
+    for r in rows[1:]:
+        rec = {k: v for k, v in zip(head, r) if k}
+        if (rec.get("video_id") or "").strip().lower() in ("total", "gesamt", "kopā", "total general", "totales"):
+            total = rec
+            continue
+        if not rec.get("video_id"):
+            continue
+        vids.append(rec)
+    if total is None:
+        raise ValueError("the export has no Total row, so the videos cannot be checked against the total")
+    cols = ["duration_s", "title", "views", "impressions", "ctr", "avg_view_duration_s", "avg_percent_viewed", "watch_hours", "subscribers"]
+    num = lambda rec, k: parse_number(rec.get(k), lang) if k in rec else None
+    raw = {"time_read": time_read, "path": "manual", "period": period, "source_note": "Studio export %s" % os.path.basename(path),
+           "totals": {k: num(total, k) for k in ("views", "impressions", "subscribers", "watch_hours") if num(total, k) is not None},
+           "months_columns": ["month", "views", "impressions", "ctr", "watch_hours", "subscribers"], "months": [],
+           "traffic_columns": ["source", "views", "impressions", "ctr", "avg_view_duration_s", "watch_hours"], "traffic": [],
+           "videos_columns": cols + ["video_id"],
+           "videos": [[num(v, "duration_s"), v.get("title", ""), num(v, "views"), num(v, "impressions"), num(v, "ctr"),
+                       num(v, "avg_view_duration_s"), num(v, "avg_percent_viewed"), num(v, "watch_hours"), num(v, "subscribers"),
+                       v["video_id"]] for v in vids]}
+    return raw
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     channel = a[a.index("--channel") + 1] if "--channel" in a else None
+    if a and a[0] == "export":
+        lang = a[a.index("--lang") + 1] if "--lang" in a else "en"
+        raw = from_export(a[1], common.now_iso(), lang=lang)
+        out = os.path.splitext(a[1])[0] + "-audit.json"
+        common.write_json(out, raw)
+        a = [out] + a[2:]
     r = run(a[0], channel)
     print(r["report"])
     print("\nreading ok: %s; rows written: %s; numbers check: %s %s" % (r["reading_ok"], r["rows_written"], r["numbers_ok"], r["numbers_problems"][:5]))

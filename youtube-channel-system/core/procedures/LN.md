@@ -11,7 +11,7 @@ Next: C norm or higher: the level is said with the work → RETURN; none or only
 Canon: §4 (A4.4), §7.1
 
 ## LN2 (system) Says the level and offers
-Says plainly: for this work I have no measured skill (or only advice from others); I can do it, but the quality is not proven and the forecast range will be wide. Offers the choices: (1) only the brief and advice from what I have; (2) I learn first: I measure the structure of the niche's outlier videos, about 10 with transcripts, make starting rules from them as borrowed norms and show them to you before I use them; (3) you give me material you trust (videos, a creator you follow) and I measure it the same way; (4) a separate writer session on the same channel folder writes, and I check it like any other writer. Says how long learning takes. Says that videos with advice about the craft enter only as tests, while measured outlier videos enter as borrowed norms.
+Says plainly: for this work I have no measured skill (or only advice from others); I can do it, but the quality is not proven and the forecast range will be wide. Offers the choices: (1) only the brief and advice from what I have; (2) I learn first: I measure the structure of the niche's outlier videos, about 10 with transcripts, make starting rules from them as borrowed norms and show them to you before I use them; (3) you give me material you trust (videos, a creator you follow) and I measure it the same way; (4) a separate writer session on the same channel folder writes, and I check it like any other writer; (5) while learning, start with the kit's starter tests (core/rules/starter.md, grade C test, not measured on any channel). Says how long learning takes. Says that videos with advice about the craft enter only as tests, while measured outlier videos enter as borrowed norms.
 Reads: skill_level, permissions, roles. Writes: output.
 Next: told → LN3.
 Canon: §15.3, §4 (A4.4, A4.5, A4.6)
@@ -19,7 +19,7 @@ Canon: §15.3, §4 (A4.4, A4.5, A4.6)
 ## LN3 (owner) Chooses
 The owner chooses one of the four; the choice of a writer is kept.
 Reads: owner_answer. Writes: roles, decisions, waiting_owner, output, event_queue.
-Next: only the brief and advice → LN8; learn from the niche's outlier videos → LN4; learn from material the owner gives → LN4; a separate writer session → LN9; no answer → WAIT.
+Next: only the brief and advice → LN8; learn from the niche's outlier videos → LN4; learn from material the owner gives → LN4; a separate writer session → LN9; start with the kit's starter tests → LN7; no answer → WAIT.
 Canon: §15.3
 
 ## LN4 (system) Learns
@@ -42,7 +42,7 @@ Next: approves some or all → LN7; rejects all → LN8; no answer → WAIT.
 Canon: §15.3
 
 ## LN7 (system) Starting rules
-If the rules are at R0 and empty, the approved rules become R0 with the date; otherwise they go to the next rules review as a proposal, and its limits apply. The rules log and the skills register get the area, the date and the next check. Then the skill check runs again.
+The rules the owner approved (learned ones, or the kit's starter tests the owner chose). If the rules are at R0 and empty, they become R0 with the date; otherwise they go to the next rules review as a proposal, and its limits apply. The rules log and the skills register get the area, the date and the next check. Then the skill check runs again.
 Reads: rules, decisions, niche_pack. Writes: rules, rules_log, skills_register, journal.
 Next: written → LN1.
 Canon: §4 (A4.5)

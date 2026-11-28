@@ -16,10 +16,11 @@ These procedures are generated from the algorithm source; corrections are made i
 | E_COMMAND: start | owner | ST1 if there is no channel folder; otherwise EC1 |
 | E_COMMAND: new script | owner | VC0 |
 | E_COMMAND: produce | owner (a video whose script was approved earlier) | VP1 |
-| E_COMMAND: published / E_PUBLISHED | owner; CC1 and FB3 (notice a new video in the channel) | VC14 |
+| E_COMMAND: published / E_PUBLISHED | owner; CC1 and FB3 (notice a new video in the channel), PB5 (publishing record) | VC14 |
 | E_COMMAND: results / E_READING | owner; VC16 (schedule), FB1a (moved), FB1c (no access) | FB1 |
 | E_COMMAND: review / E_REVIEW | owner; FB15 (cohort reached the thresholds), RR1a and RR2a (postponed), SL8 (rule marked) | RR1 |
 | E_COMMAND: learn / E_LEARNING_DUE | owner; EC23, SL9, SL1a, NR9 (deadline) | SL1 |
+| E_COMMAND: publish | owner (a produced video, or one the owner made) | PB1 |
 | E_COMMAND: learn a skill | owner (a missing skill for an area of work) | LN1 |
 | E_UNKNOWN_INDICATOR | EC4, FB3 (a field in the data that is not in the catalog) | SL1 |
 | E_WEEK | EC23, CC1 (next week), CC6a (the new rhythm) | CC1 |
@@ -34,7 +35,7 @@ These procedures are generated from the algorithm source; corrections are made i
 | E_ANCHOR | start of a session, context compaction, clock (set time) | SC4 |
 | E_REMINDER | any step with WAIT; CF7; AN2 (next reminder) | AN2 |
 | E_ANSWER | the owner answers a parked question | the parked step (the process resumes there) |
-| E_ANSWER to a permission question / E_COMMAND: permissions | owner | AN3 |
+| E_ANSWER to a permission question / E_COMMAND: permissions / E_COMMAND: profile | owner | AN3 |
 | E_COMMAND: question | owner | AN1 |
 | E_COMMAND: panel / help / questions | owner ("panel", "status", "help", "what can you do", "what do you wait for") | AN4 |
 | A postponed event (any of the above) | AN3 (after the owner's yes puts the original event back in the queue) | the same handler as for the original event |
@@ -62,6 +63,7 @@ These procedures are generated from the algorithm source; corrections are made i
 | LN | Learning a missing skill | LN1 | `LN.md` |
 | VC | Video cycle | VC0, VC14 | `VC.md` |
 | VP | Video production | VP1 | `VP.md` |
+| PB | Publishing | PB1 | `PB.md` |
 | FB | Feedback | FB1 | `FB.md` |
 | RR | Rules review | RR1 | `RR.md` |
 | SL | Self-learning | SL1 | `SL.md` |
