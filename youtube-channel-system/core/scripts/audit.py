@@ -231,11 +231,21 @@ EXPORT_HEADERS = {   # English YouTube Studio, Advanced mode, "Export current vi
 
 def parse_number(text, lang="en"):
     """A number as shown in Studio in the owner's language: '3,428' (en), '3.428' or '3 428' (es, lv, de) are 3428;
-    '54,7' (es, lv, de) is 54.7. Returns None for empty or '-'."""
+    '54,7' (es, lv, de) is 54.7; a duration '0:03:25' is 205 seconds. Returns None for empty or '-'."""
     t = (text or "").strip().replace("\u00a0", " ").replace("%", "").strip()
     if t in ("", "-", "\u2013"):
         return None
     t = t.replace(" ", "")
+    if ":" in t:
+        # a duration as Studio exports it ("0:03:25" or "3:25"), returned in seconds
+        try:
+            parts = [float(x.replace(",", ".")) for x in t.split(":")]
+        except ValueError:
+            return None
+        sec = 0.0
+        for x in parts:
+            sec = sec * 60 + x
+        return sec
     if lang.split("-")[0] in ("en",):
         t = t.replace(",", "")
     else:
