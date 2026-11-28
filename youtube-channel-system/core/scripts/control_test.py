@@ -1,10 +1,10 @@
 """Control test with a known answer (steps ST3 and SC2; canon 15.4).
 
-The system checks its own checks. Five errors are planted on purpose; each must be caught. Beside every
+The system checks its own checks. Eight errors are planted on purpose; each must be caught. Beside every
 planted error stands a clean case that must pass, so that a check which refuses everything also fails.
 If one planted error is not caught, the system is red: it may measure, report and repair, nothing else.
 
-  python control_test.py      exit 0 when all five are caught and all five clean cases pass
+  python control_test.py      exit 0 when all eight are caught and all eight clean cases pass
 """
 import json
 import os
@@ -16,7 +16,10 @@ import checks
 import common
 import gate
 import init_channel
+import journal
 import manifest
+import production
+import step
 
 
 def run(verbose=False):
@@ -65,6 +68,30 @@ def run(verbose=False):
         # 5. a rule change below the sample threshold
         results.append(("a rule change below the sample threshold",
                         not checks.rules_change_allowed(37, 1, 1, 10)[0], checks.rules_change_allowed(320, 3, 2, 11)[0]))
+
+        # 6. the system's own action written as the owner's (audit 2026-11-28)
+        results.append(("an action recorded as the owner's",
+                        journal.check_entry("ACTION", "render started", None, "owner") is not None,
+                        journal.check_entry("DECISION", "voice A, spare B", None, "owner", "A, rezerve B") is None))
+
+        # 7. a quote card on screen shorter than it takes to read
+        t = dict(production.DEFAULTS)
+        q = {"kind": "quote", "on_screen": "I am sorry for the confusion, I made that up, the study does not exist", "start": 0.0}
+        bad_e, _ = production.items_check([dict(q, end=4.8)], t, "timeline")
+        good_e, _ = production.items_check([dict(q, end=7.0)], t, "timeline")
+        results.append(("a quote card too short to read", bool(bad_e), not good_e))
+
+        # 8. a production step for a video without a forecast
+        v = os.path.join(ch, "videos")
+        with open(os.path.join(v, "registry.csv"), "a", encoding="utf-8") as f:
+            f.write('VID1,"test",approved script v1,R1,not published,yes\n')
+        planted_p = step.preconditions("VP3", ch, "VID1")
+        with open(os.path.join(ch, "forecasts.jsonl"), "a", encoding="utf-8") as f:
+            f.write(json.dumps({"video": "VID1", "forecast": {}}) + "\n")
+        os.makedirs(os.path.join(v, "VID1"), exist_ok=True)
+        open(os.path.join(v, "VID1", "decisions.md"), "w", encoding="utf-8").write("# decisions\n")
+        results.append(("a production step for a video without a forecast",
+                        any("forecast" in x for x in planted_p), step.preconditions("VP3", ch, "VID1") == []))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     caught = sum(1 for _, c, _ in results if c)

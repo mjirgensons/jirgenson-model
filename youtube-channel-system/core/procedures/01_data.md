@@ -88,6 +88,17 @@ The files are in the channel folder (`channel/`). `session`: lives only while on
 | publishing_record | what was really published and when | `videos/<id>/` |  |
 | line_timings | start time of each line in the published video | `videos/<id>/` |  |
 | reading_schedule | reading deadlines for this video and the number of attempts | `schedule.json` |  |
+| video_decisions | every decision of the owner for one video, in the owner's words with the date: voice and spare, music, thumbnail, title, reading times, what must not change; every production step reads it | `videos/<id>/` |  |
+| visual_plan | for every line: what is on screen, its kind, the words on screen, the caption of a real person, the planned time | `videos/<id>/` |  |
+| production_checks | result of each production check of one video: what was measured, passed or not, attempts | `videos/<id>/` |  |
+| packaging_assets | thumbnail and title candidates with the reasoning and the small-size comparison | `videos/<id>/` |  |
+| voice_samples | voice samples on the same text | `videos/<id>/` |  |
+| voice | the full voice recording with its length and words per minute | `videos/<id>/` |  |
+| music | the music track, licence, credit line and the mixing settings used | `videos/<id>/` |  |
+| pictures | pictures and clips of the visual plan | `videos/<id>/` |  |
+| animation_comparisons | for each clip: first and last frame next to the original picture, forbidden motions | `videos/<id>/` |  |
+| montage | montage timeline (every item with start, end, kind, words, caption), sample and full render | `videos/<id>/` |  |
+| production_record | where every file of the produced video is kept | `videos/<id>/` |  |
 | forecast_log | forecast, fact, error, range hit; only grows | `forecasts.jsonl` | yes |
 | forecast_error | fact minus forecast in three parts; line hits | `videos/<id>/` |  |
 | new_problems | new problems after sorting | `session` |  |

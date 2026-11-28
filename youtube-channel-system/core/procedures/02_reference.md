@@ -75,6 +75,9 @@ Levers: The ending leads to one specific next video; series and playlist; one au
 | Gate 4: attention | problem lines in the middle (loss about twice above the background) or the percentage viewed below the channel's median | own data | in the rules review | owner (EC15a, RR8) |
 | Gate 5: result | the promised answer is not given or comes after the point where less than half remain; like share below the channel's median | assumption | in the rules review | owner (EC15a, RR8) |
 | Gate 6: next | end screen clicks and returning viewers below the median of the channel's latest videos; up to 5 videos: not measured | own data | in the rules review | owner (EC15a, RR8) |
+| Production: reading time | words on screen read at 3 words a second plus 1 s; no item under 4 s | assumption | in the rules review | owner (EC15a, RR8) |
+| Production: quote, key line, joke | a quote card at least 6 s; a key line or joke at least 3 s with a music pause before it | assumption | in the rules review | owner (EC15a, RR8) |
+| Production: speech pace | the range in the channel's rules; without one 130 to 190 words a minute | assumption | in the rules review | owner (EC15a, RR8) |
 | System: number without a source | red if there is even one | canon | does not change | not negotiable (canon §15.2) |
 | System: script published without a forecast | red if a script written by the system is published without a forecast written beforehand | canon | does not change | not negotiable (canon §7.6) |
 | System: control test | red if even one deliberately planted error is not caught | canon | does not change | not negotiable (canon §15.4) |
@@ -141,6 +144,8 @@ Recommendation: Start with the browser: nothing foreign has to be installed and 
 | learning_rhythm | rules, functions, statistics: once a week; niche norms and the kit: once a month | self-learning deadlines by zone |
 | review_rhythm | control report once a week; concept once a quarter; goals once in 6 to 12 months | channel control rhythm (canon §9.6) |
 | trajectory_period | 12 to 36 months or the channel's whole life | how far back the trajectory is rebuilt |
+| production_repairs | 3 attempts | how many times the system repairs a production step itself after its check |
+| step_gate | before every step of the production process | when the step gate prints the step, the video decisions and the skills and writes the journal entry |
 | thumbnails_to_compare | 20 | how many competitors' thumbnails and titles are placed side by side |
 
 ## Calculations

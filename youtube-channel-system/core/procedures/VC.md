@@ -113,15 +113,22 @@ Reads: script, video_forecast, compliance, owner_answer. Writes: decisions, wait
 Next: yes → VC12; repairs → VC5; rejects the topic → VC1; no answer → WAIT.
 Canon: §15.3
 
-## VC12 (system) Record before publishing
-In the video register: approved; the forecast in the forecast log before publishing; the test in the test register. Video production happens outside the system.
+## VC12 (system) Record before production
+In the video register: approved; the forecast in the forecast log before production and publishing; the test in the test register. Nothing is produced before these three are written (audit 2026-11-28: a script went into production with its forecast only in the script file).
 Reads: script, video_forecast, test_plan, clock. Writes: video_register, forecast_log, tests, journal, output.
-Next: written → RETURN.
+Next: written → VC13.
 Canon: §7.6
+
+## VC13 (system) Production
+Starts the production process (VP) for this video. When the owner makes the video outside the system, VP records that and returns; the reading after publishing works either way.
+Calls: VP.
+Reads: video_register. Writes: output.
+Next: production finished, handed over or parked → RETURN.
+Canon: §17.2
 
 ## VC14 (system) Publishing record
 What was really published and when; differences from what was approved. How the video was made does not matter.
-Reads: channel_data, owner_command, video_register, forecast_log. Writes: publishing_record, video_register, journal.
+Reads: channel_data, owner_command, video_register, forecast_log, production_record?. Writes: publishing_record, video_register, journal.
 Next: the forecast was written before publishing → VC15; no forecast → VC14a.
 Canon: §2.5
 

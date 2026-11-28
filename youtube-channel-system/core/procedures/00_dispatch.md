@@ -15,6 +15,7 @@ These procedures are generated from the algorithm source; corrections are made i
 |---|---|---|
 | E_COMMAND: start | owner | ST1 if there is no channel folder; otherwise EC1 |
 | E_COMMAND: new script | owner | VC0 |
+| E_COMMAND: produce | owner (a video whose script was approved earlier) | VP1 |
 | E_COMMAND: published / E_PUBLISHED | owner; CC1 and FB3 (notice a new video in the channel) | VC14 |
 | E_COMMAND: results / E_READING | owner; VC16 (schedule), FB1a (moved), FB1c (no access) | FB1 |
 | E_COMMAND: review / E_REVIEW | owner; FB15 (cohort reached the thresholds), RR1a and RR2a (postponed), SL8 (rule marked) | RR1 |
@@ -57,6 +58,7 @@ These procedures are generated from the algorithm source; corrections are made i
 | EC | Entering control | EC1, EC10 | `EC.md` |
 | NR | Niche research | NR1 | `NR.md` |
 | VC | Video cycle | VC0, VC14 | `VC.md` |
+| VP | Video production | VP1 | `VP.md` |
 | FB | Feedback | FB1 | `FB.md` |
 | RR | Rules review | RR1 | `RR.md` |
 | SL | Self-learning | SL1 | `SL.md` |

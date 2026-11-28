@@ -8,6 +8,7 @@ Page with the plain-language description: https://sundeco.ca/steer-dont-guess/to
 
 - **No promises.** It does not promise views, subscribers or income.
 - **It prepares, you approve.** It prepares the whole publication (script, title, thumbnail, description, chapters, playlist, end screen, cards, settings) and publishes only after your "yes" for that video. It never deletes anything. In this version the publishing step is not installed yet, so it hands you the finished package and you upload and publish yourself.
+- **It makes the video step by step, and checks each step.** After the script: a visual plan, thumbnail and title, voice, music, pictures and animation, montage. Before every step a script prints the step, your decisions for this video and your channel's skills, so nothing depends on what the model remembers. The checks measure (how long each picture stays on screen, the speech pace, the music settings, whether an animated clip still looks like the original picture), and nothing is shown to you before they pass. You approve a short sample before the full video is rendered.
 - **No passwords.** It never asks for or types passwords, codes or keys. You sign in yourself.
 - **Your decisions stay yours.** Goals, their order, thresholds, rules and permissions are written only after your "yes", in your words.
 - **Language.** All files are in English. The system talks to you and writes scripts in the language you use for your channel.
@@ -15,7 +16,7 @@ Page with the plain-language description: https://sundeco.ca/steer-dont-guess/to
 
 ## What you need
 
-- A computer (Windows or Mac) with Python 3. The scripts use only the standard library; nothing else to install.
+- A computer (Windows or Mac) with Python 3. The scripts use only the standard library; nothing else to install. Optional: ffmpeg, so that the system can measure audio length and compare animated clips with their pictures.
 - A Claude account with Claude Code (install it from the official instructions at https://docs.claude.com).
 - Google Chrome with the Claude in Chrome extension, if the system will read your channel through the browser.
 - A YouTube channel, with you signed in to YouTube Studio yourself.
@@ -28,7 +29,7 @@ Page with the plain-language description: https://sundeco.ca/steer-dont-guess/to
 4. Choose what it may do (read the channel, analyse and advise, research the niche, write scripts), how it reads the channel (browser or by hand), and how much it does on its own (observer, adviser or operator).
 5. The audit: the system reads the channel history, shows where the channel stands and asks only what it cannot read from the data.
 
-Everyday commands, in your own words: "results", "new script", "publish", "review", "learn", or any question about the channel.
+Everyday commands, in your own words: "results", "new script", "produce", "publish", "review", "learn", or any question about the channel.
 
 ## What is inside
 
@@ -36,12 +37,12 @@ Everyday commands, in your own words: "results", "new script", "publish", "revie
 - `core/GATE.md`: the session gate, run before every command.
 - `core/canon/`: the canon for YouTube channels, JMC-1-YT v1.0 (sections §0 to §17, with the six gates in §17).
 - `core/prompt/operating-prompt.md`: the operating prompt.
-- `core/procedures/`: all 176 steps of the algorithm in 12 processes.
+- `core/procedures/`: all 200 steps of the algorithm in 13 processes, video production included.
 - `core/reading/browser.md`: how the channel is read through the owner's browser.
-- `core/scripts/`: 12 Python scripts for everything that must be exact (gates, intervals, checks, the journal).
+- `core/scripts/`: 14 Python scripts for everything that must be exact (the gates before every command and every production step, intervals, the production checks, the journal).
 - `core/MANIFEST.sha256`: checksums of the core. The gate stops if a core file was changed.
 
-The channel folder `channel/` is created by the first start. Keep it: an update replaces only `core/`.
+The channel folder `channel/` is created by the first start. Keep it: an update replaces only `core/`. Your channel's own style (thumbnails, voice, music, pictures) goes into `channel/skills/` after your yes; the production steps read it every time.
 
 ## The book and the model
 

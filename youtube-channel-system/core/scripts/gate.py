@@ -9,6 +9,7 @@ When "ok" is false the assistant replies with the one sentence in "say" and stop
 import json
 import os
 import re
+import subprocess
 import sys
 
 import anchor
@@ -40,7 +41,42 @@ def canon_check(path):
     return (not problems), problems
 
 
-def run(channel=None, core=None):
+def _git(args, cwd, timeout=20):
+    try:
+        r = subprocess.run(["git"] + args, cwd=cwd, capture_output=True, text=True, encoding="utf-8", timeout=timeout)
+        return r.returncode, r.stdout
+    except (OSError, subprocess.TimeoutExpired) as e:
+        return 1, str(e)
+
+
+def shared_check(ch, fetch=True):
+    """When the channel folder is shared through git (channel.json "shared_history"), compare this copy's
+    journal with the shared one. Two sessions writing on different copies split the history (2026-11-26)."""
+    cfg = (common.read_json(os.path.join(ch, "channel.json"), {}) or {}).get("shared_history")
+    if not cfg:
+        return {"state": "not shared"}
+    remote, branch = cfg.get("remote", "origin"), cfg.get("branch", "main")
+    code, top = _git(["rev-parse", "--show-toplevel"], ch)
+    if code != 0:
+        return {"state": "not compared", "why": "the channel folder is not in a git repository"}
+    top = top.strip()
+    out = {"branch_required": branch if cfg.get("require_branch") else None}
+    code, cur = _git(["rev-parse", "--abbrev-ref", "HEAD"], top)
+    out["branch"] = cur.strip()
+    if fetch:
+        code, msg = _git(["fetch", "-q", remote, branch], top)
+        if code != 0:
+            out.update(state="not compared", why="the shared copy could not be fetched: " + msg.strip()[:200])
+            return out
+    rel = os.path.relpath(journal.path(ch), top).replace(os.sep, "/")
+    code, text = _git(["show", "%s/%s:%s" % (remote, branch, rel)], top)
+    theirs = [json.loads(l) for l in text.splitlines() if l.strip()] if code == 0 else []
+    state, k = journal.compare(journal.entries(ch), theirs)
+    out.update(state=state, shared_entries=len(theirs), common=k, remote="%s/%s" % (remote, branch))
+    return out
+
+
+def run(channel=None, core=None, fetch=True):
     core = core or common.core_dir()
     ch = common.channel_dir(channel)
     res = {"ok": True, "first_launch": False, "reasons": [], "actions": [], "system_red": False}
@@ -65,6 +101,29 @@ def run(channel=None, core=None):
         res["reasons"] += problems
         res["say"] = "The control history of this channel is damaged, so I will not continue until it is repaired."
         return res
+    sh = shared_check(ch, fetch)
+    res["shared_history"] = sh
+    if sh.get("branch_required") and sh.get("branch") and sh["branch"] != sh["branch_required"]:
+        res["ok"] = False
+        res["reasons"].append("this session works on branch %s; the channel history lives on %s" % (sh["branch"], sh["branch_required"]))
+        res["say"] = "This session is on branch %s, but the channel's history lives on %s. Switch to %s and update it, then start again." % (sh["branch"], sh["branch_required"], sh["branch_required"])
+        return res
+    if sh.get("state") == "behind":
+        res["ok"] = False
+        res["reasons"].append("the shared history (%s) has %d entries this copy does not have" % (sh["remote"], sh["shared_entries"] - sh["common"]))
+        res["say"] = "This copy of the channel history is behind the shared one, so I will update it before I continue."
+        res["actions"].append("update this copy (git pull) and run the gate again")
+        return res
+    if sh.get("state") == "forked":
+        res["ok"] = False
+        res["reasons"].append("the history has two versions: they share %d entries, then differ (%s)" % (sh["common"], sh["remote"]))
+        res["say"] = "The channel history has two versions, so I will not continue until they are joined."
+        res["actions"].append("join them: python core/scripts/journal.py join --git %s --label <name>, then push" % sh["remote"])
+        return res
+    if sh.get("state") == "ahead":
+        res["actions"].append("this copy has history entries the shared copy does not have: push them after this command")
+    if sh.get("state") == "not compared":
+        res["actions"].append("the history was not compared with the shared copy: " + sh.get("why", ""))
     ok, reasons = anchor.check(ch)
     if not ok:
         res["actions"].append("rebuild the anchor and reread the canon and the prompt in full: " + "; ".join(reasons))
@@ -76,6 +135,6 @@ def run(channel=None, core=None):
 
 
 if __name__ == "__main__":
-    r = run()
+    r = run(fetch="--no-fetch" not in sys.argv)
     print(json.dumps(r, ensure_ascii=False, indent=2))
     sys.exit(0 if r["ok"] else 2)
