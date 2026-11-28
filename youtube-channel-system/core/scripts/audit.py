@@ -74,6 +74,8 @@ def analyse(raw, channel=None):
     res = {"time_read": raw["time_read"], "period": raw["period"], "totals": tot}
     res["paid"] = {"views": paid, "organic_views": tot["views"] - paid, "share": round(100.0 * paid / tot["views"], 1) if tot["views"] else None}
     res["subscribers_from_videos"] = sum(v["subscribers"] or 0 for v in vids)
+    res["ctr_all"] = _pooled_ctr(vids)[0]
+    res["total_row_ctr"] = (raw.get("total_row") or {}).get("ctr")
     groups = {}
     for key in ("format", "series"):
         for name in sorted({v[key] for v in vids}):
@@ -159,11 +161,16 @@ def report(res, raw, ok, reasons):
         L += ["The reading did not pass its checks: " + "; ".join(reasons) + ". Nothing below is concluded from it.", ""]
         return "\n".join(L)
     pd = res["paid"]
-    L += ["## 1. Where the channel's numbers come from",
-          "Views in the channel's life: %s; from YouTube advertising: %s." % (t["views"], pd["views"]),
+    L += ["## 1. Where the channel's numbers come from"]
+    if raw["period"] == PERIOD_NOT_STATED:
+        L += ["The file does not say which period was selected in Studio. Ask the owner; until then the period is not measured and no total below is a lifetime number."]
+    L += ["Views in the period (%s): %s; from YouTube advertising: %s." % (raw["period"], t["views"], pd["views"]),
           "Computed: %s = %s - %s" % (pd["organic_views"], t["views"], pd["views"]),
           "Computed: %s = %s / %s * 100" % (pd["share"], pd["views"], t["views"]),
-          "Subscribers: %s; gained from the videos themselves: %s." % (t["subscribers"], res["subscribers_from_videos"]), ""]
+          "Subscribers gained in the period: %s; gained from the videos themselves: %s. This is not the channel's current subscriber count: that number is on the Studio dashboard, so ask the owner for it before any subscriber goal is computed." % (t.get("subscribers"), res["subscribers_from_videos"])]
+    if res.get("ctr_all") is not None and res.get("total_row_ctr") is not None and abs(res["ctr_all"] - res["total_row_ctr"]) > 0.2:
+        L += ["The Total row shows a click-through rate of %s%%; the videos together give %s%%. Ask the owner whether rows are missing from the export before relying on either." % (res["total_row_ctr"], res["ctr_all"])]
+    L += [""]
     L += ["## 2. Formats and series"]
     for k, g in res["groups"].items():
         rng = "%s%% to %s%%" % g["ctr_range"] if g["ctr_range"] else "not measured"
@@ -197,7 +204,8 @@ def run(path, channel=None):
     os.makedirs(os.path.join(ch, "reports"), exist_ok=True)
     # what this script computed from the stored readings, so that the number check can trace it
     computed = {"paid": res["paid"], "subscribers_from_videos": res["subscribers_from_videos"],
-                "groups": res["groups"], "trajectory": res["trajectory"]} if ok else {}
+                "groups": res["groups"], "trajectory": res["trajectory"],
+                "ctr_all": res.get("ctr_all"), "total_row_ctr": res.get("total_row_ctr")} if ok else {}
     common.write_json(os.path.join(ch, "reports", "audit-%s.json" % stamp), {"computed": computed})
     ok_n, why = checks.numbers_have_sources(text, checks.data_values(ch))
     with open(os.path.join(ch, "reports", "audit-%s.md" % stamp), "w", encoding="utf-8") as f:
@@ -243,9 +251,15 @@ def parse_number(text, lang="en"):
         return None
 
 
-def from_export(path, time_read, period="lifetime", lang="en", headers=None):
+PERIOD_NOT_STATED = "not stated"
+
+
+def from_export(path, time_read, period=None, lang="en", headers=None):
     """Turn the Studio table export (one row per video, a Total row) into the audit reading. A Studio in another
-    language gives its own header names: pass them as `headers` {header: field}; numbers are read for `lang`."""
+    language gives its own header names: pass them as `headers` {header: field}; numbers are read for `lang`.
+    The file does not carry the period chosen in Studio: pass the period the owner says, otherwise it is
+    "not stated" (never assumed to be the channel's life)."""
+    period = (period or "").strip() or PERIOD_NOT_STATED
     hmap = dict(EXPORT_HEADERS)
     hmap.update(headers or {})
     with open(path, encoding="utf-8-sig") as f:
@@ -268,6 +282,7 @@ def from_export(path, time_read, period="lifetime", lang="en", headers=None):
     num = lambda rec, k: parse_number(rec.get(k), lang) if k in rec else None
     raw = {"time_read": time_read, "path": "manual", "period": period, "source_note": "Studio export %s" % os.path.basename(path),
            "totals": {k: num(total, k) for k in ("views", "impressions", "subscribers", "watch_hours") if num(total, k) is not None},
+           "total_row": {"ctr": num(total, "ctr")},
            "months_columns": ["month", "views", "impressions", "ctr", "watch_hours", "subscribers"], "months": [],
            "traffic_columns": ["source", "views", "impressions", "ctr", "avg_view_duration_s", "watch_hours"], "traffic": [],
            "videos_columns": cols + ["video_id"],
@@ -277,12 +292,34 @@ def from_export(path, time_read, period="lifetime", lang="en", headers=None):
     return raw
 
 
+def record_now(metric, value, quote, channel=None):
+    """A current channel number the owner reads from the Studio dashboard (for example today's subscriber count).
+    Stored as a reading of "CHANNEL" with period "now"; the owner's words go to the journal."""
+    if not quote or not quote.strip():
+        raise ValueError("a number from the owner needs the owner's words (--quote)")
+    ch = common.channel_dir(channel)
+    val = parse_number(str(value), "en") if not isinstance(value, (int, float)) else value
+    if val is None:
+        raise ValueError("not a number: %s" % value)
+    t = common.now_iso()
+    with open(os.path.join(ch, "readings.csv"), "a", encoding="utf-8", newline="") as f:
+        csv.writer(f).writerow([t, "CHANNEL", "now", metric, val, "", "owner: Studio dashboard", "as stated"])
+    journal.append("OBSERVATION", "Owner states the channel's current %s: %s (Studio dashboard)." % (metric, val), source="owner", quote=quote.strip(), channel=ch)
+    return "%s now: %s (from the owner)" % (metric, val)
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     channel = a[a.index("--channel") + 1] if "--channel" in a else None
+    if a and a[0] == "now":
+        # python audit.py now subscribers 2300 --quote "<owner's words>"  (today's number from the Studio dashboard)
+        quote = a[a.index("--quote") + 1] if "--quote" in a else None
+        print(record_now(a[1], a[2], quote, channel))
+        sys.exit(0)
     if a and a[0] == "export":
         lang = a[a.index("--lang") + 1] if "--lang" in a else "en"
-        raw = from_export(a[1], common.now_iso(), lang=lang)
+        period = a[a.index("--period") + 1] if "--period" in a else None
+        raw = from_export(a[1], common.now_iso(), period=period, lang=lang)
         out = os.path.splitext(a[1])[0] + "-audit.json"
         common.write_json(out, raw)
         a = [out] + a[2:]

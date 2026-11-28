@@ -14,6 +14,8 @@ made for kids changes how gates 5 and 6 are read (gates.py), and the hours a wee
 
   python channel_profile.py                 print the profile and what it switches on
   python channel_profile.py budget          hours a video takes the owner, and how many videos a week fit
+  python channel_profile.py set hours_per_week 5 --quote "<owner's words>"
+                                            record one fact the owner stated, at once, in any step
 """
 import os
 import sys
@@ -123,7 +125,41 @@ def say_budget(p):
     return "\n".join(lines)
 
 
+LIST_FIELDS = ("does", "formats", "tools", "content")
+BOOL_FIELDS = ("face", "made_for_kids")
+
+
+def set_field(field, value, quote, channel=None):
+    """Record one profile fact in the owner's words as soon as the owner states it (hours a week, face, budget,
+    tools, formats, who does what, Studio language). EC20a later asks only for what is still missing."""
+    import journal
+    if field not in EMPTY and field != "step_hours":
+        raise ValueError("unknown profile field: %s" % field)
+    if not quote or not quote.strip():
+        raise ValueError("a profile fact needs the owner's words (--quote)")
+    if field == "hours_per_week":
+        value = float(str(value).replace(",", "."))
+    elif field in BOOL_FIELDS:
+        value = str(value).strip().lower() in ("1", "true", "yes", "y", "si", "sí", "jā", "ja")
+    elif field in LIST_FIELDS:
+        value = [x.strip() for x in str(value).split(",") if x.strip()]
+    ch = common.channel_dir(channel)
+    cp = os.path.join(ch, "channel.json")
+    cj = common.read_json(cp, {}) or {}
+    prof = cj.get("profile") or {}
+    prof[field] = value
+    cj["profile"] = prof
+    common.write_json(cp, cj)
+    journal.append("DECISION", "Profile: %s = %s." % (field, value), source="owner", quote=quote.strip(), channel=ch)
+    return "%s = %s" % (field, value)
+
+
 if __name__ == "__main__":
+    if len(sys.argv) > 3 and sys.argv[1] == "set":
+        a = sys.argv[1:]
+        q = a[a.index("--quote") + 1] if "--quote" in a else None
+        print(set_field(a[1], a[2], q))
+        sys.exit(0)
     p = get()
     if len(sys.argv) > 1 and sys.argv[1] == "budget":
         print(say_budget(p))

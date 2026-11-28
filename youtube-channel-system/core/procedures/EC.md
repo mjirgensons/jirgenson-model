@@ -103,7 +103,7 @@ Next: drawn up → EC11.
 Canon: §1.4
 
 ## EC11 (system) Goal table
-Writes into the passport draft. Separates goals from methods; for each goal six fields with the current value from the readings; four layers (constraints, minimum, improvements, distribution of the remainder).
+Writes into the passport draft. Separates goals from methods; for each goal six fields with the current value from the readings; four layers (constraints, minimum, improvements, distribution of the remainder). A goal on the channel's subscriber count starts from today's count (metric subscribers, period now: the number on the Studio dashboard, from the owner with audit.py now or from a browser reading of the dashboard). The subscribers in a Studio table are subscribers gained in the period chosen there: never present them as today's count. If today's count is not known, the gap is not measured and you ask for it.
 Reads: goal_candidates, data_sources, readings, channel_level. Writes: G, S.
 Next: drawn up → EC12.
 Canon: §1.5, §1.6, §1.10

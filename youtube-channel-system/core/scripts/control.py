@@ -97,7 +97,8 @@ def videos_for(measure, reg):
 
 def latest_reading(rows, vid, metric, period="since published"):
     """The newest reading of one metric for one video (or for "CHANNEL"), for the given period."""
-    cand = [r for r in rows if r["video_id"] == vid and r["metric"] == metric and r.get("period", "").startswith(period)]
+    same = (lambda v: v.upper() == "CHANNEL") if vid.upper() == "CHANNEL" else (lambda v: v == vid)   # the audit writes "channel"
+    cand = [r for r in rows if same(r["video_id"]) and r["metric"] == metric and r.get("period", "").startswith(period)]
     return max(cand, key=lambda r: r["time_read"]) if cand else None
 
 
