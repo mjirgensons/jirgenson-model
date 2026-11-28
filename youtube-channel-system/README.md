@@ -39,7 +39,7 @@ Everyday commands, in your own words: "results", "new script", "produce", "publi
 - `core/prompt/operating-prompt.md`: the operating prompt.
 - `core/procedures/`: all 200 steps of the algorithm in 13 processes, video production included.
 - `core/reading/browser.md`: how the channel is read through the owner's browser.
-- `core/scripts/`: 14 Python scripts for everything that must be exact (the gates before every command and every production step, intervals, the production checks, the journal).
+- `core/scripts/`: 15 Python scripts for everything that must be exact: the gates before every command and every production step, the control function (state, error, zones, the path to the deadline, forecast against fact), intervals, the production checks, the journal.
 - `core/MANIFEST.sha256`: checksums of the core. The gate stops if a core file was changed.
 
 The channel folder `channel/` is created by the first start. Keep it: an update replaces only `core/`. Your channel's own style (thumbnails, voice, music, pictures) goes into `channel/skills/` after your yes; the production steps read it every time.

@@ -11,6 +11,7 @@ Before you start: `permissions.json` must say `read_channel: true` and `access_p
 ## 2. The list of videos and their format
 3. Open `https://studio.youtube.com/channel/<channel id>/videos/upload`. The tab "Videos" lists long videos; the tab "Shorts" lists Shorts. For each video read the id (from the link `/video/<id>/edit`), the title, the length and the date. Long videos and Shorts are different formats: never compare one with the other.
 4. A video that is not in `videos/registry.csv` is a new video (event E_PUBLISHED); it enters the register through its process, not here.
+4a. Read in the same pass every video that a goal adds up (the videos in `state.json` goals, "measure"). A goal's value made of videos read days apart is not a value of one moment, and the control script will not use it for the speed.
 
 ## 3. One video: reach by traffic source
 5. Open `https://studio.youtube.com/video/<id>/analytics/hub_reach/explore?entity_type=VIDEO&entity_id=<id>&time_period=since_publish&explore_type=TABLE_AND_CHART&metrics_computation_type=DELTA&metric=VIDEO_THUMBNAIL_IMPRESSIONS&granularity=DAY&t_metrics=VIDEO_THUMBNAIL_IMPRESSIONS&t_metrics=VIDEO_THUMBNAIL_IMPRESSIONS_VTR&t_metrics=EXTERNAL_VIEWS&t_metrics=AVERAGE_WATCH_TIME&t_metrics=EXTERNAL_WATCH_TIME&dimension=TRAFFIC_SOURCE_TYPE&o_column=VIDEO_THUMBNAIL_IMPRESSIONS&o_direction=ANALYTICS_ORDER_DIRECTION_DESC`.
@@ -29,7 +30,8 @@ Before you start: `permissions.json` must say `read_channel: true` and `access_p
 ## 7. Write it down
 10. Put what was read into one JSON file in the shape shown at the top of `core/scripts/reading.py`, with the time of the reading (owner's time zone) and `"path": "browser"`.
 11. Run `python core/scripts/reading.py take <file>`. It refuses a reading that fails the checks (wrong channel, wrong period, rows that do not add up, engaged views times duration against watch time) and writes it as not measured with the reason. It writes every number to `readings.csv` with source, period and time, and runs the gate diagnosis.
-12. Close the tabs you opened.
+12. Run `python core/scripts/control.py run`: the state, the error, the zones and the path of every goal (step FB6), then the forecasts against the facts (step FB9).
+13. Close the tabs you opened.
 
 ## 8. Channel audit (process EC, once at the start and in each quarterly review)
 13. Same address pattern on the channel: `https://studio.youtube.com/channel/<channel id>/analytics/tab-overview/period-default/explore?entity_type=CHANNEL&entity_id=<channel id>&time_period=lifetime&explore_type=TABLE_AND_CHART&metrics_computation_type=DELTA&metric=EXTERNAL_VIEWS&granularity=MONTH&t_metrics=EXTERNAL_VIEWS&t_metrics=VIDEO_THUMBNAIL_IMPRESSIONS&t_metrics=VIDEO_THUMBNAIL_IMPRESSIONS_VTR&t_metrics=AVERAGE_WATCH_TIME&t_metrics=AVERAGE_WATCH_PERCENTAGE&t_metrics=EXTERNAL_WATCH_TIME&t_metrics=SUBSCRIBERS_NET_CHANGE&dimension=<D>&o_column=EXTERNAL_VIEWS&o_direction=ANALYTICS_ORDER_DIRECTION_DESC`, read three times with `<D>` = `VIDEO` (every video: duration, title, metrics), `MONTH` (the trajectory) and `TRAFFIC_SOURCE_TYPE` (where the views came from, including YouTube advertising). Check that the period reads "Lifetime" and note its end date: videos published after it are not in the table.

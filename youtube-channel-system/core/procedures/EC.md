@@ -163,8 +163,8 @@ Next: changes the goal or the environment → EC10; goes on, knowing the risk �
 Canon: §10.1, §16.6
 
 ## EC19 (system) State and forecasts
-Error and zones now; two forecasts with numbers and dates; decision points; the most dangerous event; how predictable the channel is.
-Reads: G, S, zones, trajectories, factors, calibration. Writes: E, zone_state, channel_forecasts, most_dangerous_event.
+Error and zones now, from `core/scripts/control.py state`; two forecasts with numbers and dates (the one if nothing changes starts from the script's value at the deadline); decision points; the most dangerous event; how predictable the channel is.
+Reads: G, S, zones, trajectories, factors, calibration, state_history?. Writes: E, zone_state, channel_forecasts, most_dangerous_event.
 Next: drawn up → EC20.
 Canon: §3.1, §7.1, §7.7, §11 (step 6)
 

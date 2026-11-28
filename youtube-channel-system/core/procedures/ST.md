@@ -12,7 +12,7 @@ Canon: §15.3
 
 ## ST2 (system) Channel folder
 Creates the channel folder on the owner's computer: empty passport, registers, journals, schedule; from the kit puts in the starting rules, the statistics catalog, the source list, skills, the starter norm pack, the starting thresholds. Permissions at the start: nothing is permitted; autonomy level: observer; no access; the language is the one of the owner's first message.
-Reads: kit_files, owner_command, clock. Writes: passport_version, rules, rules_log, statistics_catalog, source_list, skills, skills_register, learning_log, niche_pack, calibration, video_register, forecast_log, readings, hypotheses, tests, decisions, journal, event_queue, waiting_owner, system_indicators, system_zone, control_test, frozen, learning_paused, anchor, anchor_time, costs, maneuver, active_process, access_path, language, thresholds, permissions, autonomy_level, access_ok.
+Reads: kit_files, owner_command, clock. Writes: passport_version, state_history, rules, rules_log, statistics_catalog, source_list, skills, skills_register, learning_log, niche_pack, calibration, video_register, forecast_log, readings, hypotheses, tests, decisions, journal, event_queue, waiting_owner, system_indicators, system_zone, control_test, frozen, learning_paused, anchor, anchor_time, costs, maneuver, active_process, access_path, language, thresholds, permissions, autonomy_level, access_ok.
 Next: created → ST3.
 Canon: §14
 

@@ -51,6 +51,7 @@ The files are in the channel folder (`channel/`). `session`: lives only while on
 | gates | gate state of this video: each of the six gates passed, not passed or not measured; the first gate not passed; for gate 2: packaging, audience or not separated | `videos/<id>/` |  |
 | channel_gates | gate state for each video and the channel as a whole: at which gate videos stop most often; the channel's first gate not passed | `state.json` |  |
 | S | state vector: measured values of the goal parameters now | `state.json` |  |
+| state_history | every computed value of every goal with the moment of its readings; only grows; the speed and the path to the deadline come from it | `state-history.jsonl` | yes |
 | E | error vector: state against the goal for each parameter | `state.json` |  |
 | zone_state | zone of each parameter now: green, yellow, red, not measured | `state.json` |  |
 | goal_candidates | goal candidates from the six-area scan | `passport-draft.md` |  |

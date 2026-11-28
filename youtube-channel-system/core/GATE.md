@@ -16,4 +16,4 @@ Run this before anything else, in every session and before every command. Paths 
 
 10. Before every step of the production process (VP), run `python core/scripts/step.py <step> --video <id>` and do the step from what it prints. Nothing made for a video is shown to the owner before `python core/scripts/production.py show --video <id>` opens.
 
-Status: the gate, the channel folder, the journal, the anchor, the checks, the control test, the gate diagnosis, the operating prompt, the written procedures, reading through the browser, the step gate and the production checks are in place. The publishing procedure and the API path are not built yet.
+Status: the gate, the channel folder, the journal, the anchor, the checks, the control test, the gate diagnosis, the control function (state, error, zones, path to the deadline, forecast against fact: `core/scripts/control.py`), the operating prompt, the written procedures, reading through the browser, the step gate and the production checks are in place. The publishing procedure and the API path are not built yet.

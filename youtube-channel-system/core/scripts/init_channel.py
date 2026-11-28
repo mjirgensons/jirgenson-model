@@ -81,6 +81,7 @@ TEXT_FILES = {
     "decisions.md": "# Owner's decisions (append only, in the owner's own words)\n",
     "readings.csv": "time_read,video_id,period,metric,value,unit,source,precision\n",
     "forecasts.jsonl": "",
+    "state-history.jsonl": "",
     "learning-log.jsonl": "",
     os.path.join("videos", "registry.csv"): "video_id,title,status,rules_version,published,forecast_written\n",
     os.path.join("reports", ".keep"): "",

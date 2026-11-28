@@ -6,7 +6,7 @@ Entries: CC1 (guaranteed: PASE, MC); CC2 (guaranteed: PASE, MC); CC2f (guarantee
 
 ## CC1 (script) Control report
 Dashboard (parameter, goal, now, error, trend, zone); how many parameters in each zone; at which gates the channel's videos stop; plan against fact; two forecasts; the most dangerous event with a date; unanswered questions; reserve; costs. Order by information rank. If the channel has a video that is not in the register, queues a publishing record. Schedules the next week.
-Reads: G, S, E, zone_state, plans, readings, channel_forecasts, waiting_owner, reserve, calibration, costs, mode, system_zone, channel_data, video_register, channel_gates, access_path, clock. Writes: channel_forecasts, most_dangerous_event, report, output, journal, event_queue.
+Reads: G, S, E, zone_state, plans, readings, channel_forecasts, waiting_owner, reserve, calibration, costs, mode, system_zone, channel_data, video_register, channel_gates, access_path, clock, state_history. Writes: channel_forecasts, most_dangerous_event, report, output, journal, event_queue.
 Next: prepared → RETURN.
 Canon: §14, §4.4, §3.7, §7.7
 

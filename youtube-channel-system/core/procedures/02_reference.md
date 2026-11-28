@@ -144,6 +144,7 @@ Recommendation: Start with the browser: nothing foreign has to be installed and 
 | learning_rhythm | rules, functions, statistics: once a week; niche norms and the kit: once a month | self-learning deadlines by zone |
 | review_rhythm | control report once a week; concept once a quarter; goals once in 6 to 12 months | channel control rhythm (canon §9.6) |
 | trajectory_period | 12 to 36 months or the channel's whole life | how far back the trajectory is rebuilt |
+| speed_basis | values whose videos were read within 1 day of each other | which goal values may be used for the speed |
 | production_repairs | 3 attempts | how many times the system repairs a production step itself after its check |
 | step_gate | before every step of the production process | when the step gate prints the step, the video decisions and the skills and writes the journal entry |
 | thumbnails_to_compare | 20 | how many competitors' thumbnails and titles are placed side by side |
@@ -161,4 +162,5 @@ Recommendation: Start with the browser: nothing foreign has to be installed and 
 - Cross-check: watch time ≈ engaged views × average view duration (since August 2026 a view counts when playback starts, and the average duration is computed from engaged views, so views × duration is not watch time); views from impressions ≈ impressions × click-through rate; rows by traffic source add up to the total; a mismatch above the source's precision makes the reading invalid
 - Gate diagnosis: in order: whether the video was shown at all (impressions against at least 3 earlier videos of the same format at the same age) → whether there are enough data → 2 click (if not passed: packaging or audience) → 3 promise → 4 attention → 5 result → 6 next → 1 idea after exclusion. The first gate not passed is the lowest number with the state not passed
 - Separating the cause of the click: click-through rate by traffic source: low everywhere, also in search and on the channel page, means packaging; low only on the home page and in suggestions beside unrelated videos means audience; otherwise not separated (intent sources need at least 30 impressions)
+- Path to the deadline: speed = (v2 - v1) / days between the two latest values whose videos were read at one moment; speed still needed = (G - S) / days left; value at the deadline if nothing changes = S + speed × days left; within the tolerance when that value is at least G × (1 - tolerance)
 - Checksum: SHA-256 for every file of the unchangeable layer against the kit's list

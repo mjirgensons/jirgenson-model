@@ -41,7 +41,7 @@ Next: yes → FB3; no → FB1b; no answer → WAIT.
 Canon: §15.3
 
 ## FB3 (script) Reads
-Reads all catalog indicators for this video by the procedure of the chosen path (browser: core/reading/browser.md; format, traffic sources, curve, engagement, the channel's norm from videos of the same format at the same age) and writes them into one reading file; an unknown field is kept raw and queued for learning. If the channel has a video that is not in the register, queues a publishing record.
+Reads all catalog indicators for this video by the procedure of the chosen path (browser: core/reading/browser.md; format, traffic sources, curve, engagement, the channel's norm from videos of the same format at the same age) and writes them into one reading file; an unknown field is kept raw and queued for learning. If the channel has a video that is not in the register, queues a publishing record. Every video that a goal adds up is read in the same pass, so that the goal's value belongs to one moment.
 Reads: channel_data, statistics_catalog, video_register, access_path. Writes: reading, event_queue.
 Next: read → FB4.
 Canon: §2.5
@@ -59,8 +59,8 @@ Next: set → FB6.
 Canon: §2.4
 
 ## FB6 (script) State and zones
-Updates the state, the error and the zones of the parameters touched, with entry and exit thresholds; if a parameter enters the red zone, queues the red protocol.
-Reads: readings, G, zones, sample_class. Writes: S, E, zone_state, event_queue.
+Runs `core/scripts/control.py state`. For every goal: S from the stored readings, with the rows it came from; E = S ⊖ G with a sign and as a share of G; the zone with entry and exit thresholds (not set when the passport has none, not measured when S is not); the speed, the speed still needed and the value at the deadline if nothing changes. The speed uses only values whose videos were read at one moment. If a parameter enters the red zone, queues the red protocol.
+Reads: readings, G, zones, sample_class, state_history, video_register. Writes: S, E, zone_state, state_history, event_queue, journal.
 Next: updated → FB7.
 Canon: §3.1, §3.3
 
@@ -77,8 +77,8 @@ Next: set → FB9.
 Canon: §17.4, §17.6, §17.11, §3.0, §16.5
 
 ## FB9 (script) Forecast against fact
-In three parts: the error, whether the fact is in the range, whether the forecast lines dropped. Entry in the forecast log. If this video has no forecast, only the fact is written and no error is computed.
-Reads: forecast_log, reading, curve_by_line. Writes: forecast_error, forecast_log.
+Runs `core/scripts/control.py forecasts`: for every range in a forecast written before the video, the fact from the readings at the forecast's age, the error and whether the fact is in the range; whether the forecast lines dropped. A fact entry in the forecast log and the share of ranges hit in the system indicators. If this video has no forecast, only the fact is written and no error is computed.
+Reads: forecast_log, reading, curve_by_line, readings, video_register. Writes: forecast_error, forecast_log, system_indicators, journal.
 Next: computed → FB10.
 Canon: §7.6, §3.8
 
