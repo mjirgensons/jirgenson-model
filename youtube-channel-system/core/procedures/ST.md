@@ -23,7 +23,7 @@ Next: all caught → ST3a; one is not caught → ST9.
 Canon: §15.4
 
 ## ST3a (owner) Terms
-Before anything else, shows the terms in a few plain sentences (DISCLAIMER.md: provided as is, without warranty; no promise of views, subscribers or income; not financial, legal, medical or business advice; the owner decides and approves everything and is responsible for the channel and for following YouTube's terms, including its rule on automated access) and asks whether the owner agrees. The agreement is written in their own words (`init_channel.py --accept-terms`). Without it nothing else is asked or done.
+Before anything else, shows the terms in a few plain sentences (DISCLAIMER.md: provided as is, without warranty; no promise of views, subscribers or income; not financial, legal, medical or business advice; the owner decides and approves everything and is responsible for the channel and for following YouTube's terms) and asks whether the owner agrees. The agreement is written in their own words (`init_channel.py --accept-terms`). Without it nothing else is asked or done.
 Reads: owner_answer. Writes: terms, decisions, journal, waiting_owner, output, event_queue.
 Next: agrees → ST4; does not agree: nothing more is done → RETURN; no answer → WAIT.
 Canon: §15.1, §15.2, §15.6
@@ -35,7 +35,7 @@ Next: reading permitted → ST4a; reading not permitted → ST6; no answer → W
 Canon: §15.6
 
 ## ST4a (system) Comparison of access paths
-Shows three paths (browser: reading/browser.md; API: reading/api.md, the only one that can run on a schedule without the owner's computer, reading/cloud.md; manual mode: reading/manual.md): what each can and cannot do, what needs to be set up, how fresh the data are; recommends a path for the owner's situation and asks which suits them. Says plainly that YouTube's Terms of Service forbid accessing the service by automated means without YouTube's prior written permission, so the browser path (an AI driving the owner's own Studio) is the owner's risk; the API path (YouTube's authorized means, under the YouTube API Services Terms) and the manual path (the owner's own exports) do not drive the site. `core/scripts/setup_check.py` checks the computer first.
+Shows three paths (browser: reading/browser.md; API: reading/api.md, the only one that can run on a schedule without the owner's computer, reading/cloud.md; manual mode: reading/manual.md): what each can and cannot do, what needs to be set up, how fresh the data are; recommends a path for the owner's situation and asks which suits them. `core/scripts/setup_check.py` checks the computer first.
 Reads: permissions. Writes: output.
 Next: shown → ST4b.
 Canon: §15.6, §15.8

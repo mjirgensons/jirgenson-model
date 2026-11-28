@@ -20,7 +20,6 @@ The kit is built to reduce invented facts (every number must have a source; the 
 ## 6. You decide, and you are responsible
 - You set the goals and approve every decision, script, change and publication. The kit asks for your "yes" before anything is published or changed and writes your words in its journal.
 - You are responsible for your channel and your content, and for following YouTube's Terms of Service, YouTube's Community Guidelines, the YouTube API Services Terms (if you use the API path), Anthropic's terms, and the laws that apply to you, including copyright, advertising disclosure, synthetic or altered content disclosure, and content made for children.
-- **YouTube's Terms of Service forbid accessing the service by automated means (such as robots or scrapers) without YouTube's prior written permission.** The browser path, in which Claude drives your own YouTube Studio, may be seen as such access. If you choose it, you do so at your own risk. The manual path (you export and send your own files) and the API path do not drive the site.
 - You keep your own passwords, keys and access tokens. The kit never asks for them.
 
 ## 7. Limitation of liability

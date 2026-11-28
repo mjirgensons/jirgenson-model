@@ -29,7 +29,7 @@ You do not need a GitHub account (see "Where your data lives" below).
 3. It asks what it may do (read your channel, analyse, advise, write scripts) and how it reads your numbers:
    - **files you send** (the safest start: you export the table from YouTube Studio and give it the file),
    - **the YouTube API** (you create the access yourself; needed for runs while your computer is off),
-   - **your browser** (Claude drives your own YouTube Studio; YouTube's Terms of Service forbid automated access without YouTube's permission, so this choice and its risk are yours).
+   - **your browser** (Claude reads your own YouTube Studio through the Claude in Chrome extension).
 4. It reads your channel and shows where it stands: every number with its source.
 5. It asks only what only you can decide: your goals and their order, what the channel will never do, where danger starts for each goal, who writes your scripts and makes your videos, your hours a week. Before every question you see how far the setting up is ("Readiness: 64%").
 6. You approve the control passport. From then on, write in your own words: "results", "new script", "publish", "panel", "help", or any question.

@@ -24,7 +24,7 @@ Follow **START-HERE.md**: it is written for someone who has never used a termina
 
 - A Claude plan that includes Claude Code (Pro, Max, Team or Enterprise) and the Claude desktop app (its **Code** tab), or Claude Code in a terminal.
 - Python 3 on your computer (the system checks this itself and tells you what to do). Optional: ffmpeg, only when the system makes your videos.
-- Your YouTube channel. You choose how the system reads it: files you export from YouTube Studio, the YouTube API, or your browser with the Claude in Chrome extension (YouTube's Terms of Service forbid automated access without YouTube's permission, so that choice and its risk are yours; see DISCLAIMER.md).
+- Your YouTube channel. You choose how the system reads it: files you export from YouTube Studio, the YouTube API, or your browser with the Claude in Chrome extension.
 - No GitHub account is needed; a private repository helps only for several computers, scheduled runs or backup.
 
 The first session: the system tests itself ("Self-test: N of N passed"), asks you to agree to DISCLAIMER.md, then asks only what only you can decide, with the readiness shown before every question.
