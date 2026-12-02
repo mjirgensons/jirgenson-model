@@ -253,6 +253,8 @@ def parse_number(text, lang="en"):
             t = t.replace(".", "").replace(",", ".")
         elif "," in t:
             t = t.replace(",", ".")
+        elif t.count(".") > 1:
+            t = t.replace(".", "")      # 1.209.674: every dot is a thousands separator
         elif t.count(".") == 1 and len(t.split(".")[1]) == 3:
             t = t.replace(".", "")      # 3.428 is a thousands separator in es, lv, de
     try:
